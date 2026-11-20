@@ -10,6 +10,7 @@ https://trulyfreeqr.com/qr-code-generator-without-login — Generate and downloa
 https://trulyfreeqr.com/wifi-qr-code-generator — QR codes that connect devices to WiFi networks
 https://trulyfreeqr.com/vcard-qr-code-generator — QR codes containing digital business cards
 https://trulyfreeqr.com/qr-code-for-restaurants — Contactless menu QR codes for restaurants, editable without reprinting
+https://trulyfreeqr.com/google-review-qr-code — QR code that opens a business's Google review form: how to get the link, Google's own QR vs a dynamic one
 https://trulyfreeqr.com/qr-code-for-real-estate — QR codes for property listings, virtual tours, and open house signage
 https://trulyfreeqr.com/safe-qr-code-generator — QR generator with Safe-Scan destination preview to prevent phishing
 https://trulyfreeqr.com/about — About Truly Free QR and Klickify Agency
