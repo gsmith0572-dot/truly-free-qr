@@ -14,7 +14,7 @@ const articleSchema = {
   "@type": "Article",
   headline: "Best Free QR Code Generator 2026: No Subscription, No Expiration (Honest Comparison)",
   datePublished: "2026-05-04",
-  dateModified: "2026-08-29",
+  dateModified: "2026-12-23",
   author: { "@type": "Person", name: "George Smith", url: "https://www.linkedin.com/in/george-smith-832113217/" },
   publisher: { "@type": "Organization", name: "Truly Free QR", url: "https://trulyfreeqr.com" },
 }
@@ -63,12 +63,12 @@ const TOOLS = [
     verdictColor: "#0058c3",
     dynamicFree: true,
     noExpiration: true,
-    noLogin: true,
-    analytics: false,
+    noLogin: false,
+    analytics: true,
     svgFree: true,
-    watermark: true,
-    monthlyCost: "$0 (limit 2)",
-    notes: "Two dynamic QR codes free forever, but with a branded splash page on redirect. No analytics on free tier. Good for users needing exactly two permanent dynamic codes.",
+    watermark: null,
+    monthlyCost: "$0 (limit 2 dynamic)",
+    notes: "Two free dynamic codes that do not expire, shown with ads, and unlimited static codes. Dynamic codes need a free account, so you can edit them later. The free plan includes 14 days of scan analytics.",
   },
   {
     name: "QRCode Monkey",
@@ -77,26 +77,12 @@ const TOOLS = [
     verdictColor: "#718096",
     dynamicFree: false,
     noExpiration: true,
-    noLogin: true,
+    noLogin: null,
     analytics: false,
     svgFree: true,
-    watermark: false,
+    watermark: null,
     monthlyCost: "$0 static",
-    notes: "Excellent free static QR codes with SVG, EPS, PDF export. No dynamic QR on free tier. Best choice for high-resolution static codes where design quality matters.",
-  },
-  {
-    name: "Canva",
-    url: "canva.com",
-    verdict: "STATIC ONLY FREE",
-    verdictColor: "#718096",
-    dynamicFree: false,
-    noExpiration: true,
-    noLogin: false,
-    analytics: false,
-    svgFree: false,
-    watermark: false,
-    monthlyCost: "$0 static",
-    notes: "Free static QR codes integrated into Canva's design platform. Account required. SVG export needs Canva Pro. Best for users already in the Canva ecosystem.",
+    notes: "Free static codes that do not expire, with SVG, PDF and EPS downloads (PDF and EPS support classic designs only). For editable codes and scan statistics it points to a separate professional product.",
   },
   {
     name: "Adobe Express",
@@ -105,12 +91,12 @@ const TOOLS = [
     verdictColor: "#718096",
     dynamicFree: false,
     noExpiration: true,
-    noLogin: false,
-    analytics: false,
-    svgFree: false,
-    watermark: false,
+    noLogin: null,
+    analytics: null,
+    svgFree: null,
+    watermark: null,
     monthlyCost: "$0 static",
-    notes: "Free static QR codes within Adobe Express. Account required. Best for users in the Adobe Creative Cloud ecosystem who need QR codes integrated into design templates.",
+    notes: "Free static codes that do not expire, with PNG, JPEG and PDF downloads. A good fit if you already design in Adobe Express.",
   },
   {
     name: "QR Code Generator Pro",
@@ -118,11 +104,11 @@ const TOOLS = [
     verdict: "14-DAY TRIAL",
     verdictColor: "#dc2626",
     dynamicFree: false,
-    noExpiration: false,
-    noLogin: false,
-    analytics: false,
-    svgFree: false,
-    watermark: false,
+    noExpiration: null,
+    noLogin: null,
+    analytics: null,
+    svgFree: null,
+    watermark: null,
     monthlyCost: "Paid plans after trial",
     notes: "Advertises a 14-day free trial of its paid plans. Check what happens to your codes after the trial before you print them.",
   },
@@ -142,7 +128,7 @@ export default function ArticleBestFreeQRGenerator() {
         <div style={{ maxWidth: 760, margin: "0 auto" }}>
           <div style={{ display: "inline-flex", background: "rgba(22,163,74,0.15)", border: "1px solid rgba(22,163,74,0.3)", borderRadius: 2, padding: "4px 12px", fontSize: 10, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#4ade80", marginBottom: 20 }}>HONEST COMPARISON 2026</div>
           <h1 style={{ fontSize: "clamp(24px,4vw,38px)", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.12, margin: "0 0 18px" }}>Best Free QR Code Generator 2026: No Subscription, No Expiration</h1>
-          <p style={{ fontSize: 16, color: "rgba(255,255,255,0.65)", lineHeight: 1.65, margin: "0 0 24px" }}>Most "free" QR code generators are not actually free. We make one of these tools, Truly Free QR, so read this with that in mind. Here is how six options compare: what they actually offer for free, what they hide behind paywalls, and which one is genuinely free with no expiration, no account, and no hidden billing.</p>
+          <p style={{ fontSize: 16, color: "rgba(255,255,255,0.65)", lineHeight: 1.65, margin: "0 0 24px" }}>Most "free" QR code generators are not actually free. We make one of these tools, Truly Free QR, so read this with that in mind. Here is how five options compare: what they actually offer for free, what they hide behind paywalls, and which one is genuinely free with no expiration, no account, and no hidden billing.</p>
           <div style={{ fontSize: 12, color: "rgba(255,255,255,0.45)" }}>May 2026 · 15 min read · Truly Free QR Editorial Team</div>
         </div>
       </div>
@@ -163,7 +149,8 @@ export default function ArticleBestFreeQRGenerator() {
 
         <section style={{ marginBottom: 40 }}>
           <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "32px", paddingBottom: "24px", borderBottom: "1px solid rgba(74,85,104,0.1)" }}><Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} /><div><span style={{ fontSize: "14px", fontWeight: 600, color: "#181c1e", letterSpacing: "-0.01em" }}>George Smith</span><span style={{ fontSize: "13px", color: "#718096", letterSpacing: "-0.01em" }}> — Founder, Klickify Agency</span></div></div>
-          <h2 style={{ fontSize: "clamp(19px,2.5vw,24px)", fontWeight: 700, letterSpacing: "-0.02em", margin: "0 0 20px", color: "#181c1e" }}>The 6 Best Free QR Code Generators Compared</h2>
+          <h2 style={{ fontSize: "clamp(19px,2.5vw,24px)", fontWeight: 700, letterSpacing: "-0.02em", margin: "0 0 20px", color: "#181c1e" }}>5 Free QR Code Generators Compared</h2>
+          <p style={{ fontSize: 13, color: "#718096", lineHeight: 1.65, margin: "0 0 20px" }}>Other tools checked on their own websites on December 23, 2026 (QR Code Generator Pro: October 12, 2026). A feature we could not confirm there is left out.</p>
           {TOOLS.map((tool, i) => (
             <div key={tool.name} style={{ background: "#fff", borderRadius: 8, border: tool.name === "Truly Free QR" ? "2px solid #0058c3" : "1px solid rgba(74,85,104,0.09)", padding: "24px", marginBottom: 16, position: "relative" }}>
               {tool.name === "Truly Free QR" && (
@@ -186,8 +173,8 @@ export default function ArticleBestFreeQRGenerator() {
                   ["No login", tool.noLogin],
                   ["Analytics free", tool.analytics],
                   ["SVG free", tool.svgFree],
-                  ["No watermark", !tool.watermark],
-                ].map(([label, val]) => (
+                  ["No watermark", tool.watermark === null ? null : !tool.watermark],
+                ].filter(([, val]) => val !== null).map(([label, val]) => (
                   <div key={String(label)} style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12 }}>
                     <span style={{ fontWeight: 700, color: val ? "#16a34a" : "#dc2626", fontSize: 14 }}>{val ? CHECK : CROSS}</span>
                     <span style={{ color: "#4a5568" }}>{String(label)}</span>
@@ -210,9 +197,9 @@ export default function ArticleBestFreeQRGenerator() {
           <h2 style={{ fontSize: "clamp(19px,2.5vw,24px)", fontWeight: 700, letterSpacing: "-0.02em", margin: "0 0 16px", color: "#181c1e" }}>How to Choose the Right Free QR Code Generator</h2>
           {[
             { q: "If you need dynamic QR codes that never expire", a: "Use Truly Free QR. It offers dynamic QR codes with no expiration, no account, and no subscription, and is designed to be funded by advertising." },
-            { q: "If you need exactly 1–2 permanent dynamic QR codes", a: "TQRCG offers two free dynamic codes permanently. The redirect screen shows TQRCG branding, but the codes never expire and require no subscription." },
-            { q: "If you need high-quality static QR codes for print", a: "QRCode Monkey provides excellent static QR codes with free SVG, EPS, and PDF export. No account required, no expiration, good customization." },
-            { q: "If you are already in the Canva or Adobe ecosystem", a: "Canva and Adobe Express offer free static QR codes integrated into their design platforms. Account required. SVG export requires paid plans." },
+            { q: "If you need exactly 1–2 permanent dynamic QR codes", a: "TQRCG also offers two free dynamic codes that do not expire. They show ads and need a free account." },
+            { q: "If you need high-quality static QR codes for print", a: "QRCode Monkey offers free static codes with SVG, PDF and EPS downloads, and they do not expire." },
+            { q: "If you already design in Adobe Express", a: "Adobe Express makes free static QR codes and downloads them as PNG, JPEG or PDF." },
             { q: "If a platform offers free dynamic QR codes with a 14-day trial", a: "Avoid for any use case involving printed materials. The code will stop working after the trial ends and reprinting costs will exceed the subscription cost." },
             { q: "If you already know you need a WiFi, vCard, or restaurant menu code", a: "Truly Free QR has dedicated generator pages for these — WiFi QR Code Generator, vCard QR Code Generator, and QR Code for Restaurants — preconfigured with sensible defaults for that format." },
           ].map(({ q, a }, i) => (

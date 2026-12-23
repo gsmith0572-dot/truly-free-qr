@@ -45,25 +45,21 @@ function buildSchema(slug: string, name: string, description: string, faqs: { q:
 }
 
 const COMPARISON_DEFAULT = [
-  { feature: 'Price', us: '$0.00 — forever', them: '$111–$180/year' },
-  { feature: 'Dynamic QR codes', us: 'Unlimited, free', them: 'Expires in 14 days' },
-  { feature: 'Account required', us: 'Never', them: 'Mandatory' },
-  { feature: 'Edit destination URL', us: 'Unlimited', them: 'Paid plans only' },
-  { feature: 'Scan analytics', us: 'Included free', them: 'Premium only' },
-  { feature: 'SVG export', us: 'Free', them: '$8+/month' },
-  { feature: 'Link checks (Safe-Scan)', us: 'On every dynamic code', them: 'Varies by service' },
-  { feature: 'Redirect speed', us: 'Redis cache, a few ms server-side', them: 'Unspecified' },
+  { feature: 'Price', us: '$0', them: 'Often $111–$180/year' },
+  { feature: 'Dynamic QR codes', us: 'Free, do not expire', them: 'Often a trial of about 14 days' },
+  { feature: 'Account', us: 'Not needed', them: 'Often required' },
+  { feature: 'Edit the destination', us: 'Free, from the same browser', them: 'Often a paid feature' },
+  { feature: 'Scan statistics', us: 'Included', them: 'Often a paid feature' },
 ]
 
 const PAGE_DATA: Record<string, Omit<NichePageProps, 'slug'>> = {
   'qr-code-for-restaurants': {
     industry: 'Restaurant',
     headline: 'Free Dynamic QR Code Menu for Restaurants — No Expiration, No Trial, No Subscription',
-    subheadline: 'A precision instrument for permanent digital menus. Create a contactless QR menu in 30 seconds — update dishes, prices, and specials anytime without reprinting. While competitors deactivate your menu after 14 days and charge $156/year, your Truly Free QR code works forever.',
+    subheadline: 'Create a contactless QR menu in 30 seconds — update dishes, prices, and specials anytime without reprinting. The code does not expire, and there is no trial or subscription.',
     ctaLabel: 'Create Your Permanent Restaurant Menu Now',
     ctaHref: '/?category=Restaurant',
     painKeyword: 'restaurants choose Truly Free QR',
-    showSavingsCalc: true,
     steps: [
       { icon: '🔗', title: 'Paste your menu URL', desc: 'Link to your PDF menu, Google Drive, Toast, or any online menu. Any URL works.' },
       { icon: '⚡', title: 'Click Make Dynamic (Free)', desc: 'Your QR now encodes a short link served by our VPS and Redis redirect engine, so you can edit the destination and see scans at $0.' },
@@ -117,7 +113,6 @@ const PAGE_DATA: Record<string, Omit<NichePageProps, 'slug'>> = {
     ctaLabel: 'Create Property QR Free',
     ctaHref: '/?category=Real%20Estate',
     painKeyword: 'real estate agents choose Truly Free QR',
-    showSavingsCalc: false,
     steps: [
       { icon: '🏠', title: 'Paste your listing URL', desc: 'Link to MLS, Zillow, Realtor.com, your agency site, or a virtual tour.' },
       { icon: '⚡', title: 'Make the code dynamic', desc: 'Click Make Dynamic (Free). Update the destination when listings change, with no reprinting cost.' },
@@ -149,7 +144,6 @@ const PAGE_DATA: Record<string, Omit<NichePageProps, 'slug'>> = {
     ctaLabel: 'Create WiFi QR Free',
     ctaHref: '/?tab=WiFi',
     painKeyword: 'users choose Truly Free QR for WiFi',
-    showSavingsCalc: false,
     steps: [
       { icon: '📶', title: 'Enter your WiFi details', desc: 'Network name (SSID), password, and security type (WPA2, WEP, or open). Takes 15 seconds.' },
       { icon: '🔒', title: 'Generated locally — secure', desc: 'Your WiFi password is encoded in your browser. It never transmits to our servers. Zero data exposure.' },
@@ -189,7 +183,6 @@ const PAGE_DATA: Record<string, Omit<NichePageProps, 'slug'>> = {
     ctaLabel: 'Create vCard QR Free',
     ctaHref: '/?tab=vCard',
     painKeyword: 'professionals choose Truly Free QR for business cards',
-    showSavingsCalc: false,
     steps: [
       { icon: '👤', title: 'Enter your contact info', desc: 'Name, company, phone, email, website, address — all standard vCard 3.0 fields.' },
       { icon: '⚡', title: 'Generate instantly', desc: 'Your vCard QR is encoded in your browser in under a second. No account, no email required.' },
@@ -221,7 +214,6 @@ const PAGE_DATA: Record<string, Omit<NichePageProps, 'slug'>> = {
     ctaLabel: 'Create Free Dynamic QR — No Expiration',
     ctaHref: '/',
     painKeyword: 'users switching from paid QR generators',
-    showSavingsCalc: true,
     steps: [
       { icon: '🔗', title: 'Paste your destination URL', desc: 'Any URL — website, PDF, social profile, menu, landing page, or file.' },
       { icon: '⚡', title: 'Click Make Dynamic (Free)', desc: 'Your QR encodes a short URL served by our VPS and Redis infrastructure, so the destination stays editable and every scan is tracked.' },
@@ -254,7 +246,6 @@ const PAGE_DATA: Record<string, Omit<NichePageProps, 'slug'>> = {
     ctaLabel: 'Create Permanent QR — Free Forever',
     ctaHref: '/',
     painKeyword: 'users need permanent QR codes without subscriptions',
-    showSavingsCalc: true,
     steps: [
       { icon: '🔗', title: 'Enter your content', desc: 'URL, WiFi credentials, vCard, email, or plain text. Any QR content type.' },
       { icon: '⚡', title: 'Generate as static or dynamic', desc: 'Static codes are permanently encoded. Dynamic codes are permanently hosted on our ad-funded infrastructure — neither ever expires.' },
@@ -286,15 +277,14 @@ const PAGE_DATA: Record<string, Omit<NichePageProps, 'slug'>> = {
     ctaLabel: 'Generate QR Free — No Subscription Required',
     ctaHref: '/',
     painKeyword: 'users escaping QR subscription traps',
-    showSavingsCalc: true,
     steps: [
       { icon: '🔗', title: 'Paste your URL', desc: 'No account creation dialog. No subscription prompt. No credit card field. Just your URL.' },
       { icon: '⚡', title: 'Generate with full features', desc: 'Dynamic tracking, analytics, SVG export — all available immediately at zero cost.' },
       { icon: '♾️', title: 'Active permanently', desc: 'No renewal email. No 14-day countdown. No deactivation threat. Your code works forever.' },
     ],
     useCases: [
-      { icon: '😤', title: 'Switching from QR Tiger', desc: 'QR Tiger charges $156/year. Same dynamic features here at $0. Migration takes minutes.' },
-      { icon: '😤', title: 'Switching from QR Code Generator Pro', desc: 'No more $111–$180/year renewals. Generate new codes and update destinations immediately.' },
+      { icon: '😤', title: 'Switching from a paid plan', desc: 'Make new dynamic codes here at $0. Codes you already printed with another service keep pointing to that service.' },
+      { icon: '😤', title: 'Switching from QR Code Generator Pro', desc: 'Generate new codes and update destinations immediately.' },
       { icon: '🏪', title: 'Small business owners', desc: 'Operators who need professional QR infrastructure without ongoing SaaS overhead.' },
       { icon: '🎨', title: 'Freelancers and agencies', desc: 'Create client QR codes without subscription costs eating into project margins.' },
       { icon: '🏫', title: 'Schools and nonprofits', desc: 'Organizations with zero discretionary budget that need professional QR tools.' },
@@ -318,7 +308,6 @@ const PAGE_DATA: Record<string, Omit<NichePageProps, 'slug'>> = {
     ctaLabel: 'Generate Without Login — Instant',
     ctaHref: '/',
     painKeyword: 'users need QR generation without registration',
-    showSavingsCalc: false,
     steps: [
       { icon: '🔗', title: 'Paste your content', desc: 'URL, WiFi details, contact info, or text. No account screen blocks your path.' },
       { icon: '⬇️', title: 'Download immediately', desc: 'Click PNG or SVG. File downloads in one click. No email confirmation required.' },
@@ -350,7 +339,6 @@ const PAGE_DATA: Record<string, Omit<NichePageProps, 'slug'>> = {
     ctaLabel: 'Create Safe QR Free',
     ctaHref: '/',
     painKeyword: 'organizations need phishing-protected QR codes',
-    showSavingsCalc: false,
     steps: [
       { icon: '🔗', title: 'Generate your QR code', desc: 'Any content type — URL, WiFi, vCard, or text. Dynamic URL and PDF codes are checked with Safe-Scan automatically.' },
       { icon: '🛡️', title: 'Safe-Scan checks automatically', desc: 'No configuration required. Every dynamic code is checked when you create or edit it and gets a Safe-Scan page that shows the destination.' },

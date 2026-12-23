@@ -5,7 +5,7 @@ import Link from "next/link"
 
 export const metadata: Metadata = {
   title: "Generador de Códigos QR Gratis: Sin Suscripción, Sin Registro, Sin Caducidad",
-  description: "Crea códigos QR dinámicos gratis para siempre. Sin cuenta, sin suscripción, sin caducidad. El único generador de códigos QR realmente gratuito con analíticas incluidas.",
+  description: "Crea códigos QR dinámicos gratis para siempre. Sin cuenta, sin suscripción, sin caducidad. Edita el destino después de imprimir, con estadísticas de escaneo incluidas.",
   alternates: { canonical: "https://trulyfreeqr.com/blog/generador-codigos-qr-gratis" },
 }
 
@@ -25,20 +25,18 @@ const faqSchema = {
   "@type": "FAQPage",
   mainEntity: [
     { "@type": "Question", name: "¿Existe un generador de códigos QR realmente gratis?", acceptedAnswer: { "@type": "Answer", text: "Sí. Truly Free QR (trulyfreeqr.com) ofrece códigos QR dinámicos completamente gratuitos sin suscripción, sin registro y sin caducidad. La plataforma se financia con publicidad, no con suscripciones, por lo que el servicio es permanentemente gratuito." } },
-    { "@type": "Question", name: "¿Los códigos QR gratis caducan?", acceptedAnswer: { "@type": "Answer", text: "Los códigos QR estáticos nunca caducan. Los códigos QR dinámicos en la mayoría de plataformas caducan tras 14 días de prueba gratuita. En Truly Free QR, los códigos QR dinámicos nunca caducan independientemente de si tienes suscripción o no." } },
+    { "@type": "Question", name: "¿Los códigos QR gratis caducan?", acceptedAnswer: { "@type": "Answer", text: "Los códigos QR estáticos nunca caducan. Los códigos QR dinámicos en muchas plataformas caducan tras 14 días de prueba gratuita. En Truly Free QR, los códigos QR dinámicos nunca caducan independientemente de si tienes suscripción o no." } },
     { "@type": "Question", name: "¿Puedo crear un código QR sin registrarme?", acceptedAnswer: { "@type": "Answer", text: "Sí. En Truly Free QR puedes generar códigos QR sin crear cuenta, sin proporcionar tu email y sin ningún tipo de registro. El código se genera en menos de 30 segundos." } },
     { "@type": "Question", name: "¿Qué diferencia hay entre un código QR estático y uno dinámico?", acceptedAnswer: { "@type": "Answer", text: "Un código QR estático tiene el destino codificado directamente en el patrón y no se puede cambiar. Un código QR dinámico apunta a un enlace corto que redirige al destino real, lo que permite cambiar la URL de destino en cualquier momento sin reimprimir el código." } },
-    { "@type": "Question", name: "¿Cuál es el mejor generador de códigos QR gratis en español?", acceptedAnswer: { "@type": "Answer", text: "Truly Free QR es el único generador que ofrece códigos QR dinámicos completamente gratuitos sin suscripción ni caducidad. Incluye analíticas de escaneo, personalización de colores, marcos, y verificación de enlaces Safe-Scan, todo sin coste." } },
+    { "@type": "Question", name: "¿Cuál es el mejor generador de códigos QR gratis en español?", acceptedAnswer: { "@type": "Answer", text: "Depende de lo que necesites. Truly Free QR, nuestra herramienta, ofrece códigos QR dinámicos gratis, sin cuenta, sin suscripción y sin caducidad; se editan desde el mismo navegador donde los creaste. Incluye analíticas de escaneo, personalización de colores, marcos, y verificación de enlaces Safe-Scan, todo sin coste." } },
   ],
 }
 
 const COMPARATIVA = [
-  ["Truly Free QR", "✓ Ilimitados", "✓ Nunca", "✓ No", "✓ Incluidas", "$0 para siempre"],
-  ["QR Code Generator", "✗ Solo 14 días", "✗ Sí caducan", "✗ Sí", "✗ Solo Pro", "$9–15/mes"],
-  ["QRCode Monkey", "✗ No ofrece", "✓ No caducan", "✓ No", "✗ No", "$0 estáticos"],
-  ["Canva", "✗ No ofrece", "✓ No caducan", "✗ Sí", "✗ No", "$0 estáticos"],
-  ["QR Tiger", "✗ Solo 3 gratis", "✗ Sí caducan", "✗ Sí", "✗ Solo Pro", "$7–16/mes"],
-  ["Bitly", "✗ Solo 5 gratis", "✗ Sí caducan", "✗ Sí", "✗ Solo Pro", "$8–29/mes"],
+  ["Truly Free QR", "✓ Sí", "✓ Nunca caducan", "✓ Sin cuenta", "✓ Incluidas", "$0"],
+  ["TQRCG", "2 gratis, con anuncios", "✓ No caducan", "✗ Cuenta para dinámicos", "14 días", "$0"],
+  ["QRCode Monkey", "✗ No", "✓ No caducan", "No indicado", "✗ No", "$0 estáticos"],
+  ["Adobe Express", "✗ No", "✓ No caducan", "No indicado", "No indicado", "$0 estáticos"],
 ]
 
 export default function ArticleGeneradorCodigosQRGratis() {
@@ -61,15 +59,15 @@ export default function ArticleGeneradorCodigosQRGratis() {
 
         <div style={{ background: "rgba(220,38,38,0.04)", border: "1px solid rgba(220,38,38,0.15)", borderRadius: 8, padding: "18px 22px", marginBottom: 40 }}>
           <div style={{ fontSize: 13, fontWeight: 700, color: "#dc2626", marginBottom: 8 }}>La trampa de los QR "gratuitos"</div>
-          <p style={{ fontSize: 13, color: "#4a5568", lineHeight: 1.65, margin: 0 }}>Las principales plataformas de códigos QR permiten crear códigos dinámicos gratis durante 14 días. Cuando ya los tienes impresos en tus menús, embalajes o materiales de marketing, los desactivan hasta que pagues una suscripción anual de 100 a 180 euros. Para entonces, el coste de reimprimir supera el de la suscripción. Es una trampa deliberada. Esta guía muestra cómo evitarla.</p>
+          <p style={{ fontSize: 13, color: "#4a5568", lineHeight: 1.65, margin: 0 }}>Muchas plataformas de códigos QR permiten crear códigos dinámicos gratis durante 14 días. Cuando ya los tienes impresos en tus menús, embalajes o materiales de marketing, los desactivan hasta que pagues una suscripción anual de 100 a 180 euros. Para entonces, el coste de reimprimir supera el de la suscripción. Esta guía muestra cómo evitarla.</p>
         </div>
 
         <section style={{ marginBottom: 40 }}>
           <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "32px", paddingBottom: "24px", borderBottom: "1px solid rgba(74,85,104,0.1)" }}><Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} /><div><span style={{ fontSize: "14px", fontWeight: 600, color: "#181c1e", letterSpacing: "-0.01em" }}>George Smith</span><span style={{ fontSize: "13px", color: "#718096", letterSpacing: "-0.01em" }}> — Founder, Klickify Agency</span></div></div>
           <h2 style={{ fontSize: "clamp(19px,2.5vw,24px)", fontWeight: 700, letterSpacing: "-0.02em", margin: "0 0 16px", color: "#181c1e" }}>Qué es un generador de códigos QR gratis de verdad</h2>
-          <p style={{ fontSize: 15, color: "#4a5568", lineHeight: 1.75, margin: "0 0 16px" }}>Un generador de códigos QR genuinamente gratuito es aquel que no requiere pago en ningún momento, ni ahora ni en el futuro, para mantener tus códigos activos y funcionando. Esto excluye automáticamente a la mayoría de plataformas populares, que utilizan un modelo de "prueba gratuita" diseñado para crear dependencia antes de activar el cobro.</p>
+          <p style={{ fontSize: 15, color: "#4a5568", lineHeight: 1.75, margin: "0 0 16px" }}>Un generador de códigos QR genuinamente gratuito es aquel que no requiere pago en ningún momento, ni ahora ni en el futuro, para mantener tus códigos activos y funcionando. Esto excluye a las plataformas que utilizan un modelo de "prueba gratuita" diseñado para crear dependencia antes de activar el cobro.</p>
           <p style={{ fontSize: 15, color: "#4a5568", lineHeight: 1.75, margin: "0 0 16px" }}>Existen dos tipos de códigos QR con implicaciones muy diferentes para los negocios. Los estáticos codifican el destino directamente en el patrón visual y nunca necesitan servidor para funcionar, por lo que son permanentemente gratuitos en cualquier plataforma. Los dinámicos utilizan una URL corta que redirige al destino real a través de un servidor, lo que permite cambiar el destino después de imprimir el código y acceder a analíticas de escaneo.</p>
-          <p style={{ fontSize: 15, color: "#4a5568", lineHeight: 1.75, margin: 0 }}>El problema es que los códigos dinámicos requieren infraestructura de servidor activa. La mayoría de plataformas usan esto para justificar suscripciones. Sin embargo, plataformas financiadas por publicidad como Truly Free QR pueden mantener esta infraestructura sin cobrar al usuario, porque los ingresos publicitarios cubren el coste operativo.</p>
+          <p style={{ fontSize: 15, color: "#4a5568", lineHeight: 1.75, margin: 0 }}>El problema es que los códigos dinámicos requieren infraestructura de servidor activa. Muchas plataformas la cobran con una suscripción. Truly Free QR está pensado para financiarse con publicidad, no con suscripciones.</p>
         </section>
 
         <section style={{ marginBottom: 40 }}>
@@ -96,7 +94,7 @@ export default function ArticleGeneradorCodigosQRGratis() {
               </table>
             </div>
           </div>
-          <p style={{ fontSize: 13, color: "#a0aec0", lineHeight: 1.6 }}>Fuentes: páginas oficiales de cada plataforma, verificado en mayo 2026.</p>
+          <p style={{ fontSize: 13, color: "#a0aec0", lineHeight: 1.6 }}>Fuentes: páginas oficiales de cada plataforma, verificado el 23 de diciembre de 2026.</p>
         </section>
 
         <section style={{ marginBottom: 40 }}>
@@ -106,7 +104,7 @@ export default function ArticleGeneradorCodigosQRGratis() {
             { n: "1", t: "Abre el generador", d: "Ve a trulyfreeqr.com. No necesitas crear cuenta ni introducir tu email. La herramienta está disponible inmediatamente." },
             { n: "2", t: "Elige el tipo de código QR", d: "Selecciona entre URL, WiFi, vCard, Email, Texto o PDF. Para negocios, URL es el más común: simplemente introduce la dirección de tu web, menú digital o landing page." },
             { n: "3", t: "Personaliza el diseño", d: "Cambia el color del QR, el color de fondo, añade un marco (Simple Border, Rounded, Scan Me) y elige el estilo de módulos (cuadrados, redondeados, puntos). Todo gratis." },
-            { n: "4", t: "Descarga tu código QR", d: "Descarga en PNG para uso digital o SVG para impresión profesional. Sin marca de agua, sin logo de la plataforma, resolución de 3000x3000 píxeles." },
+            { n: "4", t: "Descarga tu código QR", d: "Descarga en PNG para uso digital o SVG para impresión profesional. Sin marca de agua, sin logo de la plataforma, 1100x1100 píxeles." },
             { n: "5", t: "Activa el seguimiento dinámico (opcional)", d: "Pulsa 'Make Dynamic (Free)' para convertirlo en un código QR dinámico con analíticas de escaneo. Gratuito, permanente, sin suscripción." },
           ].map(({ n, t, d }) => (
             <div key={n} style={{ display: "flex", gap: 16, marginBottom: 16 }}>
@@ -122,9 +120,9 @@ export default function ArticleGeneradorCodigosQRGratis() {
         <section style={{ marginBottom: 40 }}>
           <h2 style={{ fontSize: "clamp(19px,2.5vw,24px)", fontWeight: 700, letterSpacing: "-0.02em", margin: "0 0 16px", color: "#181c1e" }}>Casos de uso: para qué sirven los códigos QR gratis</h2>
           {[
-            { title: "Restaurantes y hostelería", desc: "Los menús digitales en QR eliminan el coste de impresión de cartas. Un restaurante que actualiza su menú cuatro veces al año ahorra entre 400 y 1.200 euros anuales en impresión. Con un código QR dinámico gratuito, el menú se actualiza en tiempo real sin reimprimir nada.", color: "#0058c3" },
+            { title: "Restaurantes y hostelería", desc: "Los menús digitales en QR eliminan el coste de impresión de cartas. Con un código QR dinámico gratuito, el menú se actualiza en tiempo real sin reimprimir nada.", color: "#0058c3" },
             { title: "Pequeños negocios y comercios", desc: "Tarjetas de visita con QR que enlazan a tu web, ficha de Google Maps, o portafolio digital. Un código QR dinámico permite cambiar el destino cuando cambias de web o abres nuevas redes sociales sin imprimir tarjetas nuevas.", color: "#7c3aed" },
-            { title: "Inmobiliaria y agentes", desc: "Los carteles de 'Se Vende' con QR que enlazan a la ficha completa del inmueble generan un 41% más de consultas que los carteles con solo teléfono. Con códigos dinámicos, el precio y el estado del inmueble se actualizan sin cambiar el cartel.", color: "#16a34a" },
+            { title: "Inmobiliaria y agentes", desc: "Los carteles de 'Se Vende' con QR que enlazan a la ficha completa del inmueble dan al interesado toda la información sin llamar. Con códigos dinámicos, el precio y el estado del inmueble se actualizan sin cambiar el cartel.", color: "#16a34a" },
             { title: "Eventos y organizaciones", desc: "Entradas digitales, programas de eventos, formularios de inscripción y encuestas post-evento. Los códigos dinámicos permiten cambiar el contenido según la fase del evento sin reimprimir materiales.", color: "#ea580c" },
           ].map(({ title, desc, color }) => (
             <div key={title} style={{ background: "#fff", borderRadius: 8, border: "1px solid rgba(74,85,104,0.09)", padding: "18px 22px", marginBottom: 12, borderLeft: `3px solid ${color}` }}>

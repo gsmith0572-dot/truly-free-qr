@@ -1,6 +1,5 @@
 'use client'
 import Link from 'next/link'
-import { useState } from 'react'
 import AdSlot from '@/components/ads/AdSlot'
 
 export interface FAQ { q: string; a: string }
@@ -19,44 +18,12 @@ export interface NichePageProps {
   useCases: UseCase[]
   faqs: FAQ[]
   comparisonRows: ComparisonRow[]
-  showSavingsCalc?: boolean
   slug: string
-}
-
-function SavingsCalculator() {
-  const [count, setCount] = useState(3)
-  const savings = count * 156
-  return (
-    <div style={{ background: 'linear-gradient(135deg,rgba(0,88,195,0.06),rgba(0,112,243,0.04))', border: '1px solid rgba(0,88,195,0.15)', borderRadius: 8, padding: '28px 24px', marginBottom: 48 }}>
-      <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#0058c3', marginBottom: 8 }}>SAVINGS CALCULATOR</div>
-      <h3 style={{ fontSize: 18, fontWeight: 700, letterSpacing: '-0.02em', margin: '0 0 20px', color: '#181c1e' }}>How much are you saving by switching to Truly Free QR?</h3>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap', marginBottom: 20 }}>
-        <div>
-          <label style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#718096', display: 'block', marginBottom: 6 }}>Number of QR codes</label>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <button onClick={() => setCount(Math.max(1, count - 1))} style={{ width: 32, height: 32, borderRadius: 4, border: '1px solid rgba(74,85,104,0.2)', background: '#fff', fontSize: 18, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#181c1e' }}>−</button>
-            <span style={{ fontSize: 24, fontWeight: 700, color: '#181c1e', minWidth: 32, textAlign: 'center' }}>{count}</span>
-            <button onClick={() => setCount(count + 1)} style={{ width: 32, height: 32, borderRadius: 4, border: '1px solid rgba(74,85,104,0.2)', background: '#fff', fontSize: 18, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#181c1e' }}>+</button>
-          </div>
-        </div>
-        <div style={{ flex: 1, minWidth: 200 }}>
-          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#718096', marginBottom: 6 }}>Annual cost on competitors</div>
-          <div style={{ fontSize: 13, color: '#dc2626', fontWeight: 600 }}>{count} codes × $156/year = <span style={{ fontSize: 20 }}>${savings}/year</span></div>
-        </div>
-        <div style={{ textAlign: 'center', background: 'linear-gradient(135deg,#0058c3,#0070f3)', borderRadius: 8, padding: '16px 24px', minWidth: 160 }}>
-          <div style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.7)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 4 }}>Your savings</div>
-          <div style={{ fontSize: 32, fontWeight: 800, color: '#fff' }}>${savings}</div>
-          <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.7)' }}>per year with Truly Free QR</div>
-        </div>
-      </div>
-      <div style={{ fontSize: 12, color: '#718096' }}>Based on QR Tiger Pro at $156/year. QR Code Generator Pro charges up to $180/year. Your actual savings may be higher.</div>
-    </div>
-  )
 }
 
 export default function NichePageTemplate({
   industry, headline, subheadline, ctaLabel, ctaHref,
-  painKeyword, steps, useCases, faqs, comparisonRows, showSavingsCalc, slug,
+  painKeyword, steps, useCases, faqs, comparisonRows, slug,
 }: NichePageProps) {
   return (
     <div style={{ fontFamily: 'Inter, system-ui, sans-serif', background: '#f7fafc', minHeight: '100vh', color: '#181c1e' }}>
@@ -138,8 +105,8 @@ export default function NichePageTemplate({
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 16 }}>
             {[
               { icon: '⚡', title: 'Fast Redirects', desc: 'A Redis in-memory cache on our own server handles the redirect lookup in a few milliseconds, so scanning feels immediate in real environments.' },
-              { icon: '🛡️', title: 'Safe-Scan Protection', desc: 'Every dynamic code is checked when you create or edit it: https only, no URL shorteners, Google Safe Browsing lookup. Phishing QR codes keep growing.' },
-              { icon: '♾️', title: 'No Expiration Architecture', desc: 'Ad-supported revenue model means zero financial incentive to deactivate your codes. Infrastructure funded by ads, not subscription threats.' },
+              { icon: '🛡️', title: 'Safe-Scan Protection', desc: 'Every dynamic code is checked when you create or edit it: https only, no URL shorteners, Google Safe Browsing lookup.' },
+              { icon: '♾️', title: 'No Expiration Architecture', desc: 'Dynamic codes have no end date and no trial. The service is designed to be funded by advertising, not subscriptions.' },
               { icon: '📐', title: 'SVG Vector Export', desc: 'Download as SVG for infinite-resolution printing. Critical for professional materials where pixelation destroys credibility.' },
             ].map((f, i) => (
               <div key={i} style={{ background: '#fff', borderRadius: 8, padding: '22px 20px', border: '1px solid rgba(74,85,104,0.09)' }}>
@@ -151,11 +118,9 @@ export default function NichePageTemplate({
           </div>
         </section>
 
-        {showSavingsCalc && <SavingsCalculator />}
-
         <section style={{ marginBottom: 56 }}>
           <div style={{ textAlign: 'center', marginBottom: 32 }}>
-            <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#dc2626', marginBottom: 8 }}>COMPETITOR COMPARISON</div>
+            <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#dc2626', marginBottom: 8 }}>COMPARISON</div>
             <h2 style={{ fontSize: 'clamp(20px,3vw,28px)', fontWeight: 700, letterSpacing: '-0.02em', margin: '0 0 8px' }}>Truly Free QR vs. paid generators</h2>
             <p style={{ fontSize: 14, color: '#718096', margin: 0 }}>Why {painKeyword} is the smarter choice for {industry.toLowerCase()} professionals.</p>
           </div>

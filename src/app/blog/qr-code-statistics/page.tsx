@@ -164,16 +164,12 @@ export default function ArticleQRCodeStatistics() {
 
         <section style={{ marginBottom: 40 }}>
           <h2 style={{ fontSize: "clamp(19px,2.5vw,24px)", fontWeight: 700, letterSpacing: "-0.02em", margin: "0 0 16px", color: "#181c1e" }}>QR Code Generator Market: Competitive Landscape Statistics</h2>
-          <p style={{ fontSize: 15, color: "#4a5568", lineHeight: 1.75, margin: "0 0 16px" }}>The QR code generator market is dominated by a small number of high-authority platforms that have built significant search engine moats through domain authority and backlink profiles. The leading platform, qr-code-generator.com, holds a Domain Rating of 82 and attracts over 5 million monthly search visits with a traffic value estimated at $1.4 million per month.</p>
+          <p style={{ fontSize: 15, color: "#4a5568", lineHeight: 1.75, margin: "0 0 16px" }}>Many generators compete for the same searches, and their free plans differ a lot. Some offer only static codes, some limit the number of dynamic codes, and some offer a short trial.</p>
           <p style={{ fontSize: 15, color: "#4a5568", lineHeight: 1.75, margin: "0 0 16px" }}>Trials matter here. Many generators give dynamic codes a trial of about 14 days and then deactivate them unless you pay for a plan, which hurts anyone who already printed the code.</p>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 24 }}>
             {[
-              { stat: "10,400+", label: "Referring domains to the #1 QR generator", color: "#0058c3" },
-              { stat: "$1.4M", label: "Monthly traffic value of the leading platform", color: "#0058c3" },
-              { stat: "82", label: "Domain Rating of the market leader", color: "#7c3aed" },
               { stat: "$111–180", label: "Typical annual subscription cost", color: "#dc2626" },
               { stat: "14 days", label: "Free trial window before code deactivation", color: "#dc2626" },
-              { stat: "76%", label: "Users who report frustration with QR expiration", color: "#ea580c" },
             ].map(({ stat, label, color }) => (
               <div key={stat} style={{ background: "#fff", borderRadius: 8, padding: "16px 18px", border: "1px solid rgba(74,85,104,0.09)" }}>
                 <div style={{ fontSize: 24, fontWeight: 800, color, marginBottom: 4 }}>{stat}</div>
