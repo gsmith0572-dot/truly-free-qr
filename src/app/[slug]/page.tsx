@@ -217,7 +217,7 @@ const PAGE_DATA: Record<string, Omit<NichePageProps, 'slug'>> = {
   'dynamic-qr-code-generator': {
     industry: 'Dynamic',
     headline: 'Free Dynamic QR Code Generator — No Expiration, No Subscription, No Free Trial Trap',
-    subheadline: 'The only dynamic QR generator where free means permanent. Create QR codes that never expire, edit the destination URL anytime, and track real-time scan analytics — all without an account or credit card. Not a 14-day trial. Forever.',
+    subheadline: 'Create QR codes that never expire, edit the destination URL anytime, and track real-time scan analytics — all without an account or credit card. Not a 14-day trial. Forever.',
     ctaLabel: 'Create Free Dynamic QR — No Expiration',
     ctaHref: '/',
     painKeyword: 'users switching from paid QR generators',
@@ -250,7 +250,7 @@ const PAGE_DATA: Record<string, Omit<NichePageProps, 'slug'>> = {
   'permanent-qr-code-free': {
     industry: 'Permanent',
     headline: 'Permanent Free QR Code — Never Expires, No Credit Card, No 14-Day Trial Bait-and-Switch',
-    subheadline: 'The only QR generator that guarantees your codes stay active forever. Print on signage, packaging, books, and physical installations with full confidence. No subscription renewal that deactivates your code. No trial period. Permanent.',
+    subheadline: 'QR codes that do not expire. Print on signage, packaging, books, and physical installations with full confidence. No subscription renewal that deactivates your code. No trial period. Permanent.',
     ctaLabel: 'Create Permanent QR — Free Forever',
     ctaHref: '/',
     painKeyword: 'users need permanent QR codes without subscriptions',

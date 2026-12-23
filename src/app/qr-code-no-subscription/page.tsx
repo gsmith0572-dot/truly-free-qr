@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'QR Code Generator No Subscription — Truly Free, Always',
-    description: 'The only QR generator with zero subscription model. Dynamic codes, real-time analytics, SVG export — permanently free.',
+    description: 'A QR generator with no subscription and no paid plan. Dynamic codes, real-time analytics, SVG export — permanently free.',
     url: 'https://trulyfreeqr.com/qr-code-no-subscription',
     siteName: 'Truly Free QR',
     type: 'website',
@@ -41,7 +41,7 @@ const schema = {
         {
           '@type': 'Question',
           name: 'Is there a QR code generator with no subscription?',
-          acceptedAnswer: { '@type': 'Answer', text: 'Yes. Truly Free QR is the only generator that provides dynamic QR codes with zero subscription model. There is no trial period, no credit card requirement, and no hidden fees. The service is ad-supported, which means you get premium features permanently free.' },
+          acceptedAnswer: { '@type': 'Answer', text: 'Yes. Truly Free QR makes dynamic QR codes with no subscription. There is no trial period, no credit card requirement, and no hidden fees. The service is designed to be funded by advertising.' },
         },
         {
           '@type': 'Question',

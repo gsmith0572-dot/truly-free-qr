@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Free QR Code for Restaurants — Dynamic Menu QR, Never Expires',
-    description: 'The only QR generator built for restaurants that guarantees your codes never expire. Update menus, track scans, download SVG — all free.',
+    description: 'QR codes for restaurant menus that do not expire. Update menus, track scans, download SVG — all free.',
     url: 'https://trulyfreeqr.com/qr-code-for-restaurants',
     siteName: 'Truly Free QR',
     type: 'website',
