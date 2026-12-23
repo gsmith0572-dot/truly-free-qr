@@ -133,9 +133,9 @@ export default function ArticleHowToCreateQRCodeFree() {
 
         <section style={{ marginBottom: 40 }}>
           <h2 style={h2Style}>Why Truly Free QR Is Actually Free (No Hidden Costs)</h2>
-          <p style={pStyle}>Truly Free QR is free because it runs on display advertising, not subscriptions. Ads appear on the generator and blog pages — not on the QR code scan redirect, which would be annoying and unprofessional.</p>
+          <p style={pStyle}>Truly Free QR is designed to be funded by advertising, not subscriptions. Ads never go on the scan redirect: whoever scans your code goes straight to your link.</p>
           <p style={pStyle}>I do not show ads on the QR code scan redirect page. That would be annoying and would make your customers suspicious. I do not require accounts or emails. I do not have a &quot;Pro&quot; plan that unlocks basic features. What you see is what you get. Custom colors? Free. Logo embedding? Free. Analytics? Free for dynamic codes. No expiration? Free forever.</p>
-          <p style={{ ...pStyle, margin: 0 }}>My costs are server hosting (about $20/month) and domain registration ($15/year). Ad revenue covers that and leaves a small surplus. I&apos;m not getting rich. I built this because I needed it for my own business and I was tired of subscription traps. If you find it useful, that&apos;s enough for me.</p>
+          <p style={{ ...pStyle, margin: 0 }}>There is no paid plan behind the free one. If the tool is useful to you, that&apos;s enough for me.</p>
         </section>
 
         <section style={{ marginBottom: 40 }}>
@@ -159,7 +159,7 @@ export default function ArticleHowToCreateQRCodeFree() {
 
         <div style={{ background: "linear-gradient(160deg,#08122a,#0c1e45)", borderRadius: 12, padding: "40px 28px", textAlign: "center", color: "#fff", marginBottom: 40 }}>
           <h2 style={{ fontSize: "clamp(18px,3vw,26px)", fontWeight: 800, letterSpacing: "-0.02em", margin: "0 0 10px" }}>The only truly free QR code generator</h2>
-          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", margin: "0 0 8px" }}>Unlimited dynamic QR codes. No account. No expiration. No subscription. Ever.</p>
+          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", margin: "0 0 8px" }}>Free dynamic QR codes. No account. No expiration. No subscription. Ever.</p>
           <p style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", margin: "0 0 24px" }}>Monetized by advertising, not by locking your printed materials behind a paywall.</p>
           <Link href="/" style={{ padding: "13px 32px", background: "linear-gradient(135deg,#0058c3,#0070f3)", color: "#fff", borderRadius: 4, fontSize: 14, fontWeight: 700, textDecoration: "none" }}>Create Free QR Code Now</Link>
         </div>

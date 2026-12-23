@@ -76,7 +76,7 @@ export default function ArticleQRRealEstateFlyerFree() {
           <p style={pStyle}>Let me explain the math. You print 500 flyers for a listing. Each flyer costs about $0.50 to $1.00 depending on quality. That&apos;s $250–$500 per run. If the property sells before you distribute all the flyers, you&apos;ve wasted that money. With static QR codes, you have no choice but to throw them away. With dynamic, you repurpose them.</p>
           <p style={pStyle}>Imagine you have a listing that sits for 60 days. You print flyers at day 1. On day 30, you reduce the price. On day 45, you add a virtual tour. On day 60, the property sells. With dynamic QR codes, you update the destination each time. The flyers you printed on day 1 still work. They point to the current price, the current tour, and eventually to a &quot;sold – see similar homes&quot; page. That&apos;s not possible with static codes.</p>
           <p style={pStyle}>Real estate competitors know this. That&apos;s why they lock dynamic codes behind subscriptions. QR Code Generator&apos;s $108 annual plan seems cheap until you realize you need it for every listing. If you have 20 active listings, you need 20 dynamic codes. That&apos;s fine – their plan usually allows unlimited codes. But $108 a year is still money out of your pocket. Why pay when you can get the same for free?</p>
-          <p style={{ ...pStyle, margin: 0 }}>Truly Free QR gives you unlimited dynamic codes, unlimited scans, unlimited editing. The only cost is seeing an ad on the generator dashboard. For a real estate agent, that&apos;s a no-brainer. Save $108 a year. Spend it on gas for open house signs.</p>
+          <p style={{ ...pStyle, margin: 0 }}>Truly Free QR gives you free dynamic codes with no scan limit, and you can edit them whenever you need. There is no subscription. For a real estate agent, that&apos;s a no-brainer. Save $108 a year. Spend it on gas for open house signs.</p>
         </section>
 
         <section style={{ marginBottom: 40 }}>
@@ -92,8 +92,8 @@ export default function ArticleQRRealEstateFlyerFree() {
 
         <section style={{ marginBottom: 40 }}>
           <h2 style={h2Style}>Why Truly Free QR Never Expires</h2>
-          <p style={pStyle}>Truly Free QR is free because it is ad-supported, not subscription-based. Display ads appear on the generator and blog pages — never on the scan redirect, which would be unprofessional. The advertising revenue covers hosting costs with no need to charge users.</p>
-          <p style={pStyle}>My server costs are low. Each dynamic QR code is a tiny database record. Even with thousands of real estate agents generating hundreds of codes each, my costs are under $100 a month. Ad revenue covers that. There&apos;s no need for a $108 annual fee. Competitors charge that because they have investors and marketing budgets. I don&apos;t.</p>
+          <p style={pStyle}>Truly Free QR is designed to be funded by advertising, not subscriptions. Ads never go on the scan redirect: whoever scans your code goes straight to your link.</p>
+          <p style={pStyle}>A dynamic QR code is a small database record: a short link and the address it points to. You can make one for each listing without paying an annual fee.</p>
           <p style={{ ...pStyle, margin: 0 }}>Safe-Scan checks your listing link. When you create or edit the code, it only accepts https links, rejects URL shorteners and high-risk addresses, and asks Google Safe Browsing whether the page is known for malware or phishing. That catches a bad link before you print a stack of flyers. It does not re-check on every scan, so open your own flyer code now and then, especially before an open house.</p>
         </section>
 
@@ -113,7 +113,7 @@ export default function ArticleQRRealEstateFlyerFree() {
 
         <div style={{ background: "linear-gradient(160deg,#08122a,#0c1e45)", borderRadius: 12, padding: "40px 28px", textAlign: "center", color: "#fff", marginBottom: 40 }}>
           <h2 style={{ fontSize: "clamp(18px,3vw,26px)", fontWeight: 800, letterSpacing: "-0.02em", margin: "0 0 10px" }}>The only truly free QR code generator</h2>
-          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", margin: "0 0 8px" }}>Unlimited dynamic QR codes. No account. No expiration. No subscription. Ever.</p>
+          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", margin: "0 0 8px" }}>Free dynamic QR codes. No account. No expiration. No subscription. Ever.</p>
           <p style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", margin: "0 0 24px" }}>Monetized by advertising, not by locking your printed materials behind a paywall.</p>
           <Link href="/" style={{ padding: "13px 32px", background: "linear-gradient(135deg,#0058c3,#0070f3)", color: "#fff", borderRadius: 4, fontSize: 14, fontWeight: 700, textDecoration: "none" }}>Create Free QR Code Now</Link>
         </div>

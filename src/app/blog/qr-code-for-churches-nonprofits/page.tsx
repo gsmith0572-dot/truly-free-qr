@@ -26,7 +26,7 @@ const speakableSchema = {
 const faqSchema = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: 'Can churches use QR codes for free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Truly Free QR generates unlimited dynamic QR codes at no cost, permanently. There is no trial period and no subscription. This makes it ideal for churches and nonprofits with limited budgets.' } },
+    { '@type': 'Question', name: 'Can churches use QR codes for free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Truly Free QR makes dynamic QR codes at no cost, and they do not expire. There is no trial period and no subscription. This makes it ideal for churches and nonprofits with limited budgets.' } },
     { '@type': 'Question', name: 'What can a church use a QR code for?', acceptedAnswer: { '@type': 'Answer', text: 'Churches use QR codes for donation links, sermon recordings, event registrations, prayer request forms, bulletin supplements, livestream links, and volunteer sign-ups. Dynamic QR codes let you update the destination without reprinting bulletins.' } },
     { '@type': 'Question', name: 'Can I update the QR code link without reprinting?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Dynamic QR codes store a short redirect URL. You can change the destination — from a Christmas service link to Easter, for example — without reprinting any materials. The code on your bulletin stays the same.' } },
     { '@type': 'Question', name: 'Are QR code donations safe for church members?', acceptedAnswer: { '@type': 'Answer', text: 'Every dynamic QR code on Truly Free QR is checked with Safe-Scan when you create or edit it: https only, no URL shorteners, and a Google Safe Browsing lookup. That catches a flagged donation link before you print it. The check does not repeat on every scan, so test your codes from time to time.' } },
@@ -73,7 +73,7 @@ export default function QRCodeChurchesNonprofits() {
           <div className="aeo-capsule" style={{ background: '#f0f4ff', borderLeft: '4px solid #2563eb', borderRadius: 8, padding: '24px 28px', marginBottom: 32 }}>
             <h2 style={{ fontSize: 18, fontWeight: 700, color: '#181c1e', margin: '0 0 12px' }}>Can churches and nonprofits get free QR codes?</h2>
             <p className="aeo-answer" style={{ fontSize: 15, color: '#4a5568', lineHeight: 1.7, margin: 0 }}>
-              Yes. Truly Free QR generates unlimited dynamic QR codes at no cost, permanently, with no trial period or subscription. Churches use them for donation links, sermon recordings, event registration, and bulletin supplements — updating the destination anytime without reprinting, with Safe-Scan link checks built in.
+              Yes. Truly Free QR makes dynamic QR codes at no cost, and they do not expire, with no trial period or subscription. Churches use them for donation links, sermon recordings, event registration, and bulletin supplements — updating the destination anytime without reprinting, with Safe-Scan link checks built in.
             </p>
           </div>
 
@@ -144,7 +144,7 @@ export default function QRCodeChurchesNonprofits() {
           <section style={{ marginBottom: 40 }}>
             <h2 style={h2Style}>Frequently Asked Questions</h2>
             {[
-              { q: 'Can churches use QR codes for free?', a: 'Yes. Truly Free QR generates unlimited dynamic QR codes at no cost, permanently. No trial period, no subscription, no expiration.' },
+              { q: 'Can churches use QR codes for free?', a: 'Yes. Truly Free QR makes dynamic QR codes at no cost, and they do not expire. No trial period, no subscription, no expiration.' },
               { q: 'Can I update the QR code link without reprinting?', a: 'Yes. Dynamic QR codes let you change the destination URL at any time from your dashboard. The printed code never changes.' },
               { q: 'What should a church QR code link to?', a: 'Donation pages, sermon recordings, event registrations, prayer request forms, livestreams, and volunteer sign-ups are the most common uses.' },
               { q: 'Are the QR codes safe for congregation members to scan?', a: 'Safe-Scan checks every destination when the code is created or edited (https only, no URL shorteners, Google Safe Browsing lookup). It does not re-check on every scan, so test your codes from time to time.' },

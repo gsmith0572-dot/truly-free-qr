@@ -5,7 +5,7 @@ import Link from "next/link"
 
 export const metadata: Metadata = {
   title: "QR Code Generator for Events (Free)",
-  description: "Events have temporary needs but permanent costs. Truly Free QR gives you unlimited dynamic QR codes for free. Here's how to run your event's QR infrastructure for zero dollars.",
+  description: "Events have temporary needs but permanent costs. Truly Free QR gives you free dynamic QR codes. Here's how to run your event's QR infrastructure for zero dollars.",
   alternates: { canonical: "https://trulyfreeqr.com/blog/qr-code-generator-events-free" },
 }
 
@@ -77,7 +77,7 @@ export default function ArticleQRGeneratorEventsFree() {
           <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "32px", paddingBottom: "24px", borderBottom: "1px solid rgba(74,85,104,0.1)" }}><Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} /><div><span style={{ fontSize: "14px", fontWeight: 600, color: "#181c1e", letterSpacing: "-0.01em" }}>George Smith</span><span style={{ fontSize: "13px", color: "#718096", letterSpacing: "-0.01em" }}> — Founder, Klickify Agency</span></div></div>
           <p style={pStyle}>You&apos;re organizing a community festival. You need QR codes for ticket sales, event schedules, volunteer check-in, and sponsor links. You look at event QR code providers. They want $29 per month for &quot;event packages.&quot; $59 for &quot;premium.&quot; $199 for &quot;enterprise.&quot; Your festival has no budget for software – every dollar goes to porta-potties and sound systems.</p>
           <p style={pStyle}>I built Truly Free QR for exactly this situation. Events have temporary needs but permanent costs. You don&apos;t need a subscription. You need a few QR codes that work for a weekend and then you never use them again. Or you need codes that you can update as the event schedule changes.</p>
-          <p style={{ ...pStyle, margin: 0 }}>Truly Free QR gives you unlimited dynamic QR codes for free. Create a code for ticket sales. Another for the schedule. Another for the map. Update them as details change. No subscription. No expiration. Here&apos;s how to run your event&apos;s QR infrastructure for zero dollars.</p>
+          <p style={{ ...pStyle, margin: 0 }}>Truly Free QR gives you free dynamic QR codes. Create a code for ticket sales. Another for the schedule. Another for the map. Update them as details change. No subscription. No expiration. Here&apos;s how to run your event&apos;s QR infrastructure for zero dollars.</p>
         </section>
 
         <section style={{ marginBottom: 40 }}>
@@ -126,7 +126,7 @@ export default function ArticleQRGeneratorEventsFree() {
 
         <div style={{ background: "linear-gradient(160deg,#08122a,#0c1e45)", borderRadius: 12, padding: "40px 28px", textAlign: "center", color: "#fff", marginBottom: 40 }}>
           <h2 style={{ fontSize: "clamp(18px,3vw,26px)", fontWeight: 800, letterSpacing: "-0.02em", margin: "0 0 10px" }}>The only truly free QR code generator</h2>
-          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", margin: "0 0 8px" }}>Unlimited dynamic QR codes. No account. No expiration. No subscription. Ever.</p>
+          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", margin: "0 0 8px" }}>Free dynamic QR codes. No account. No expiration. No subscription. Ever.</p>
           <p style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", margin: "0 0 24px" }}>Monetized by advertising, not by locking your printed materials behind a paywall.</p>
           <Link href="/" style={{ padding: "13px 32px", background: "linear-gradient(135deg,#0058c3,#0070f3)", color: "#fff", borderRadius: 4, fontSize: 14, fontWeight: 700, textDecoration: "none" }}>Create Free QR Code Now</Link>
         </div>

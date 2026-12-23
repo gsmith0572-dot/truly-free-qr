@@ -73,7 +73,7 @@ export default function PermanentQRPage() {
         <div style={{ marginBottom: 48 }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(0,88,195,0.07)', border: '1px solid rgba(0,88,195,0.2)', borderRadius: 2, padding: '4px 10px', fontSize: 11, fontWeight: 700, color: '#0058c3', letterSpacing: '0.06em', marginBottom: 16 }}>✦ PERMANENT — ZERO COST — FOREVER</div>
           <h1 style={{ fontSize: 36, fontWeight: 700, color: '#181c1e', letterSpacing: '-0.02em', lineHeight: 1.2, margin: '0 0 16px' }}>Permanent Free QR Codes — Static and Dynamic, Never Expire</h1>
-          <p style={{ fontSize: 16, color: '#4a5568', lineHeight: 1.7, margin: '0 0 24px' }}>The only QR code generator that guarantees permanent activation at zero cost. No 14-day trial. No bait-and-switch. No credit card. Your codes stay active forever — print them with confidence.</p>
+          <p style={{ fontSize: 16, color: '#4a5568', lineHeight: 1.7, margin: '0 0 24px' }}>Free QR codes that do not expire, static or dynamic. No 14-day trial. No bait-and-switch. No credit card. Your codes stay active forever — print them with confidence.</p>
           <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'linear-gradient(135deg,#0058c3,#0070f3)', color: '#fff', borderRadius: 4, padding: '14px 28px', fontSize: 15, fontWeight: 700, textDecoration: 'none' }}>Create Your Permanent QR Code Free →</Link>
         </div>
 

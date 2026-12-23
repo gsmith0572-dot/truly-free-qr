@@ -92,8 +92,8 @@ export default function ArticleFreeDynamicQRNoExpiration() {
 
         <section style={{ marginBottom: 40 }}>
           <h2 style={h2Style}>Why Truly Free QR Never Expires (And How We Pay for It)</h2>
-          <p style={pStyle}>Truly Free QR is ad-supported, not subscription-based. Display ads appear on the generator dashboard and blog articles — not on the scan redirect page, which would be annoying and would break trust. The ad revenue covers hosting costs with nothing left to charge users for.</p>
-          <p style={pStyle}>The reason I can keep codes free forever is technical. A dynamic QR code is just a pointer. The code itself is a short URL that redirects to your real destination. My server stores that redirect mapping. Every time someone scans, my server looks up the destination and sends them there. This costs me a tiny amount of bandwidth – about 0.0001 cents per scan. With ad revenue, I come out slightly ahead. There&apos;s no need to charge you $9 a month. That would be pure profit for most providers.</p>
+          <p style={pStyle}>Truly Free QR is designed to be funded by advertising, not subscriptions. Ads never go on the scan redirect: whoever scans your code goes straight to your link.</p>
+          <p style={pStyle}>A dynamic QR code is a pointer. The printed code holds a short link, and my server stores the address it leads to. When someone scans, the server looks up that address and sends them there. When you edit the code, only the stored address changes, so the printed code stays the same.</p>
           <p style={{ ...pStyle, margin: 0 }}>Safe-Scan is my link check. When you create or edit a code, my system accepts only https links, rejects URL shorteners and high-risk addresses, and asks Google Safe Browsing whether the destination is known for malware or phishing. If it is, the code is not created. Every code also gets a Safe-Scan page that shows the destination and the results. The check runs at creation and edit time, not on every scan, so it will not catch a page that turns bad later or a sticker placed over your printed code. Quishing keeps growing: the Anti-Phishing Working Group counted 716,306 malicious QR codes in the third quarter of 2025 alone.</p>
         </section>
 
@@ -113,7 +113,7 @@ export default function ArticleFreeDynamicQRNoExpiration() {
 
         <div style={{ background: "linear-gradient(160deg,#08122a,#0c1e45)", borderRadius: 12, padding: "40px 28px", textAlign: "center", color: "#fff", marginBottom: 40 }}>
           <h2 style={{ fontSize: "clamp(18px,3vw,26px)", fontWeight: 800, letterSpacing: "-0.02em", margin: "0 0 10px" }}>The only truly free QR code generator</h2>
-          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", margin: "0 0 8px" }}>Unlimited dynamic QR codes. No account. No expiration. No subscription. Ever.</p>
+          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", margin: "0 0 8px" }}>Free dynamic QR codes. No account. No expiration. No subscription. Ever.</p>
           <p style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", margin: "0 0 24px" }}>Monetized by advertising, not by locking your printed materials behind a paywall.</p>
           <Link href="/" style={{ padding: "13px 32px", background: "linear-gradient(135deg,#0058c3,#0070f3)", color: "#fff", borderRadius: 4, fontSize: 14, fontWeight: 700, textDecoration: "none" }}>Create Free QR Code Now</Link>
         </div>

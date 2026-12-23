@@ -28,7 +28,7 @@ const faqSchema = {
     { "@type": "Question", name: "How large should the QR code be on my packaging?", acceptedAnswer: { "@type": "Answer", text: "Minimum 0.75 inches (2cm) for most products. For items that will be viewed from a distance (like cereal boxes on a top shelf), make it 1.5 inches. For small products like lip balm, you can go down to 0.5 inches, but test thoroughly. The general rule: the scanning distance in inches divided by 10 equals the minimum code size in inches. So if someone scans from 10 inches away, the code should be at least 1 inch." } },
     { "@type": "Question", name: "Will the QR code survive the packaging printing process?", acceptedAnswer: { "@type": "Answer", text: "Most digital printing is fine. Flexographic printing (common on corrugated boxes) can sometimes blur fine details. Ask your printer for a proof before full production. If the code looks fuzzy, increase the size or simplify the design (remove the logo). Test a sample by scanning with a phone." } },
     { "@type": "Question", name: "How does Truly Free QR compare to QR Code Generator's packaging solution?", acceptedAnswer: { "@type": "Answer", text: "QR Code Generator charges $108 a year for dynamic codes. They offer similar features – editability, analytics, custom colors. The difference is price and expiration. Their free dynamic codes expire after 14 days, so you cannot use the free tier for packaging. You must pay. I offer the same functionality for free, forever. The only tradeoff is you see ads on my dashboard. That's a small price for saving $108 a year." } },
-    { "@type": "Question", name: "Can I use Truly Free QR for high-volume products (e.g., 100,000 units)?", acceptedAnswer: { "@type": "Answer", text: "Yes. My server can handle millions of scans. The only limitation is that you must generate each QR code individually (no bulk generation yet). For 100,000 units, that's impractical. If you need bulk generation, email me at info@klickifyagency.com. I can help with a custom solution. But for small to medium runs (under 1,000 units), the free generator works fine." } },
+    { "@type": "Question", name: "Can I use Truly Free QR for high-volume products (e.g., 100,000 units)?", acceptedAnswer: { "@type": "Answer", text: "There is no scan limit per code. The main limitation is that you must generate each QR code individually (no bulk generation yet). For 100,000 units, that's impractical. If you need bulk generation, email me at info@klickifyagency.com. I can help with a custom solution. But for small to medium runs (under 1,000 units), the free generator works fine." } },
   ],
 }
 
@@ -92,8 +92,8 @@ export default function ArticleQRProductPackagingFree() {
 
         <section style={{ marginBottom: 40 }}>
           <h2 style={h2Style}>Why Truly Free QR Never Expires</h2>
-          <p style={pStyle}>Truly Free QR is free because it is ad-supported, not subscription-based. Display ads appear on the generator dashboard — never on the scan redirect, which would look unprofessional on your packaging materials.</p>
-          <p style={pStyle}>My costs are minimal. Each dynamic QR code is a tiny database record – a few bytes. Even a million codes cost me less than $10 per month in storage. Scans cost about $0.00001 each. Ad revenue easily covers this. There&apos;s no need to charge you a subscription. The only reason competitors charge is because they have investors and sales teams. I don&apos;t.</p>
+          <p style={pStyle}>Truly Free QR is designed to be funded by advertising, not subscriptions. Ads never go on the scan redirect: whoever scans your code goes straight to your link.</p>
+          <p style={pStyle}>A dynamic QR code is a small database record: a short link and the address it points to. That is why it can be offered without a subscription.</p>
           <p style={{ ...pStyle, margin: 0 }}>Safe-Scan checks your product page link when you create or edit the code: https only, no URL shorteners, and a Google Safe Browsing lookup. Packaging stays in circulation for a long time, so the page behind the code matters for years. The check runs at creation and edit time, not on every scan, so review the page behind each code now and then.</p>
         </section>
 
@@ -113,7 +113,7 @@ export default function ArticleQRProductPackagingFree() {
 
         <div style={{ background: "linear-gradient(160deg,#08122a,#0c1e45)", borderRadius: 12, padding: "40px 28px", textAlign: "center", color: "#fff", marginBottom: 40 }}>
           <h2 style={{ fontSize: "clamp(18px,3vw,26px)", fontWeight: 800, letterSpacing: "-0.02em", margin: "0 0 10px" }}>The only truly free QR code generator</h2>
-          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", margin: "0 0 8px" }}>Unlimited dynamic QR codes. No account. No expiration. No subscription. Ever.</p>
+          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", margin: "0 0 8px" }}>Free dynamic QR codes. No account. No expiration. No subscription. Ever.</p>
           <p style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", margin: "0 0 24px" }}>Monetized by advertising, not by locking your printed materials behind a paywall.</p>
           <Link href="/" style={{ padding: "13px 32px", background: "linear-gradient(135deg,#0058c3,#0070f3)", color: "#fff", borderRadius: 4, fontSize: 14, fontWeight: 700, textDecoration: "none" }}>Create Free QR Code Now</Link>
         </div>

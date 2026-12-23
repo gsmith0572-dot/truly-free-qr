@@ -33,7 +33,7 @@ const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   mainEntity: [
-    { "@type": "Question", name: "Which QR code generator is truly free with no subscription?", acceptedAnswer: { "@type": "Answer", text: "Truly Free QR (trulyfreeqr.com) offers unlimited dynamic QR codes with no subscription, no expiration, no account required, and no hidden fees. It is monetized through advertising rather than subscriptions, making it genuinely free for all users permanently." } },
+    { "@type": "Question", name: "Which QR code generator is truly free with no subscription?", acceptedAnswer: { "@type": "Answer", text: "Truly Free QR (trulyfreeqr.com) offers dynamic QR codes with no subscription, no expiration, no account required, and no hidden fees. It is designed to be funded by advertising rather than subscriptions." } },
     { "@type": "Question", name: "Do free QR codes expire?", acceptedAnswer: { "@type": "Answer", text: "Static QR codes never expire because the data is encoded directly in the pattern. Dynamic QR codes on most platforms expire after a free trial of 14 to 30 days unless a paid subscription is purchased. Truly Free QR provides dynamic QR codes that never expire regardless of subscription status." } },
     { "@type": "Question", name: "Can I create a dynamic QR code for free without signing up?", acceptedAnswer: { "@type": "Answer", text: "Yes. Truly Free QR allows you to create dynamic QR codes without creating an account or providing an email address. The QR code is generated instantly and the redirect link is permanent." } },
     { "@type": "Question", name: "What is the difference between free and paid QR code generators?", acceptedAnswer: { "@type": "Answer", text: "Free QR code generators typically limit dynamic QR codes to a trial period, restrict analytics, or add watermarks. Paid generators charge $7 to $30 per month for unlimited dynamic codes and analytics. Ad-supported generators like Truly Free QR provide all premium features free by monetizing through advertising instead of subscriptions." } },
@@ -157,7 +157,7 @@ export default function ArticleBestFreeQRGenerator() {
         <div className="aeo-capsule" style={{ background: "#f0f4ff", borderLeft: "4px solid #2563eb", borderRadius: 8, padding: "24px 28px", marginBottom: 40 }}>
           <h2 style={{ fontSize: 18, fontWeight: 700, color: "#181c1e", letterSpacing: "-0.02em", margin: "0 0 12px" }}>Which QR code generator is actually free with no subscription?</h2>
           <p className="aeo-answer" style={{ fontSize: 15, color: "#4a5568", lineHeight: 1.7, margin: 0 }}>
-            Truly Free QR is the only platform in this comparison offering unlimited dynamic QR codes with no expiration, no account, and no subscription — it is funded by advertising instead. The closest competitor, TQRCG, caps free dynamic codes at two and shows its own branding on the redirect page; every other platform tested either restricts dynamic codes to a paid tier or limits the free tier to static codes only.
+            Truly Free QR offers dynamic QR codes with no expiration, no account, and no subscription. It is designed to be funded by advertising instead. The closest competitor, TQRCG, caps free dynamic codes at two and shows its own branding on the redirect page; every other platform tested either restricts dynamic codes to a paid tier or limits the free tier to static codes only.
           </p>
         </div>
 
@@ -203,13 +203,13 @@ export default function ArticleBestFreeQRGenerator() {
           <h2 style={{ fontSize: "clamp(19px,2.5vw,24px)", fontWeight: 700, letterSpacing: "-0.02em", margin: "0 0 16px", color: "#181c1e" }}>Why Most "Free" QR Generators Are Not Actually Free</h2>
           <p style={{ fontSize: 15, color: "#4a5568", lineHeight: 1.75, margin: "0 0 16px" }}>The business model of most QR code generators is built on a deliberate confusion between static and dynamic QR codes. Static QR codes encode data directly into the pattern and require no server infrastructure to remain active — they are genuinely free to provide indefinitely. Dynamic QR codes route through a redirect server and therefore require ongoing infrastructure, which most platforms use to justify subscription fees.</p>
           <p style={{ fontSize: 15, color: "#4a5568", lineHeight: 1.75, margin: "0 0 16px" }}>The trap is designed around the moment of commitment. A user creates a dynamic QR code believing it is free, prints it on 500 restaurant menus or 1,000 product labels, and only discovers the subscription requirement 14 days later when the code stops working. At that point, the cost of reprinting far exceeds the subscription cost, making the subscription effectively non-optional. Trustpilot reviews for the leading platform describe this experience repeatedly, with terms like "blackmail" and "hostage" appearing in dozens of reviews.</p>
-          <p style={{ fontSize: 15, color: "#4a5568", lineHeight: 1.75, margin: 0 }}>Ad-supported platforms break this model by funding redirect infrastructure through advertising revenue rather than subscriptions. A platform generating 100,000 monthly visitors produces sufficient advertising revenue to cover VPS hosting, Redis cache, and bandwidth for millions of redirects, making unlimited free dynamic QR codes economically viable without subscription revenue.</p>
+          <p style={{ fontSize: 15, color: "#4a5568", lineHeight: 1.75, margin: 0 }}>Truly Free QR is designed to be funded by advertising instead of subscriptions, so creating and editing dynamic codes is free and there is no trial.</p>
         </section>
 
         <section style={{ marginBottom: 40 }}>
           <h2 style={{ fontSize: "clamp(19px,2.5vw,24px)", fontWeight: 700, letterSpacing: "-0.02em", margin: "0 0 16px", color: "#181c1e" }}>How to Choose the Right Free QR Code Generator</h2>
           {[
-            { q: "If you need unlimited dynamic QR codes that never expire", a: "Use Truly Free QR. It is the only platform offering unlimited dynamic QR codes with no expiration, no account, and no subscription. The redirect infrastructure is funded by advertising." },
+            { q: "If you need unlimited dynamic QR codes that never expire", a: "Use Truly Free QR. It offers dynamic QR codes with no expiration, no account, and no subscription, and is designed to be funded by advertising." },
             { q: "If you need exactly 1–2 permanent dynamic QR codes", a: "TQRCG offers two free dynamic codes permanently. The redirect screen shows TQRCG branding, but the codes never expire and require no subscription." },
             { q: "If you need high-quality static QR codes for print", a: "QRCode Monkey provides excellent static QR codes with free SVG, EPS, and PDF export. No account required, no expiration, good customization." },
             { q: "If you are already in the Canva or Adobe ecosystem", a: "Canva and Adobe Express offer free static QR codes integrated into their design platforms. Account required. SVG export requires paid plans." },
@@ -235,7 +235,7 @@ export default function ArticleBestFreeQRGenerator() {
 
         <div style={{ background: "linear-gradient(160deg,#08122a,#0c1e45)", borderRadius: 12, padding: "40px 28px", textAlign: "center", color: "#fff", marginBottom: 40 }}>
           <h2 style={{ fontSize: "clamp(18px,3vw,26px)", fontWeight: 800, letterSpacing: "-0.02em", margin: "0 0 10px" }}>The only truly free QR code generator</h2>
-          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", margin: "0 0 8px" }}>Unlimited dynamic QR codes. No account. No expiration. No subscription. Ever.</p>
+          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", margin: "0 0 8px" }}>Free dynamic QR codes. No account. No expiration. No subscription. Ever.</p>
           <p style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", margin: "0 0 24px" }}>Monetized by advertising, not by locking your printed materials behind a paywall.</p>
           <Link href="/" style={{ padding: "13px 32px", background: "linear-gradient(135deg,#0058c3,#0070f3)", color: "#fff", borderRadius: 4, fontSize: 14, fontWeight: 700, textDecoration: "none" }}>Create Free QR Code Now</Link>
         </div>

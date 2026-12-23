@@ -104,8 +104,8 @@ export default function ArticleQRAnalyticsFree() {
 
         <section style={{ marginBottom: 40 }}>
           <h2 style={h2Style}>Why Truly Free QR Offers Analytics for Free (No Hidden Upsell)</h2>
-          <p style={pStyle}>Analytics cost me very little. Each scan requires me to log a row in a database: timestamp, device info, location. That&apos;s a few bytes of storage. My ad revenue easily covers it. Competitors charge for analytics because they can – it&apos;s a feature they know businesses need, so they lock it behind a paywall.</p>
-          <p style={pStyle}>I take the opposite approach. Analytics are essential for understanding your marketing ROI. Without them, you&apos;re wasting money on printed materials that might not work. I want you to succeed because successful businesses create more QR codes, which means more ad views on my dashboard. It&apos;s aligned incentives.</p>
+          <p style={pStyle}>Each scan of a dynamic code is saved with its time, device type and country. You can see the totals in My QR Codes, with no paid tier.</p>
+          <p style={pStyle}>Scan counts are included because they answer a basic question: is anyone using the code you printed? Without them, you cannot tell which flyer, table card or sign is working.</p>
           <p style={{ ...pStyle, margin: 0 }}>My analytics dashboard is simple but functional. It doesn&apos;t have fancy charts or real-time updates (updates every few minutes). But it gives you the core data you need: how many scans, when, from where, and on what devices. For a small business, that&apos;s plenty. If you need enterprise-grade analytics with heatmaps and user journeys, you&apos;ll need a paid tool. But for 90% of use cases, mine is sufficient.</p>
         </section>
 
@@ -125,7 +125,7 @@ export default function ArticleQRAnalyticsFree() {
 
         <div style={{ background: "linear-gradient(160deg,#08122a,#0c1e45)", borderRadius: 12, padding: "40px 28px", textAlign: "center", color: "#fff", marginBottom: 40 }}>
           <h2 style={{ fontSize: "clamp(18px,3vw,26px)", fontWeight: 800, letterSpacing: "-0.02em", margin: "0 0 10px" }}>The only truly free QR code generator</h2>
-          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", margin: "0 0 8px" }}>Unlimited dynamic QR codes. No account. No expiration. No subscription. Ever.</p>
+          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", margin: "0 0 8px" }}>Free dynamic QR codes. No account. No expiration. No subscription. Ever.</p>
           <p style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", margin: "0 0 24px" }}>Monetized by advertising, not by locking your printed materials behind a paywall.</p>
           <Link href="/" style={{ padding: "13px 32px", background: "linear-gradient(135deg,#0058c3,#0070f3)", color: "#fff", borderRadius: 4, fontSize: 14, fontWeight: 700, textDecoration: "none" }}>Create Free QR Code Now</Link>
         </div>

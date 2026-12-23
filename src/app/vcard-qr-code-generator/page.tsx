@@ -93,7 +93,7 @@ export default function VCardQRPage() {
           {[
             ['1. Select vCard Tab', 'Go to Truly Free QR and click the vCard tab. Enter your contact details — name, phone, email, company, and website. All fields are optional except your name.'],
             ['2. Preview Instantly', 'Your QR code generates in real time as you type. Test it with your phone camera before downloading to confirm all details are correct.'],
-            ['3. Download and Print', 'Download in PNG (3000×3000px) for digital use or SVG vector for business card print. Add to your business card design, email signature, or LinkedIn profile.'],
+            ['3. Download and Print', 'Download in PNG (1100×1100 px) for digital use or SVG vector for business card print. Add to your business card design, email signature, or LinkedIn profile.'],
           ].map(([title, desc]) => (
             <div key={String(title)} style={{ display: 'flex', gap: 16, marginBottom: 20 }}>
               <div style={{ flexShrink: 0, width: 32, height: 32, background: 'linear-gradient(135deg,#0058c3,#0070f3)', borderRadius: 4, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 13, fontWeight: 700 }}>{String(title)[0]}</div>

@@ -116,7 +116,7 @@ export default function RestaurantQRPage() {
           {[
             ['1. Paste Your Menu URL', 'Enter the URL of your online menu — Google Drive PDF, website, or any link. The generator creates a QR code instantly, no account needed.'],
             ['2. Click Make Dynamic (Free)', 'Your code is saved to our server. The redirect is looked up in a Redis cache on a dedicated server, so it takes only a few milliseconds there.'],
-            ['3. Download and Print', 'Download in PNG (3000×3000px) or SVG vector for unlimited print scaling. When your menu changes, update the destination from your dashboard — no reprinting.'],
+            ['3. Download and Print', 'Download in PNG (1100×1100 px) or SVG vector for unlimited print scaling. When your menu changes, update the destination from your dashboard — no reprinting.'],
           ].map(([title, desc]) => (
             <div key={String(title)} style={{ display: 'flex', gap: 16, marginBottom: 20 }}>
               <div style={{ flexShrink: 0, width: 32, height: 32, background: 'linear-gradient(135deg,#0058c3,#0070f3)', borderRadius: 4, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 13, fontWeight: 700 }}>{String(title)[0]}</div>

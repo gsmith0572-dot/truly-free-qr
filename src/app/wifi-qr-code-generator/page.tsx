@@ -82,7 +82,7 @@ export default function WiFiQRPage() {
           {[
             ['1. Select WiFi Tab', 'Go to the Truly Free QR generator and click the WiFi tab. Enter your network name (SSID), password, and security type — WPA2 for most home and business networks, WPA3 for newer routers.'],
             ['2. Generate and Preview', 'The QR code generates instantly as you type. Preview it on screen before downloading. The WiFi credentials are encoded directly in the QR pattern — no server storage, fully offline after download.'],
-            ['3. Download and Print', 'Download in PNG (3000×3000px) for digital use or SVG vector for unlimited print scaling. Place on table cards, reception signage, or menu inserts. No account required, no expiration.'],
+            ['3. Download and Print', 'Download in PNG (1100×1100 px) for digital use or SVG vector for unlimited print scaling. Place on table cards, reception signage, or menu inserts. No account required, no expiration.'],
           ].map(([title, desc]) => (
             <div key={String(title)} style={{ display: 'flex', gap: 16, marginBottom: 20 }}>
               <div style={{ flexShrink: 0, width: 32, height: 32, background: 'linear-gradient(135deg,#0058c3,#0070f3)', borderRadius: 4, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 13, fontWeight: 700 }}>{String(title)[0]}</div>

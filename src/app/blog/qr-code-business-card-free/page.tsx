@@ -92,8 +92,8 @@ export default function ArticleQRBusinessCardFree() {
 
         <section style={{ marginBottom: 40 }}>
           <h2 style={h2Style}>Why Truly Free QR Never Expires</h2>
-          <p style={pStyle}>Truly Free QR is ad-supported, not subscription-based. Display ads appear on the generator dashboard and blog pages — not on the scan redirect, which would be unprofessional and would reflect poorly on your business cards.</p>
-          <p style={pStyle}>The reason I can keep your QR code active forever is technical. Each dynamic code is just a row in a database: a short ID (like &quot;abc123&quot;) and a destination URL. There&apos;s no expiration date column. I don&apos;t automatically delete old codes. The storage cost is tiny – a million codes take up less space than a smartphone photo. So I have no incentive to expire codes. In fact, expiring codes would make me look bad and drive users away.</p>
+          <p style={pStyle}>Truly Free QR is designed to be funded by advertising, not subscriptions. Ads never go on the scan redirect: whoever scans your code goes straight to your link.</p>
+          <p style={pStyle}>A dynamic code is a row in a database: a short ID and the address it points to. There is no trial clock, and codes are not turned off for going unscanned. The code does depend on this service being online.</p>
           <p style={{ ...pStyle, margin: 0 }}>Safe-Scan checks your link when you create or edit the code: https only, no URL shorteners, and a Google Safe Browsing lookup. That catches a mistyped or flagged address before the cards are printed. It does not re-check on every scan, so open your own card code now and then to make sure the page behind it is still the one you intend.</p>
         </section>
 
@@ -113,7 +113,7 @@ export default function ArticleQRBusinessCardFree() {
 
         <div style={{ background: "linear-gradient(160deg,#08122a,#0c1e45)", borderRadius: 12, padding: "40px 28px", textAlign: "center", color: "#fff", marginBottom: 40 }}>
           <h2 style={{ fontSize: "clamp(18px,3vw,26px)", fontWeight: 800, letterSpacing: "-0.02em", margin: "0 0 10px" }}>The only truly free QR code generator</h2>
-          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", margin: "0 0 8px" }}>Unlimited dynamic QR codes. No account. No expiration. No subscription. Ever.</p>
+          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", margin: "0 0 8px" }}>Free dynamic QR codes. No account. No expiration. No subscription. Ever.</p>
           <p style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", margin: "0 0 24px" }}>Monetized by advertising, not by locking your printed materials behind a paywall.</p>
           <Link href="/" style={{ padding: "13px 32px", background: "linear-gradient(135deg,#0058c3,#0070f3)", color: "#fff", borderRadius: 4, fontSize: 14, fontWeight: 700, textDecoration: "none" }}>Create Free QR Code Now</Link>
         </div>
