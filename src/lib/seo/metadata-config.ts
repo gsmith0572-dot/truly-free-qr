@@ -13,7 +13,7 @@ export const rootMetadata: Metadata = {
   publisher: 'Truly Free QR',
   alternates: { canonical: `${BASE_URL}/`, languages: { 'en-US': `${BASE_URL}/` } },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-video-preview': -1, 'max-image-preview': 'large', 'max-snippet': -1 } },
-  openGraph: { type: 'website', locale: 'en_US', url: BASE_URL, siteName: SITE_NAME, title: 'Free QR Code Generator — Dynamic Codes That Never Expire', description: 'The only QR generator where free means free forever. Dynamic codes, real-time analytics, SVG export — zero subscriptions, zero account required.', images: [DEFAULT_OG_IMAGE] },
+  openGraph: { type: 'website', locale: 'en_US', url: BASE_URL, siteName: SITE_NAME, title: 'Free QR Code Generator — Dynamic Codes That Never Expire', description: 'Free QR codes that do not expire. No account needed. Dynamic codes, real-time analytics, SVG export — zero subscriptions, zero account required.', images: [DEFAULT_OG_IMAGE] },
   twitter: { card: 'summary_large_image', site: '@trulyfreeqr', creator: '@trulyfreeqr', title: 'Free QR Code Generator — No Expiration, No Account', description: 'Dynamic QR codes that never expire. Real-time analytics. SVG export. 100% free forever.', images: [`${BASE_URL}/og/default.png`] },
   manifest: `${BASE_URL}/manifest.json`,
   icons: { icon: [{ url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' }, { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' }], apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }] },
