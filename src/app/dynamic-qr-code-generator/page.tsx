@@ -98,7 +98,7 @@ export default function DynamicQRPage() {
           <p className="aeo-answer" style={{ fontSize: 15, color: '#4a5568', lineHeight: 1.7, margin: 0 }}>
             Truly Free QR lets you create a dynamic QR code, print it, and change its link later, free and with no account or email. Dynamic codes do not expire, and there is no trial or paid plan.
           </p>
-          <ol style={{ fontSize: 15, color: '#4a5568', lineHeight: 1.7, margin: '12px 0', paddingLeft: 22 }}>
+          <ol style={{ listStyle: 'decimal', fontSize: 15, color: '#4a5568', lineHeight: 1.7, margin: '12px 0', paddingLeft: 22 }}>
             <li>Paste your link on the <Link href="/" style={{ color: '#0058c3' }}>home page</Link> and click <strong>Make Dynamic (Free)</strong>.</li>
             <li>Download the code and print it.</li>
             <li>To change the link, open <Link href="/dashboard" style={{ color: '#0058c3' }}>My QR Codes</Link> in the same browser on the same device, click <strong>Edit</strong> and save.</li>
