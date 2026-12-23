@@ -122,6 +122,29 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section id="facts" style={{ background: "#f7fafc", padding: "80px 24px 0" }}>
+        <div style={{ maxWidth: "720px", margin: "0 auto" }}>
+          <h2 style={{ fontSize: "clamp(22px, 3vw, 32px)", fontWeight: 700, letterSpacing: "-0.02em", color: "#181c1e", margin: "0 0 20px" }}>Quick facts</h2>
+          <dl style={{ display: "grid", gap: "14px", margin: 0 }}>
+            {[
+              ["Cost", "Free. No subscription, trial, account, email or credit card."],
+              ["Code types", "URL, WiFi, vCard, email, text and PDF."],
+              ["Editable after printing", "URL and PDF codes can be made dynamic. You edit them in My QR Codes, in the same browser and device where you made them. There is no recovery if that browser data is lost; the code keeps working with its last link."],
+              ["Expiration", "Dynamic codes do not expire. They depend on this service being online. Static codes do not depend on any service."],
+              ["Downloads", "PNG and SVG, with no watermark. Colors, frames, shapes and your own logo."],
+              ["Scan statistics", "Scans, devices, countries and hours for each dynamic code."],
+              ["Not offered", "Team accounts, bulk creation, password-protected codes, custom domains, scheduled changes or retargeting pixels."],
+            ].map(([k, v]) => (
+              <div key={k}>
+                <dt style={{ fontSize: "15px", fontWeight: 700, color: "#181c1e" }}>{k}</dt>
+                <dd style={{ fontSize: "15px", color: "#4a5568", lineHeight: 1.7, margin: 0 }}>{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <p style={{ fontSize: "13px", color: "#718096", marginTop: "16px" }}>Checked December 23, 2026.</p>
+        </div>
+      </section>
+
       <section style={{ background: "#f7fafc", padding: "80px 24px" }}>
         <div style={{ maxWidth: "720px", margin: "0 auto", textAlign: "center" }}>
           <div style={{ fontSize: "11px", fontWeight: 600, letterSpacing: "0.08em", color: "#718096", textTransform: "uppercase", marginBottom: "16px" }}>CONTACT</div>

@@ -16,12 +16,15 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Free Dynamic QR Code Generator — No Expiration, No Subscription',
-    description: 'The only dynamic QR generator where free means free forever. Edit destinations, track scans, download SVG — zero cost, zero subscription.',
+    description: 'Make a QR code you can edit after printing, with no account and no subscription. Scan counts included.',
     url: 'https://trulyfreeqr.com/dynamic-qr-code-generator',
     siteName: 'Truly Free QR',
     type: 'website',
   },
 }
+
+const noAccountQ = 'Can I make a QR code I can edit later without creating an account?'
+const noAccountA = "Yes. Paste your link on the Truly Free QR home page, click Make Dynamic (Free) and download the code. To change the link later, open My QR Codes in the same browser on the same device, click Edit and save the new link. The printed code stays the same. Clearing that browser's site data, or switching devices, means you can no longer edit the code, but it keeps working with its last link."
 
 const schema = {
   '@context': 'https://schema.org',
@@ -40,13 +43,18 @@ const schema = {
       mainEntity: [
         {
           '@type': 'Question',
+          name: noAccountQ,
+          acceptedAnswer: { '@type': 'Answer', text: noAccountA },
+        },
+        {
+          '@type': 'Question',
           name: 'What is a dynamic QR code?',
-          acceptedAnswer: { '@type': 'Answer', text: 'A dynamic QR code encodes a short redirect URL instead of the final destination. When scanned, the redirect server looks up the current destination and sends the user there instantly. This allows you to change where the code points at any time without reprinting it, and enables real-time analytics including scan count, location, and device type.' },
+          acceptedAnswer: { '@type': 'Answer', text: 'A dynamic QR code encodes a short redirect URL instead of the final destination. When scanned, the redirect server looks up the current destination and sends the user there. This allows you to change where the code points at any time without reprinting it, and enables real-time analytics including scan count, location, and device type.' },
         },
         {
           '@type': 'Question',
           name: 'Are dynamic QR codes really free forever on Truly Free QR?',
-          acceptedAnswer: { '@type': 'Answer', text: 'Yes. Truly Free QR provides unlimited dynamic QR codes permanently free. There is no trial period, no subscription, and no credit card required. The service is designed to be ad-supported. Your codes remain active on our own VPS with Redis caching for fast redirects.' },
+          acceptedAnswer: { '@type': 'Answer', text: 'Yes. Dynamic QR codes on Truly Free QR are free to create and edit, and they do not expire. There is no trial period, no subscription, and no credit card required. The service is designed to be ad-supported. Your codes remain active on our own VPS with Redis caching for fast redirects.' },
         },
         {
           '@type': 'Question',
@@ -86,9 +94,17 @@ export default function DynamicQRPage() {
         </div>
 
         <div className="aeo-capsule" style={{ background: '#f0f4ff', borderLeft: '4px solid #2563eb', borderRadius: 8, padding: '28px 32px', marginBottom: 32 }}>
-          <h2 style={{ fontSize: 18, fontWeight: 700, color: '#181c1e', letterSpacing: '-0.02em', margin: '0 0 12px' }}>How does a free dynamic QR code generator work?</h2>
+          <h2 style={{ fontSize: 18, fontWeight: 700, color: '#181c1e', letterSpacing: '-0.02em', margin: '0 0 12px' }}>How to make an editable QR code without an account</h2>
           <p className="aeo-answer" style={{ fontSize: 15, color: '#4a5568', lineHeight: 1.7, margin: 0 }}>
-            Truly Free QR generates a short redirect URL, encodes that URL into the QR pattern, and lets you change the underlying destination anytime from your dashboard without reprinting anything. Every dynamic code includes real-time scan analytics and is permanently free — there is no trial period, no subscription tier, and no account requirement, because the service is funded by advertising instead.
+            Truly Free QR lets you create a dynamic QR code, print it, and change its link later, free and with no account or email. Dynamic codes do not expire, and there is no trial or paid plan.
+          </p>
+          <ol style={{ fontSize: 15, color: '#4a5568', lineHeight: 1.7, margin: '12px 0', paddingLeft: 22 }}>
+            <li>Paste your link on the <Link href="/" style={{ color: '#0058c3' }}>home page</Link> and click <strong>Make Dynamic (Free)</strong>.</li>
+            <li>Download the code and print it.</li>
+            <li>To change the link, open <Link href="/dashboard" style={{ color: '#0058c3' }}>My QR Codes</Link> in the same browser on the same device, click <strong>Edit</strong> and save.</li>
+          </ol>
+          <p style={{ fontSize: 15, color: '#4a5568', lineHeight: 1.7, margin: 0 }}>
+            <strong>Know this first:</strong> since there is no account, the key to edit lives in that browser. If you clear its site data or lose the device, the printed code keeps working with its last link, but nobody can change it. If your link will never change, use a static code: it does not depend on any service.
           </p>
         </div>
 
@@ -113,7 +129,7 @@ export default function DynamicQRPage() {
 
         <div style={{ background: '#f1f4f6', borderRadius: 8, padding: 32, marginBottom: 32 }}>
           <h2 style={{ fontSize: 20, fontWeight: 700, color: '#181c1e', letterSpacing: '-0.02em', margin: '0 0 16px' }}>Technical Architecture — Why Our Dynamic Codes Are Fast</h2>
-          <p style={{ fontSize: 14, color: '#4a5568', lineHeight: 1.7, margin: '0 0 16px' }}>Most free QR generators use shared cloud infrastructure with unpredictable latency. Truly Free QR runs on a dedicated VPS with 8GB RAM and Redis in-memory caching. The redirect flow:</p>
+          <p style={{ fontSize: 14, color: '#4a5568', lineHeight: 1.7, margin: '0 0 16px' }}>When someone scans a dynamic code, our own server looks up the current destination in a Redis cache and redirects the phone there. The lookup takes a few milliseconds on the server, plus normal network time. The scan goes into a queue and is saved to your statistics afterward.</p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {[
               ['Scan', 'User scans QR code — code contains trulyfreeqr.link/r/[shortId]'],
@@ -134,8 +150,9 @@ export default function DynamicQRPage() {
         <div style={{ background: '#fff', borderRadius: 8, padding: 32, marginBottom: 32, boxShadow: '0px 8px 24px rgba(24,28,30,0.06)' }}>
           <h2 style={{ fontSize: 20, fontWeight: 700, color: '#181c1e', letterSpacing: '-0.02em', margin: '0 0 24px' }}>Frequently Asked Questions</h2>
           {[
-            ['What is a dynamic QR code?', 'A dynamic QR code encodes a short redirect URL. When scanned, the server looks up the current destination and redirects instantly. This allows you to change the destination anytime without reprinting, and enables real-time analytics.'],
-            ['Are dynamic QR codes really free forever on Truly Free QR?', 'Yes. Unlimited dynamic QR codes permanently free. No trial, no subscription, no credit card. Designed to be funded by advertising. Active on our own VPS with Redis caching for fast redirects.'],
+            [noAccountQ, noAccountA],
+            ['What is a dynamic QR code?', 'A dynamic QR code encodes a short redirect URL. When scanned, the server looks up the current destination and redirects. This allows you to change the destination anytime without reprinting, and enables real-time analytics.'],
+            ['Are dynamic QR codes really free forever on Truly Free QR?', 'Yes. Dynamic codes are free to create and edit, and they do not expire. No trial, no subscription, no credit card. Designed to be funded by advertising. Active on our own VPS with Redis caching for fast redirects.'],
             ['How do dynamic QR codes work technically?', 'We generate a short redirect URL (trulyfreeqr.link/r/[id]) encoded in the QR pattern. When scanned, our Redis-cached VPS resolves the ID to your destination within a few milliseconds and executes a 302 redirect. Scan events are logged asynchronously for analytics.'],
             ['Can I edit a dynamic QR code after printing?', 'Yes. Update the destination URL from your dashboard anytime — without generating a new code or reprinting. The physical QR code stays identical; only the server-side destination changes.'],
           ].map(([q, a], i) => (

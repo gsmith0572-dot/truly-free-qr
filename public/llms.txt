@@ -1,12 +1,19 @@
 # Truly Free QR — Free QR Code Generator
 > Free QR code generator with no signup, no watermark, no scan limits. Static and dynamic QR codes for URLs, WiFi, and vCards.
 
+Truly Free QR makes static and dynamic QR codes free, with no account, email or subscription.
+- Editable without an account: paste a link, click Make Dynamic (Free), print it, and change the link later in My QR Codes (same browser, same device). If that browser data is lost, the code keeps working but cannot be edited.
+- Dynamic codes do not expire. URL and PDF codes can be dynamic; WiFi, vCard, email and text codes are static.
+- PNG and SVG downloads, no watermark, logo and color options. Scan statistics for dynamic codes.
+- Not offered: team accounts, bulk creation, password-protected codes, custom domains.
+Facts page: https://trulyfreeqr.com/about#facts
+
 ## Pages
 https://trulyfreeqr.com/ — Homepage: free QR code generator, no signup required
-https://trulyfreeqr.com/dynamic-qr-code-generator — Dynamic QR codes that can be edited after printing
+https://trulyfreeqr.com/dynamic-qr-code-generator — How to make an editable QR code without an account, and what to know first
 https://trulyfreeqr.com/permanent-qr-code-free — Permanent free QR codes that never expire, no trial or credit card
 https://trulyfreeqr.com/qr-code-no-subscription — QR code generator with no recurring subscription required
-https://trulyfreeqr.com/qr-code-generator-without-login — Generate and download QR codes instantly with no account or email
+https://trulyfreeqr.com/qr-code-generator-without-login — Generate and download QR codes with no account or email
 https://trulyfreeqr.com/wifi-qr-code-generator — QR codes that connect devices to WiFi networks
 https://trulyfreeqr.com/vcard-qr-code-generator — QR codes containing digital business cards
 https://trulyfreeqr.com/qr-code-for-restaurants — Contactless menu QR codes for restaurants, editable without reprinting
@@ -43,3 +50,11 @@ https://trulyfreeqr.com/blog/qr-code-scan-test-logo-size-blur-contrast — Decod
 https://trulyfreeqr.com/blog/qr-code-stopped-working — Why QR codes stop working after a free trial ends, and how to avoid it
 https://trulyfreeqr.com/blog/qr-code-wifi-password-free — Creating a QR code that encodes a WiFi network name and password
 https://trulyfreeqr.com/blog/why-do-qr-codes-expire — Why QR codes only "expire" when the hosting platform deactivates the redirect
+https://trulyfreeqr.com/blog/how-qr-codes-work-the-technical-explanation-for-nonengineers — How QR codes work: the technical explanation for non-engineers
+https://trulyfreeqr.com/blog/qr-code-design-principles-colors-logos-and-what-affects-scan — QR code design principles: colors, logos, and what affects scan rates
+https://trulyfreeqr.com/blog/qr-code-for-churches-nonprofits — Free QR Code for Churches and Nonprofits (Never Expires)
+https://trulyfreeqr.com/blog/qr-code-printing-tips-what-printers-get-right-and-wrong — QR code printing tips: what printers get right and wrong
+https://trulyfreeqr.com/blog/qr-code-size-guide-minimum-size-for-print-fabric-and-outdoor — QR Code Size Guide: Minimum Size for Print, Fabric, and Outdoor Signage
+https://trulyfreeqr.com/blog/qr-codes-for-accountants-and-financial-advisors — QR Codes for Accountants and Financial Advisors
+https://trulyfreeqr.com/blog/qr-codes-for-home-services-plumbers-electricians-and-contrac — QR codes for home services: plumbers, electricians, and contractors
+https://trulyfreeqr.com/blog/qr-codes-for-insurance-agents-and-brokers — QR Codes for Insurance Agents and Brokers
