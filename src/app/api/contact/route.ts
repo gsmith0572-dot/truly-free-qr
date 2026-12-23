@@ -13,6 +13,14 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Failed to send message' }, { status: 500 })
     }
 
+    const text = `From: ${name} <${email}>\nTopic: ${subject || 'N/A'}\n\n${message}`
+    // Brevo drops textContent unescaped into an HTML part, so "<email>" vanished as a tag.
+    const html = text
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/\n/g, '<br>')
+
     const brevoRes = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
       headers: {
@@ -25,7 +33,8 @@ export async function POST(request: NextRequest) {
         to: [{ email: 'gsmith0572@gmail.com' }],
         replyTo: { email, name },
         subject: `[TrulyFreeQR Contact] ${subject || 'New message'} — ${name}`,
-        textContent: `From: ${name} <${email}>\nTopic: ${subject || 'N/A'}\n\n${message}`,
+        textContent: text,
+        htmlContent: html,
       }),
     })
 
