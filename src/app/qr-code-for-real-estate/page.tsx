@@ -106,7 +106,7 @@ export default function RealEstateQRPage() {
           <h2 style={{ fontSize: 20, fontWeight: 700, color: '#181c1e', letterSpacing: '-0.02em', margin: '0 0 20px' }}>Truly Free QR vs. Paid Competitors</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr)', gap: 1, background: 'rgba(74,85,104,0.1)', borderRadius: 6, overflow: 'hidden' }}>
             {[
-              ['Feature', 'Truly Free QR', 'Paid Competitors'],
+              ['Feature', 'Truly Free QR', 'Paid tools'],
               ['Dynamic QR Codes', '✓ Free', 'Often a 14-day trial'],
               ['Expiration', 'Never', 'Often after the trial'],
               ['Annual Cost', '$0', 'Often $111–$180/year'],

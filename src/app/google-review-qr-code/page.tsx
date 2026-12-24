@@ -101,10 +101,10 @@ export default function GoogleReviewQRPage() {
           <h2 style={h2}>Google’s QR code or a dynamic one?</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr)', gap: 1, background: 'rgba(74,85,104,0.1)', borderRadius: 6, overflow: 'hidden' }}>
             {[
-              ['', 'Google’s QR', 'Truly Free QR (dynamic)'],
+              ['', 'Google’s QR', 'Truly Free QR'],
               ['Cost', 'Free', 'Free'],
               ['Made from a phone', 'No, computer only', 'Yes'],
-              ['Change destination later', 'No, reprint', 'Yes, no reprint'],
+              ['Change link later', 'No, reprint', 'Yes, no reprint'],
               ['Scan count', 'No', 'Yes, by country and device'],
               ['SVG for large print', 'No, image only', 'Yes'],
             ].map(([a, b, c], i) => (
