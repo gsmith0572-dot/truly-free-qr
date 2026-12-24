@@ -213,19 +213,7 @@ export default function ArticleQRScanTest() {
         </div>
       </div>
 
-      <footer style={{ background: "#fff", borderTop: "1px solid rgba(74,85,104,0.09)", padding: "24px 20px" }}>
-        <div style={{ maxWidth: 760, margin: "0 auto", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 12, fontSize: 12, color: "#718096" }}>
-          <span>2026 Truly Free QR</span>
-          <div style={{ display: "flex", gap: 20 }}>
-            <Link href="/" style={{ color: "#718096", textDecoration: "none" }}>Generator</Link>
-            <Link href="/blog" style={{ color: "#718096", textDecoration: "none" }}>Blog</Link>
-            <Link href="/about" style={{ color: "#718096", textDecoration: "none" }}>About</Link>
-            <Link href="/privacy-policy" style={{ color: "#718096", textDecoration: "none" }}>Privacy</Link>
-          </div>
-        </div>
-
-      <AuthorBox />
-      </footer>
+      <div style={{ maxWidth: 760, margin: "0 auto", padding: "0 20px 32px" }}><AuthorBox /></div>
     </div>
   )
 }

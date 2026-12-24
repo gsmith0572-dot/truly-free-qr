@@ -103,12 +103,6 @@ export default function PrivacyPolicy() {
           <Link href="/terms-of-service" style={{ background: 'linear-gradient(135deg,#0058c3,#0070f3)', color: '#fff', borderRadius: 4, padding: '8px 16px', fontSize: 12, fontWeight: 600, textDecoration: 'none' }}>Terms of Service →</Link>
         </div>
       </div>
-
-      <footer style={{ background: '#fff', borderTop: '1px solid rgba(74,85,104,0.15)', padding: '20px 24px', textAlign: 'center' }}>
-        <div style={{ fontSize: 11, color: '#718096' }}>
-          © 2026 Truly Free QR · Built by <a href="https://klickifyagency.com" target="_blank" rel="noopener noreferrer" style={{ color: '#0058c3', fontWeight: 600, textDecoration: 'none' }}>Klickify Agency</a>
-        </div>
-      </footer>
     </div>
   )
 }

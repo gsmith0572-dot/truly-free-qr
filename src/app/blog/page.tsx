@@ -80,17 +80,6 @@ export default function BlogIndex() {
           <Link href="/" style={{ padding: "13px 32px", background: "linear-gradient(135deg,#0058c3,#0070f3)", color: "#fff", borderRadius: 4, fontSize: 14, fontWeight: 700, textDecoration: "none" }}>Create Free QR Code</Link>
         </div>
       </div>
-      <footer style={{ background: "#fff", borderTop: "1px solid rgba(74,85,104,0.09)", padding: "24px 20px" }}>
-        <div style={{ maxWidth: 800, margin: "0 auto", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 12, fontSize: 12, color: "#718096" }}>
-          <span>2026 Truly Free QR</span>
-          <div style={{ display: "flex", gap: 20 }}>
-            <Link href="/" style={{ color: "#718096", textDecoration: "none" }}>Generator</Link>
-            <Link href="/blog" style={{ color: "#718096", textDecoration: "none" }}>Blog</Link>
-            <Link href="/about" style={{ color: "#718096", textDecoration: "none" }}>About</Link>
-            <Link href="/privacy-policy" style={{ color: "#718096", textDecoration: "none" }}>Privacy</Link>
-          </div>
-        </div>
-      </footer>
     </div>
   )
 }
