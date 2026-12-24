@@ -30,6 +30,8 @@ export async function POST(request: NextRequest) {
       headers: {
         'Content-Type': 'application/json',
         'x-api-key': API_KEY || '',
+        // nginx sets x-real-ip, so visitors cannot fake it. The engine limits creation by this IP.
+        'x-client-ip': request.headers.get('x-real-ip') || '',
       },
       body: JSON.stringify(body),
     })
