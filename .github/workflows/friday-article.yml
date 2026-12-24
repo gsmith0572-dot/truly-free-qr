@@ -59,7 +59,6 @@ jobs:
           TOPICS=(
             "How QR codes work: the technical explanation for non-engineers"
             "QR code design principles: colors, logos, and what affects scan rates"
-            "QR code printing tips: what printers get right and wrong"
             "QR code vs NFC tag: which technology should you choose"
             "QR code vs barcode: when to use each"
             "How to create a QR code for a PDF document"

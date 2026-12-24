@@ -5,7 +5,7 @@ import Link from "next/link"
 
 export const metadata: Metadata = {
   title: "QR Code Size Guide: Minimum Size for Print, Fabric, and Outdoor Signage",
-  description: "How big should a QR code be? The 2 cm minimum, the 10:1 distance rule, why a long URL needs a bigger code, and how to size one on screen.",
+  description: "How big should a QR code be? The 2 cm minimum, the 10:1 distance rule, why a long URL needs a bigger code, and how to print and proof it.",
   alternates: { canonical: "https://trulyfreeqr.com/blog/qr-code-size-guide-minimum-size-for-print-fabric-and-outdoor" },
 }
 
@@ -14,7 +14,7 @@ const articleSchema = {
   "@type": "Article",
   headline: "QR Code Size Guide: Minimum Size for Print, Fabric, and Outdoor Signage",
   datePublished: "2026-07-17",
-  dateModified: "2026-10-12",
+  dateModified: "2026-12-24",
   author: { "@type": "Person", name: "George Smith", url: "https://www.linkedin.com/in/george-smith-832113217/" },
   publisher: { "@type": "Organization", name: "Truly Free QR", url: "https://trulyfreeqr.com" },
 }
@@ -23,10 +23,11 @@ const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   mainEntity: [
-    { "@type": "Question", name: "What is the minimum size for a QR code?", acceptedAnswer: { "@type": "Answer", text: "For close-up scanning the figure most guides give is 2 x 2 cm (0.8 x 0.8 in), measured without the blank margin. Treat it as a floor for short links, not a target: longer URLs make a denser code and need more width." } },
+    { "@type": "Question", name: "What is the minimum size for a QR code?", acceptedAnswer: { "@type": "Answer", text: "For close-up scanning, 2 x 2 cm (0.8 x 0.8 in), measured without the blank margin. Treat it as a floor for short links, not a target: longer URLs make a denser code and need more width." } },
     { "@type": "Question", name: "How big should a QR code be for a poster?", acceptedAnswer: { "@type": "Answer", text: "Use the 10:1 rule of thumb: the scanning distance is about ten times the width of the code. A poster people will scan from 1.5 m (5 ft) away needs a code about 15 cm (6 in) wide." } },
     { "@type": "Question", name: "Does the blank margin count toward the size?", acceptedAnswer: { "@type": "Answer", text: "No. The quiet zone, a blank margin of at least four modules on every side, is extra. The sizes in this guide refer to the code itself." } },
     { "@type": "Question", name: "Why does a long URL need a bigger code?", acceptedAnswer: { "@type": "Answer", text: "More characters mean more modules. At error correction level M, a 35-character link makes a code 29 modules wide and a 186-character URL makes one 57 modules wide. At the same printed width, each module of the long code is about half as wide, which is harder for a camera to resolve." } },
+    { "@type": "Question", name: "What resolution should I print a QR code at?", acceptedAnswer: { "@type": "Answer", text: "300 dpi is a common choice for print. Send the SVG file, which stays sharp at any size. An 1100-pixel PNG printed at 300 dpi is about 9.3 cm (3.7 in) wide, so use the SVG for anything larger." } },
     { "@type": "Question", name: "What size should I display a QR code on a web page?", acceptedAnswer: { "@type": "Answer", text: "Give every module at least four screen pixels. That works out to about 150 px for a 29-module code, 180 px for 37 modules and 260 px for 57 modules, each including the margin. Four pixels is double the two-pixel floor we measured, to leave room for scaling and compression." } },
   ],
 }
@@ -61,8 +62,8 @@ export default function ArticleQRSizeGuide() {
         <div style={{ maxWidth: 760, margin: "0 auto" }}>
           <div style={{ display: "inline-flex", background: "rgba(0,88,195,0.18)", border: "1px solid rgba(0,88,195,0.35)", borderRadius: 2, padding: "4px 12px", fontSize: 10, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#93c5fd", marginBottom: 20 }}>QR CODE GUIDES</div>
           <h1 style={{ fontSize: "clamp(24px,4vw,38px)", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.12, margin: "0 0 18px" }}>QR Code Size Guide: Minimum Size for Print, Fabric, and Outdoor Signage</h1>
-          <p style={{ fontSize: 16, color: "rgba(255,255,255,0.65)", lineHeight: 1.65, margin: "0 0 24px" }}>Two numbers decide whether a QR code scans: how wide you print it, and how many modules it holds. Here is how to work out both, with the arithmetic shown.</p>
-          <div style={{ fontSize: 12, color: "rgba(255,255,255,0.45)" }}>Updated October 2026 · 7 min read</div>
+          <p style={{ fontSize: 16, color: "rgba(255,255,255,0.65)", lineHeight: 1.65, margin: "0 0 24px" }}>Print a QR code at least 2 cm (0.8 in) wide for close-up scanning. For anything farther away, divide the scan distance by 10: a code read from 1 m needs to be about 10 cm wide. A long link needs more width, because it packs more small squares into the same space.</p>
+          <div style={{ fontSize: 12, color: "rgba(255,255,255,0.45)" }}>Updated December 24, 2026 · By George Smith</div>
         </div>
       </div>
 
@@ -71,7 +72,7 @@ export default function ArticleQRSizeGuide() {
         <section style={{ marginBottom: 40 }}>
           <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "32px", paddingBottom: "24px", borderBottom: "1px solid rgba(74,85,104,0.1)" }}><Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} /><div><span style={{ fontSize: "14px", fontWeight: 600, color: "#181c1e", letterSpacing: "-0.01em" }}>George Smith</span><span style={{ fontSize: "13px", color: "#718096", letterSpacing: "-0.01em" }}> — Founder, Klickify Agency</span></div></div>
           <p style={pStyle}>The most common size advice for QR codes is a single number, and it hides the part that matters. A QR code is a grid of small squares called modules, and a camera has to tell those squares apart. How wide the whole code is printed matters, but so does how many modules are packed into it.</p>
-          <p style={{ ...pStyle, margin: 0 }}>This guide gives you the two rules of thumb that most sources agree on, then shows how payload length changes the picture, with numbers from our own decoder tests.</p>
+          <p style={{ ...pStyle, margin: 0 }}>This guide gives you two common rules of thumb, then shows how payload length changes the picture, with numbers from our own decoder tests.</p>
         </section>
 
         <div style={{ background: "#f0f4ff", borderLeft: "4px solid #2563eb", borderRadius: 8, padding: "24px 28px", marginBottom: 40 }}>
@@ -80,10 +81,10 @@ export default function ArticleQRSizeGuide() {
         </div>
 
         <section style={{ marginBottom: 40 }}>
-          <h2 style={h2Style}>The Two Rules Most Guides Agree On</h2>
-          <p style={pStyle}>The first is a close-up floor: <a href="https://www.qr-code-generator.com/blog/qr-code-distance/" target="_blank" rel="noopener noreferrer" style={{ color: "#0058c3" }}>QR Code Generator&apos;s size guide</a> and others recommend at least 2 x 2 cm (0.8 x 0.8 in) for things scanned in the hand. Smaller codes can work with a short link and a good camera, but 2 cm is where you stop having to hope.</p>
-          <p style={pStyle}>The second is the 10:1 rule: the scanning distance is about ten times the width of the code. A code 3 cm wide is comfortable at about 30 cm, which is roughly arm&apos;s length. It is a rule of thumb, not a law of physics, and phones differ, so treat it as the least you should do.</p>
-          <p style={{ ...pStyle, margin: 0 }}>There is also a margin to respect. Every code needs a blank border, the quiet zone, of at least four modules on all sides. The standard behind QR codes, ISO/IEC 18004, requires it, and the border is in addition to the sizes in this guide. For more, see <a href="https://www.qrcode.com/en/howto/generate.html" target="_blank" rel="noopener noreferrer" style={{ color: "#0058c3" }}>DENSO WAVE&apos;s notes on generating a code</a>, which state that a margin is required.</p>
+          <h2 style={h2Style}>Two Rules of Thumb</h2>
+          <p style={pStyle}>The first is a close-up floor: <a href="https://www.qr-code-generator.com/blog/minimum-qr-code-size/" target="_blank" rel="noopener noreferrer" style={{ color: "#0058c3" }}>QR Code Generator&apos;s size guide</a> recommends at least 2 x 2 cm (0.8 x 0.8 in) for close-up scanning. Treat that as the minimum, not the target.</p>
+          <p style={pStyle}>The second is the 10:1 rule, which the same guide gives: the scanning distance is about ten times the width of the code. By that rule, a code 3 cm wide suits a distance of about 30 cm, roughly how far away people hold a card or a menu. It is a rule of thumb, not a law of physics, and phones differ, so treat it as the least you should do.</p>
+          <p style={{ ...pStyle, margin: 0 }}>There is also a margin to respect. Every code needs a blank border, the quiet zone, of at least four modules on all sides. <a href="https://www.qrcode.com/en/howto/code.html" target="_blank" rel="noopener noreferrer" style={{ color: "#0058c3" }}>DENSO WAVE</a>, the company that created the QR code, says it is required. The border is in addition to the sizes in this guide. It is already built into the PNG and SVG you download here, so do not crop it. That also means the file must be placed larger than the code. For a 2 cm code with 29 modules, set the image to about 2.6 cm (2 x 37 / 29). A frame needs more, so measure the code itself on the proof.</p>
         </section>
 
         <section style={{ marginBottom: 40 }}>
@@ -109,7 +110,7 @@ export default function ArticleQRSizeGuide() {
               </tbody>
             </table>
           </div>
-          <p style={{ ...pStyle, margin: 0 }}>Most people scan from a bit further than they expect to. If the code sits at the edge of the range, go one row up.</p>
+          <p style={{ ...pStyle, margin: 0 }}>If you are not sure of the distance, measure it, and use the longest one you expect.</p>
         </section>
 
         <section style={{ marginBottom: 40 }}>
@@ -144,20 +145,26 @@ export default function ArticleQRSizeGuide() {
 
         <section style={{ marginBottom: 40 }}>
           <h2 style={h2Style}>On a Screen: Pixels, Not Centimeters</h2>
-          <p style={pStyle}>For a code shown on a web page, an email or a slide, the size that matters is how many screen pixels each module gets. In our decoder tests, a code was read reliably down to two pixels per module and failed below that, in particular for the denser codes.</p>
-          <p style={pStyle}>Screens add scaling, compression and glare, so aim for double the floor: at least four pixels per module, including the margin. For the three payloads above that is about 150 pixels for a 29-module code, 180 for a 37-module code and 260 for a 57-module code. The PNG that this site&apos;s generator downloads is 1100 by 1100 pixels, which gives a short-link code more than 30 pixels per module, far more than it needs.</p>
-          <p style={{ ...pStyle, margin: 0 }}>If you need to print from a PNG, use the SVG instead. A vector file has no pixels to run out of, and it scales to a business card or a billboard.</p>
+          <p style={pStyle}>For a code shown on a web page, an email or a slide, the size that matters is how many screen pixels each module gets. In our decoder tests, every code was read at two pixels per module. At 1.5 pixels reading became unreliable, and the densest code failed every time.</p>
+          <p style={pStyle}>Screens add scaling, compression and glare, so aim for double the floor: at least four pixels per module, including the margin. For the three payloads above that is about 150 pixels for a 29-module code, 180 for a 37-module code and 260 for a 57-module code. The PNG that this site&apos;s generator downloads is 1100 by 1100 pixels, which gives a 29-module code about 30 pixels per module (1100 divided by 37, counting the margin), far more than it needs.</p>
+        </section>
+
+        <section style={{ marginBottom: 40 }}>
+          <h2 style={h2Style}>Which File to Print, and at What Resolution</h2>
+          <p style={pStyle}>Send the SVG to a printer. It is a vector file, so its edges stay sharp on a business card or a billboard. If the printer asks for a resolution, 300 dpi is a common choice. At that resolution a 2 cm code is about 236 printed dots wide, which gives a 29-module code about 8 dots per module and a 57-module code about 4.</p>
+          <p style={pStyle}>If a printer only takes a PNG, ours is 1100 x 1100 pixels. At 300 dpi that prints about 9.3 cm (3.7 in) wide, margin included. For anything larger, use the SVG. Do not enlarge a small image or a screenshot, because the edges turn soft.</p>
+          <p style={{ ...pStyle, margin: 0 }}>Print one proof before the full run, on the same paper and machine. Let the ink dry, then scan it. If it fails, look for ink that has spread, glare, or a margin that was trimmed. Matte paper reflects less light than glossy paper.</p>
         </section>
 
         <section style={{ marginBottom: 40 }}>
           <h2 style={h2Style}>Fabric, Glossy Paper, Curved Surfaces and Outdoor Signs</h2>
           <p style={pStyle}>Surface changes what the camera sees. Woven fabric breaks up the edges of modules, glossy paper and laminate throw glare, a curved bottle bends the grid, and sunlight washes out contrast. We did not test any of these, so we are not going to hand you a centimeter figure for each.</p>
-          <p style={{ ...pStyle, margin: 0 }}>What follows from the rest of this guide is a sensible order of operations. Start from the 10:1 width for the real distance, shorten the link to keep the module count down, then go one size up for fabric, shine or weather, and print a proof on the real material before you commit to a full run.</p>
+          <p style={{ ...pStyle, margin: 0 }}>What follows from the rest of this guide is a sensible order of operations. Start from the 10:1 width for the real distance, shorten the link to keep the module count down, make the code larger if you have room, and print a proof on the real material before you commit to a full run.</p>
         </section>
 
         <section style={{ marginBottom: 40 }}>
           <h2 style={h2Style}>A Two-Minute Size Check</h2>
-          <ul style={{ margin: "0 0 16px", paddingLeft: 20 }}>
+          <ul style={{ margin: "0 0 16px", paddingLeft: 20, listStyle: "disc" }}>
             <li style={{ ...pStyle, margin: "0 0 8px" }}>Measure the code without its margin. It should be at least 2 cm wide and at least a tenth of the scanning distance.</li>
             <li style={{ ...pStyle, margin: "0 0 8px" }}>Count the modules, or compare it to the table above. More modules means you need more width.</li>
             <li style={{ ...pStyle, margin: "0 0 8px" }}>Check the blank margin: four modules on every side, with nothing printed in it.</li>
@@ -184,8 +191,8 @@ export default function ArticleQRSizeGuide() {
         <div style={{ borderTop: "1px solid rgba(74,85,104,0.09)", paddingTop: 32 }}>
           <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#718096", marginBottom: 16 }}>RELATED ARTICLES</div>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            <Link href="/blog/qr-code-scan-test-logo-size-blur-contrast" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>What Breaks a QR Scan: Lab Results on Logos, Size and Blur</Link>
-            <Link href="/blog/dynamic-vs-static-qr-codes" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>Dynamic vs Static QR Codes: The Complete Technical Guide for 2026</Link>
+            <Link href="/blog/qr-code-scan-test-logo-size-blur-contrast" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>What Breaks a QR Scan: Test Results on Logos, Size and Blur</Link>
+            <Link href="/blog/dynamic-vs-static-qr-codes" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>Dynamic vs Static QR Codes</Link>
             <Link href="/blog/qr-code-business-card-free" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>QR Code for Business Cards (Free Generator)</Link>
           </div>
         </div>

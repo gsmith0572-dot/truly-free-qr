@@ -3,18 +3,32 @@ import Image from "next/image"
 import type { Metadata } from "next"
 import Link from "next/link"
 
+const TITLE = "Free Alternatives to Bitly for QR Codes"
+const DESCRIPTION = "Bitly's free plan includes 2 QR codes a month and no destination changes. Which free tools do more, when Bitly is still the better choice, and how to switch."
+const PAGE_URL = "https://trulyfreeqr.com/blog/qr-code-alternatives-bitly-free"
+
 export const metadata: Metadata = {
-  title: "QR Code Alternatives to Bitly (No Monthly Fee)",
-  description: "Bitly's free plan includes 2 QR codes a month, and you can't change a code's destination until the paid Core plan ($120/year). Here are the real alternatives to Bitly QR, ranked honestly.",
-  alternates: { canonical: "https://trulyfreeqr.com/blog/qr-code-alternatives-bitly-free" },
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: PAGE_URL },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: PAGE_URL, type: "article" },
 }
+
+const FAQS = [
+  { q: "Does Bitly's free plan include QR codes?", a: "Yes, 2 a month, according to its pricing page on December 24, 2026. Changing where a code points starts on the Core plan." },
+  { q: "Can I move my printed Bitly codes to another service?", a: "No. The printed pattern holds a Bitly link. You can only replace the code when you reprint." },
+  { q: "Can I use my own domain with Truly Free QR?", a: "No. Dynamic codes use a trulyfreeqr.link address. If you need your own domain, use a paid tool or a static code to a page you redirect yourself." },
+  { q: "What if Truly Free QR went offline?", a: "Dynamic codes would stop opening until it came back, because the short link passes through our server. Static codes would not be affected, unless they open a PDF you uploaded here." },
+]
 
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
-  headline: "QR Code Alternatives to Bitly (No Monthly Fee)",
+  headline: "Free Alternatives to Bitly for QR Codes",
+  description: DESCRIPTION,
   datePublished: "2026-06-10",
-  dateModified: "2026-08-29",
+  dateModified: "2026-12-24",
+  mainEntityOfPage: PAGE_URL,
   author: { "@type": "Person", name: "George Smith", url: "https://www.linkedin.com/in/george-smith-832113217/" },
   publisher: { "@type": "Organization", name: "Truly Free QR", url: "https://trulyfreeqr.com" },
 }
@@ -22,113 +36,176 @@ const articleSchema = {
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    { "@type": "Question", name: "Can I use my own custom domain with Truly Free QR like I can with Bitly?", acceptedAnswer: { "@type": "Answer", text: "Not yet. Some paid tools let you put branded short links on your own domain. I don't offer that. If you need a custom domain, you'll need a paid tool or your own redirect server. For most small businesses, the default short link (trulyfreeqr.link/r/ plus a short code) is fine. Customers don't care about the domain; they care about the destination." } },
-    { "@type": "Question", name: "How does your analytics compare to Bitly's?", acceptedAnswer: { "@type": "Answer", text: "Paid tools often have more polished reporting dashboards. Mine show total and unique scans, share of mobile devices, countries, and the last 24 hours. For basic tracking – \"How many people scanned my flyer?\" – mine is sufficient. If you need enterprise-grade reporting, a paid tool may do more. But Truly Free QR costs nothing." } },
-    { "@type": "Question", name: "What happens if Truly Free QR goes out of business?", acceptedAnswer: { "@type": "Answer", text: "That's a valid concern with any free service. A dynamic code depends on this service staying online: the printed code encodes a trulyfreeqr.link short link, and if that stopped resolving you'd need to reprint. If you want independence from any single provider, don't rely on someone else's redirect at all — make a static QR code that points directly to a URL on a domain you own (e.g., yourwebsite.com/qr) and run the redirect there yourself. Then you can change where that page sends people without relying on me. That's an advanced tactic, but it keeps control in your hands." } },
-    { "@type": "Question", name: "Does Bitly's free tier include dynamic QR codes?", acceptedAnswer: { "@type": "Answer", text: "Bitly's free plan includes 2 QR codes a month, but you can't change where a code points on the free plan — editing a code's destination starts on the paid Core plan ($10/month, billed annually at $120/year). So the free tier is fine for a code or two you'll never change, but not for codes you need to update. Truly Free QR lets you create and edit dynamic codes for free, with no monthly quota." } },
-    { "@type": "Question", name: "What does Safe-Scan check?", acceptedAnswer: { "@type": "Answer", text: "Safe-Scan checks the destination when you create or edit a code. It only accepts https links, rejects URL shorteners and high-risk addresses, and asks Google Safe Browsing about the link. It does not re-check on every scan." } },
-    { "@type": "Question", name: "Can I migrate my existing Bitly QR codes to Truly Free QR without reprinting?", acceptedAnswer: { "@type": "Answer", text: "No. The QR code pattern encodes the short URL. Bitly's short URLs are different from mine. You cannot change the pattern without reprinting. This is why you should never print a QR code from a service that might expire or go away. Use Truly Free QR from the start, or use your own domain as a redirect layer." } },
-  ],
+  mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 }
 
-const STEPS = [
-  { t: "1. Go to trulyfreeqr.com", d: "No account. No credit card. No \"start free trial.\" Just the generator." },
-  { t: "2. Identify the URLs you currently have in Bitly QR", d: "Log into Bitly. Look at your QR codes. Make a list of the destination URLs. You'll recreate each one on Truly Free QR." },
-  { t: "3. Create a new dynamic QR code for each destination", d: "Paste the URL into my generator. Choose dynamic. Customize colors and logo if you want. Click generate. Download the QR code as SVG." },
-  { t: "4. Test the new QR code", d: "Scan it with your phone. Make sure it goes to the right place. Compare it to your old Bitly code. If the destination is the same, the user experience is identical." },
-  { t: "5. Replace the QR code on your printed materials", d: "If your materials are already printed with Bitly codes, you have two choices: keep paying Bitly, or reprint. This is why the expiration trap is so evil. For future materials, use Truly Free QR from the start." },
-  { t: "6. Find your codes in My QR Codes", d: "After you click Make Dynamic (Free), each code appears in My QR Codes in the same browser. That is where you update destinations later, with no account. Use the same browser for edits and avoid clearing its site data." },
-  { t: "7. Monitor analytics on my dashboard", d: "Each code has its own analytics page. You'll see scan counts, times, device types, and country. Mine are functional and free." },
-  { t: "8. Cancel your Bitly subscription", d: "Once you've migrated, log into Bitly and cancel. Put what you were paying toward something useful for your business – like inventory or advertising." },
-]
+const speakableSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  url: PAGE_URL,
+  speakable: { "@type": "SpeakableSpecification", cssSelector: [".aeo-capsule", ".aeo-answer"] },
+}
 
 const pStyle = { fontSize: 15, color: "#4a5568", lineHeight: 1.75, margin: "0 0 16px" } as const
 const h2Style = { fontSize: "clamp(19px,2.5vw,24px)", fontWeight: 700, letterSpacing: "-0.02em", margin: "0 0 16px", color: "#181c1e" } as const
+const aStyle = { color: "#0058c3", fontWeight: 600 } as const
+const listStyle = { fontSize: 15, color: "#4a5568", lineHeight: 1.7, margin: "0 0 16px", paddingLeft: 22 } as const
+const cardStyle = { background: "#fff", borderRadius: 8, border: "1px solid rgba(74,85,104,0.09)", padding: "18px 22px", marginBottom: 10 } as const
+const thStyle = { textAlign: "left", fontSize: 12, fontWeight: 700, color: "#181c1e", padding: "10px 12px", borderBottom: "2px solid rgba(74,85,104,0.15)", verticalAlign: "bottom" } as const
+const tdStyle = { fontSize: 13, color: "#4a5568", lineHeight: 1.5, padding: "10px 12px", borderBottom: "1px solid rgba(74,85,104,0.09)", verticalAlign: "top" } as const
 
-export default function ArticleQRAlternativesBitlyFree() {
+export default function ArticleQrCodeAlternativesBitlyFree() {
   return (
     <div style={{ fontFamily: "Inter, system-ui, sans-serif", background: "#f7fafc", minHeight: "100vh", color: "#181c1e" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", url: "https://trulyfreeqr.com/blog/qr-code-alternatives-bitly-free", speakable: { "@type": "SpeakableSpecification", cssSelector: [".aeo-capsule", ".aeo-answer"] } }) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableSchema) }} />
 
       <div style={{ background: "linear-gradient(160deg,#08122a 0%,#0c1e45 55%,#08122a 100%)", color: "#fff", padding: "56px 20px 44px" }}>
         <div style={{ maxWidth: 760, margin: "0 auto" }}>
-          <div style={{ display: "inline-flex", background: "rgba(22,163,74,0.15)", border: "1px solid rgba(22,163,74,0.3)", borderRadius: 2, padding: "4px 12px", fontSize: 10, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#4ade80", marginBottom: 20 }}>HONEST COMPARISON</div>
-          <h1 style={{ fontSize: "clamp(24px,4vw,38px)", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.12, margin: "0 0 18px" }}>QR Code Alternatives to Bitly (No Monthly Fee)</h1>
-          <p style={{ fontSize: 16, color: "rgba(255,255,255,0.65)", lineHeight: 1.65, margin: "0 0 24px" }}>You need a QR code for your new product launch. Bitly&apos;s free plan gives you 2 QR codes a month, and you can&apos;t change where a code points until you move up to the paid Core plan at $10/month. You start searching for alternatives.</p>
-          <div style={{ fontSize: 12, color: "rgba(255,255,255,0.45)" }}>June 2026 · updated July 2026 · 12 min read · George Smith</div>
+          <div style={{ display: "inline-flex", background: "rgba(22,163,74,0.15)", border: "1px solid rgba(22,163,74,0.3)", borderRadius: 2, padding: "4px 12px", fontSize: 10, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#4ade80", marginBottom: 20 }}>COMPARISON</div>
+          <h1 style={{ fontSize: "clamp(24px,4vw,38px)", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.12, margin: "0 0 18px" }}>Free Alternatives to Bitly for QR Codes</h1>
+          <p className="aeo-capsule" style={{ fontSize: 16, color: "rgba(255,255,255,0.8)", lineHeight: 1.65, margin: "0 0 24px" }}>Bitly&apos;s free plan includes 2 QR codes a month, and you cannot change where they point without a paid plan. For editable codes at no cost, Truly Free QR (our tool) needs no account, and TQRCG includes two. For links that never change, QRCode Monkey and Adobe Express make free static codes. Our codes can only be edited from the browser where you made them.</p>
+          <div style={{ fontSize: 12, color: "rgba(255,255,255,0.6)" }}>Updated December 24, 2026 · George Smith</div>
         </div>
       </div>
 
       <div style={{ maxWidth: 760, margin: "0 auto", padding: "48px 20px 64px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 32, paddingBottom: 24, borderBottom: "1px solid rgba(74,85,104,0.1)" }}>
+          <Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} />
+          <div><span style={{ fontSize: 14, fontWeight: 600, color: "#181c1e" }}>George Smith</span><span style={{ fontSize: 13, color: "#718096" }}> — Founder, Klickify Agency</span></div>
+        </div>
 
         <section style={{ marginBottom: 40 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "32px", paddingBottom: "24px", borderBottom: "1px solid rgba(74,85,104,0.1)" }}><Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} /><div><span style={{ fontSize: "14px", fontWeight: 600, color: "#181c1e", letterSpacing: "-0.01em" }}>George Smith</span><span style={{ fontSize: "13px", color: "#718096", letterSpacing: "-0.01em" }}> — Founder, Klickify Agency</span></div></div>
-          <p style={pStyle}>You need a QR code for your new product launch. You&apos;ve used Bitly for link shortening before. You go to create a QR code and hit a wall: 2 per month on the free plan. You need more than that for one launch alone. You start searching for alternatives.</p>
-          <p style={pStyle}>Bitly is a great link shortener. On its free plan you get 2 QR codes a month, and you can&apos;t change where a code points until the paid Core plan ($10/month). Paid plans run up to Premium at $199/month. For a small business running more than a couple of codes, that adds up fast. There are free alternatives that do the same thing – and some do more.</p>
-          <p style={{ ...pStyle, margin: 0 }}>Truly Free QR gives you dynamic QR codes, scan analytics, custom colors, logo upload, and codes that never expire. For free. No subscription. No account. I built it because printed QR codes shouldn&apos;t stop working just because you won&apos;t pay a monthly fee. Here are the real alternatives to Bitly QR, ranked honestly.</p>
+          <h2 style={h2Style}>What Bitly includes</h2>
+          <p style={pStyle}>From <a href="https://bitly.com/pages/pricing" target="_blank" rel="noopener noreferrer" style={aStyle}>Bitly&apos;s pricing page</a>, checked December 24, 2026. Prices are for annual billing.</p>
+          <div style={{ overflowX: "auto", background: "#fff", borderRadius: 8, border: "1px solid rgba(74,85,104,0.09)", marginBottom: 16 }}>
+            <table style={{ borderCollapse: "collapse", width: "100%", minWidth: 500 }}>
+              <thead>
+                <tr>
+                  <th scope="col" style={thStyle}>Plan</th>
+                  <th scope="col" style={thStyle}>Price</th>
+                  <th scope="col" style={thStyle}>QR codes per month</th>
+                  <th scope="col" style={thStyle}>Destination changes per month</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" style={{ ...tdStyle, textAlign: "left", fontWeight: 700, color: "#181c1e" }}>Free</th>
+                  <td style={tdStyle}>$0</td>
+                  <td style={tdStyle}>2</td>
+                  <td style={tdStyle}>None</td>
+                </tr>
+                <tr>
+                  <th scope="row" style={{ ...tdStyle, textAlign: "left", fontWeight: 700, color: "#181c1e" }}>Core</th>
+                  <td style={tdStyle}>$10 a month ($120 a year)</td>
+                  <td style={tdStyle}>5</td>
+                  <td style={tdStyle}>5</td>
+                </tr>
+                <tr>
+                  <th scope="row" style={{ ...tdStyle, textAlign: "left", fontWeight: 700, color: "#181c1e" }}>Growth</th>
+                  <td style={tdStyle}>$29 a month ($348 a year)</td>
+                  <td style={tdStyle}>10</td>
+                  <td style={tdStyle}>20</td>
+                </tr>
+                <tr>
+                  <th scope="row" style={{ ...tdStyle, textAlign: "left", fontWeight: 700, color: "#181c1e" }}>Premium</th>
+                  <td style={tdStyle}>$199 a month ($2,388 a year)</td>
+                  <td style={tdStyle}>200</td>
+                  <td style={tdStyle}>110</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <section style={{ marginBottom: 40 }}>
-          <h2 style={h2Style}>Bitly&apos;s Pricing, And Where the Catch Is</h2>
-          <p style={pStyle}>Bitly&apos;s plans are <strong>Free</strong> ($0/mo — 2 QR codes a month, with no way to change a code&apos;s destination until you upgrade), <strong>Core</strong> ($10/mo, $120 billed annually), <strong>Growth</strong> ($29/mo, $348/year), and <strong>Premium</strong> ($199/mo, $2,388/year). The thing to notice: on the free plan you can make a couple of codes, but editing where a code points — the whole point of a dynamic code — starts on the paid Core plan.</p>
-          <p style={{ ...pStyle, margin: 0 }}>The takeaway: with Bitly, editing a dynamic code&apos;s destination is a paid feature that starts at $120/year. Truly Free QR lets you create and edit dynamic codes with no monthly quota, no expiration, and no per-code fee — for the reasons explained below.</p>
+          <h2 style={h2Style}>The free alternatives</h2>
+          <div style={{ overflowX: "auto", background: "#fff", borderRadius: 8, border: "1px solid rgba(74,85,104,0.09)", marginBottom: 16 }}>
+            <table style={{ borderCollapse: "collapse", width: "100%", minWidth: 560 }}>
+              <thead>
+                <tr>
+                  <th scope="col" style={thStyle}>Tool</th>
+                  <th scope="col" style={thStyle}>Good for</th>
+                  <th scope="col" style={thStyle}>Main limit</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" style={{ ...tdStyle, textAlign: "left", fontWeight: 700, color: "#181c1e" }}>Truly Free QR (ours)</th>
+                  <td style={tdStyle}>Editable URL and PDF codes with scan counts and no account</td>
+                  <td style={tdStyle}>Edits only from the same browser; no custom domain</td>
+                </tr>
+                <tr>
+                  <th scope="row" style={{ ...tdStyle, textAlign: "left", fontWeight: 700, color: "#181c1e" }}><a href="https://www.the-qrcode-generator.com/pricing" target="_blank" rel="noopener noreferrer" style={aStyle}>TQRCG</a></th>
+                  <td style={tdStyle}>Two editable codes tied to an account, so you can use any device</td>
+                  <td style={tdStyle}>Two dynamic codes, shown with ads; 14 days of scan analytics</td>
+                </tr>
+                <tr>
+                  <th scope="row" style={{ ...tdStyle, textAlign: "left", fontWeight: 700, color: "#181c1e" }}><a href="https://www.qrcode-monkey.com/" target="_blank" rel="noopener noreferrer" style={aStyle}>QRCode Monkey</a></th>
+                  <td style={tdStyle}>Static codes for print, with SVG, PDF and EPS files (PDF and EPS without logo or design)</td>
+                  <td style={tdStyle}>No editing, no scan statistics</td>
+                </tr>
+                <tr>
+                  <th scope="row" style={{ ...tdStyle, textAlign: "left", fontWeight: 700, color: "#181c1e" }}><a href="https://www.adobe.com/express/feature/image/qr-code-generator" target="_blank" rel="noopener noreferrer" style={aStyle}>Adobe Express</a></th>
+                  <td style={tdStyle}>Static codes inside a design you make there</td>
+                  <td style={tdStyle}>No editing</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style={pStyle}>We make the first one, so weigh our view accordingly. The other three were checked on their own sites on December 23, 2026. There is a wider <Link href="/blog/best-free-qr-code-generator" style={aStyle}>comparison of free generators</Link> if you are not coming from Bitly.</p>
         </section>
 
         <section style={{ marginBottom: 40 }}>
-          <h2 style={h2Style}>Bitly QR vs. The Competition: Real Prices, Real Features</h2>
-          <p style={pStyle}>Alternative #1: QR Code Generator (qr-code-generator.com). It advertises a 14-day free trial of its plans. A free trial is the kind of trial-then-pay model this site exists to avoid: if you print a code tied to a plan you&apos;re trialing, think carefully before you commit, because your printed materials can end up depending on a plan you have to keep paying for.</p>
-          <p style={pStyle}>Alternative #2: other dynamic QR services. Most follow the same pattern — a free trial or a limited free tier, then a paid plan to keep your dynamic codes working, often more than $100 a year. Exact prices and trial lengths change often, so check each provider&apos;s current pricing page before you print anything. The common thread is that your printed codes depend on a subscription you have to keep paying.</p>
-          <p style={{ ...pStyle, margin: 0 }}>Alternative #3: Truly Free QR. Dynamic QR codes with no monthly quota, no expiration, scan analytics, custom colors, logo upload, Safe-Scan link checks. Cost: $0. No subscription. No account. It&apos;s designed to be funded by advertising rather than subscriptions, so there are no ads on the scan redirect and none on your printed materials — the redirect is just a redirect.</p>
+          <h2 style={h2Style}>When Bitly is the better choice</h2>
+          <ul style={{ ...listStyle, listStyleType: "disc" }}>
+            <li style={{ marginBottom: 8 }}>You need short links and QR codes managed together.</li>
+            <li style={{ marginBottom: 8 }}>You want links on your own domain (paid plans). We do not offer custom domains.</li>
+            <li style={{ marginBottom: 8 }}>Several people must manage the same codes (Bitly lists this under Enterprise). Our codes live in one browser, with no team access.</li>
+            <li style={{ marginBottom: 8 }}>You need detailed marketing reports. Ours show total and unique scans, share of mobile devices, countries and the last 24 hours.</li>
+          </ul>
         </section>
 
         <section style={{ marginBottom: 40 }}>
-          <h2 style={h2Style}>Step-by-Step: How to Replace Bitly QR with Truly Free QR</h2>
-          <p style={pStyle}>Here&apos;s exactly how to migrate from Bitly to a free solution.</p>
-          {STEPS.map((s) => (
-            <div key={s.t} style={{ background: "#fff", borderRadius: 8, border: "1px solid rgba(74,85,104,0.09)", padding: "18px 22px", marginBottom: 10 }}>
-              <div style={{ fontSize: 14, fontWeight: 700, color: "#181c1e", marginBottom: 8 }}>{s.t}</div>
-              <div style={{ fontSize: 13, color: "#4a5568", lineHeight: 1.65 }}>{s.d}</div>
-            </div>
-          ))}
+          <h2 style={h2Style}>How to switch, and what cannot be moved</h2>
+          <p style={pStyle}>A code that is already printed cannot be moved to another service. Its pattern holds a Bitly link, and only Bitly controls that link. So keep the old codes in place, and before you cancel a paid plan, ask Bitly what happens to the codes you have printed.</p>
+          <p style={pStyle}>For new prints:</p>
+          <ol style={{ ...listStyle, listStyleType: "decimal" }}>
+            <li style={{ marginBottom: 8 }}>List your Bitly codes with the final address each one opens. Use the final address, not the bit.ly link: our link check refuses URL shorteners.</li>
+            <li style={{ marginBottom: 8 }}>Paste each address in the <Link href="/" style={aStyle}>generator</Link>, then click Make Dynamic (Free).</li>
+            <li style={{ marginBottom: 8 }}>Download the file after that step and scan it to check that it opens the right page.</li>
+            <li style={{ marginBottom: 8 }}>Use the new file the next time you print. Remove the old codes as you replace the material.</li>
+          </ol>
         </section>
 
         <section style={{ marginBottom: 40 }}>
-          <h2 style={h2Style}>Why Truly Free QR Never Expires (And How We Pay for It)</h2>
-          <p style={pStyle}>Bitly has paid plans because it&apos;s a company that needs to make money from its users. I don&apos;t have those pressures. I built this tool because I got tired of subscription traps, and it&apos;s designed to be funded by advertising rather than by charging you.</p>
-          <p style={pStyle}>The technical reason I can keep codes free: the redirect is cheap. Every time someone scans your QR code, my server does a tiny lookup in a Redis cache and sends an HTTP 302 redirect — a few milliseconds on the server, plus network time to your phone. There&apos;s no scan limit. That&apos;s the whole job, and it&apos;s inexpensive to run at this scale.</p>
-          <p style={{ ...pStyle, margin: 0 }}>Safe-Scan is my link check. When you create or edit a code, it only accepts https links, rejects URL shorteners and high-risk addresses, and asks Google Safe Browsing whether the destination is known for malware or phishing. I cannot speak for what other services check behind the scenes. The limit to know about on mine: the check runs at creation and edit time, not on every scan.</p>
+          <h2 style={h2Style}>The option that depends on nobody</h2>
+          <p style={pStyle}>If your business owns a domain, print a static code to an address on it, such as yoursite.com/offer, and redirect that page yourself. You can change the destination whenever you like, and no QR service, including ours, stands between the code and your customer.</p>
         </section>
 
         <section style={{ marginBottom: 40 }}>
           <h2 style={h2Style}>Frequently Asked Questions</h2>
-          {faqSchema.mainEntity.map((item, i) => (
-            <div key={i} style={{ background: "#fff", borderRadius: 8, border: "1px solid rgba(74,85,104,0.09)", padding: "18px 22px", marginBottom: 10 }}>
-              <div style={{ fontSize: 14, fontWeight: 700, color: "#181c1e", marginBottom: 8 }}>{item.name}</div>
-              <div className="aeo-answer" style={{ fontSize: 13, color: "#4a5568", lineHeight: 1.65 }}>{item.acceptedAnswer.text}</div>
+          {FAQS.map((f) => (
+            <div key={f.q} style={cardStyle}>
+              <div style={{ fontSize: 14, fontWeight: 700, color: "#181c1e", marginBottom: 8 }}>{f.q}</div>
+              <div className="aeo-answer" style={{ fontSize: 14, color: "#4a5568", lineHeight: 1.65 }}>{f.a}</div>
             </div>
           ))}
         </section>
 
-        <section style={{ marginBottom: 40 }}>
-          <p style={{ ...pStyle, margin: 0 }}>Cancel Bitly today. Skip the subscription. Use Truly Free QR instead. Dynamic codes, scan analytics, built-in Safe-Scan link checks, zero cost. Your wallet will thank you.</p>
-        </section>
-
         <div style={{ background: "linear-gradient(160deg,#08122a,#0c1e45)", borderRadius: 12, padding: "40px 28px", textAlign: "center", color: "#fff", marginBottom: 40 }}>
-          <h2 style={{ fontSize: "clamp(18px,3vw,26px)", fontWeight: 800, letterSpacing: "-0.02em", margin: "0 0 10px" }}>Make a free QR code, no account needed</h2>
-          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", margin: "0 0 8px" }}>Dynamic QR codes with no monthly quota. No account. No expiration. No subscription. Ever.</p>
-          <p style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", margin: "0 0 24px" }}>Designed to be funded by advertising, not by locking your printed materials behind a paywall.</p>
-          <Link href="/" style={{ padding: "13px 32px", background: "linear-gradient(135deg,#0058c3,#0070f3)", color: "#fff", borderRadius: 4, fontSize: 14, fontWeight: 700, textDecoration: "none" }}>Create Free QR Code Now</Link>
+          <h2 style={{ fontSize: "clamp(18px,3vw,26px)", fontWeight: 800, letterSpacing: "-0.02em", margin: "0 0 10px" }}>Make a QR code</h2>
+          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.7)", margin: "0 0 24px" }}>Free, no account. Dynamic URL and PDF codes do not expire.</p>
+          <Link href="/" style={{ display: "inline-block", padding: "13px 32px", background: "linear-gradient(135deg,#0058c3,#0070f3)", color: "#fff", borderRadius: 4, fontSize: 14, fontWeight: 700, textDecoration: "none" }}>Create a Free QR Code</Link>
         </div>
 
         <div style={{ borderTop: "1px solid rgba(74,85,104,0.09)", paddingTop: 32 }}>
           <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#718096", marginBottom: 16 }}>RELATED ARTICLES</div>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            <Link href="/blog/best-free-qr-code-generator" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>Best Free QR Code Generator 2026: No Subscription, No Expiration</Link>
-            <Link href="/blog/free-dynamic-qr-code-generator-no-expiration" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>Free Dynamic QR Code Generator (Codes Never Expire)</Link>
-            <Link href="/blog/qr-code-stopped-working" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>Why Your QR Code Stopped Working — The Bait-and-Switch Explained</Link>
+            <Link href="/blog/best-free-qr-code-generator" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>Best Free QR Code Generators Compared</Link>
+            <Link href="/blog/dynamic-vs-static-qr-codes" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>Dynamic vs Static QR Codes: How Each One Works</Link>
+            <Link href="/blog/qr-code-stopped-working" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>Why Your QR Code Stopped Working</Link>
           </div>
         </div>
       </div>
@@ -144,7 +221,7 @@ export default function ArticleQRAlternativesBitlyFree() {
           </div>
         </div>
 
-      <AuthorBox />
+        <AuthorBox />
       </footer>
     </div>
   )

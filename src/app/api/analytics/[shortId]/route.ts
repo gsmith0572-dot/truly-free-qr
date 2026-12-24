@@ -10,7 +10,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
       headers: { 'x-api-key': API_KEY || '' },
     })
     const data = await response.json()
-    return NextResponse.json(data)
+    return NextResponse.json(data, { status: response.status })
   } catch {
     return NextResponse.json({ error: 'Failed to fetch analytics' }, { status: 500 })
   }

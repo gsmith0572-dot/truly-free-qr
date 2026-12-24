@@ -3,18 +3,33 @@ import Image from "next/image"
 import type { Metadata } from "next"
 import Link from "next/link"
 
+const TITLE = "QR Code for Business Cards: vCard or Link? (Free)"
+const DESCRIPTION = "Put a free QR code on your business card. When to use a vCard that saves your contact, when to use an editable link, what size to print, and how to test it."
+const PAGE_URL = "https://trulyfreeqr.com/blog/qr-code-business-card-free"
+
 export const metadata: Metadata = {
-  title: "QR Code for Business Cards (Free Generator)",
-  description: "Static QR codes on business cards are a mistake. Dynamic QR codes let you update the destination forever with no reprinting. Truly Free QR gives you dynamic QR codes for free.",
-  alternates: { canonical: "https://trulyfreeqr.com/blog/qr-code-business-card-free" },
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: PAGE_URL },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: PAGE_URL, type: "article" },
 }
+
+const FAQS = [
+  { q: "Can I make a vCard QR code here?", a: "Yes. Choose the vCard type and fill in your details. It is free, needs no account, and the contact is stored in the code itself." },
+  { q: "Can I edit a vCard code after printing?", a: "No. The details are inside the pattern. If you expect changes, use a dynamic link to a contact page instead." },
+  { q: "How big should the code be on a card?", a: "At least 2 cm wide for close-up scanning, plus the white margin around it. A vCard with many fields needs more space than a short link." },
+  { q: "Can I link to WhatsApp?", a: "Not with a dynamic code that uses a wa.me address, because our link check refuses shortened links. A static code can hold it, but you cannot edit it later." },
+  { q: "Can I see how many people scanned my card?", a: "Yes, with a dynamic code: total and unique scans, mobile share, countries and the last 24 hours. A vCard code cannot be counted." },
+]
 
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
-  headline: "QR Code for Business Cards (Free Generator)",
+  headline: "QR Code for Business Cards: vCard or Link?",
+  description: DESCRIPTION,
   datePublished: "2026-06-10",
-  dateModified: "2026-08-29",
+  dateModified: "2026-12-24",
+  mainEntityOfPage: PAGE_URL,
   author: { "@type": "Person", name: "George Smith", url: "https://www.linkedin.com/in/george-smith-832113217/" },
   publisher: { "@type": "Organization", name: "Truly Free QR", url: "https://trulyfreeqr.com" },
 }
@@ -22,108 +37,141 @@ const articleSchema = {
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    { "@type": "Question", name: "Can I put a vCard (digital contact info) into a Truly Free QR code?", acceptedAnswer: { "@type": "Answer", text: "Yes and no. You can link to a hosted vCard file (like a .vcf file on your website). But I don't generate vCards directly yet. The easiest solution: use a free vCard hosting service or create a simple webpage with your contact info. Link your QR code to that webpage. If your contact info changes, update the webpage. No need to touch the QR code." } },
-    { "@type": "Question", name: "What happens if I lose access to my code? Can I get it back?", acceptedAnswer: { "@type": "Answer", text: "Not from another browser. Because there are no accounts, the key that lets you edit a code stays in the browser where you made it. If you lose it, the code still works with its last destination, but you cannot change it. For business cards that might be fine if you never need to update; if you do, keep using the same browser and avoid clearing site data." } },
-    { "@type": "Question", name: "Will my QR code work on glossy business card stock?", acceptedAnswer: { "@type": "Answer", text: "It depends. Glossy finishes can create glare that interferes with scanning. Test one card before printing a thousand. Hold it under different lighting: office fluorescents, direct sunlight, dim restaurant lighting. If it scans reliably, you're safe. If not, ask your printer for a matte finish or a slightly larger code. Size helps overcome glare." } },
-    { "@type": "Question", name: "How does this compare to Bitly for business cards?", acceptedAnswer: { "@type": "Answer", text: "Bitly's free plan includes 2 QR codes a month, and changing where a code points starts on its paid Core plan ($10 a month, billed as $120 a year; checked October 12, 2026). Truly Free QR lets you create and edit dynamic codes for free, with no account. You edit them from the same browser where you made them." } },
-    { "@type": "Question", name: "Can I track how many people scan my business card QR code?", acceptedAnswer: { "@type": "Answer", text: "Yes, with dynamic codes. My analytics dashboard shows total scans, unique scans, the share of mobile devices, countries, and activity in the last 24 hours. You'll know which networking events generated the most interest. This is invaluable for measuring ROI on your business cards. Static codes give you nothing." } },
-    { "@type": "Question", name: "Is it safe to put my personal phone number in a QR code?", acceptedAnswer: { "@type": "Answer", text: "If you use a tel: link (e.g., tel:+1234567890), the QR code will open the phone dialer. Anyone with the code can call you. That's fine if you publish your number anyway. But be aware that QR codes can be photographed and shared. If you want privacy, link to a contact form or a LinkedIn profile instead of your direct number." } },
-  ],
+  mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 }
 
-const STEPS = [
-  { t: "1. Go to trulyfreeqr.com", d: "No account. No email. The generator is right there. I designed it for busy professionals who don't have time for signup forms." },
-  { t: "2. Decide what your QR code should link to", d: "Best options for business cards: LinkedIn profile, portfolio website, Calendly booking link, WhatsApp contact link, or a vCard (digital business card). I recommend a page you control, like your own website's contact page. That way, you can update that page anytime without even touching the QR code settings." },
-  { t: "3. Paste that link into the URL field", d: "Test it first. Open the link in incognito mode to make sure it works for people who aren't you. For LinkedIn, use your public profile URL (linkedin.com/in/yourname). For Calendly, use your booking link. For vCard, you'll need a service that hosts vCards – I can't generate them directly yet." },
-  { t: "4. Select \"Dynamic QR Code\"", d: "This is critical. Dynamic means you can change the link later. If you use static, you're locking in that URL forever. Business cards are expensive to reprint. Choose dynamic." },
-  { t: "5. Customize the design for your card", d: "Business cards are small – typically 2x3.5 inches. Your QR code should be at least 0.75 inches (2cm) on each side. Use dark colors (black, navy, dark green) on a white or light background. Add your logo in the center, but keep it small – under 20% of the code. Test the design on your phone before sending to the printer. Hold your phone at different angles, under different lighting." },
-  { t: "6. Add a subtle call to action", d: "Below the QR code on your business card, add text: \"Scan for portfolio\" or \"View my work.\" Not everyone knows what QR codes do. A small instruction increases scan rates by 30–50% in my experience." },
-  { t: "7. Download as SVG for professional printing", d: "SVG is vector format – scales perfectly. Send the SVG file to your printer. Ask them to print it at 300 DPI minimum. If they ask for a different format, PDF is also fine. Never send a low-res PNG – the code might become unreadable." },
-  { t: "8. Make it dynamic and keep your browser", d: "This is the most important step. Click Make Dynamic (Free) so the code carries a short link, then find it in My QR Codes. Edits are made there, in the same browser. If you clear that browser's site data you lose the ability to edit, though the printed cards keep working with their last destination." },
-]
+const speakableSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  url: PAGE_URL,
+  speakable: { "@type": "SpeakableSpecification", cssSelector: [".aeo-capsule", ".aeo-answer"] },
+}
 
 const pStyle = { fontSize: 15, color: "#4a5568", lineHeight: 1.75, margin: "0 0 16px" } as const
 const h2Style = { fontSize: "clamp(19px,2.5vw,24px)", fontWeight: 700, letterSpacing: "-0.02em", margin: "0 0 16px", color: "#181c1e" } as const
+const aStyle = { color: "#0058c3", fontWeight: 600 } as const
+const listStyle = { fontSize: 15, color: "#4a5568", lineHeight: 1.7, margin: "0 0 16px", paddingLeft: 22 } as const
+const cardStyle = { background: "#fff", borderRadius: 8, border: "1px solid rgba(74,85,104,0.09)", padding: "18px 22px", marginBottom: 10 } as const
+const thStyle = { textAlign: "left", fontSize: 12, fontWeight: 700, color: "#181c1e", padding: "10px 12px", borderBottom: "2px solid rgba(74,85,104,0.15)", verticalAlign: "bottom" } as const
+const tdStyle = { fontSize: 13, color: "#4a5568", lineHeight: 1.5, padding: "10px 12px", borderBottom: "1px solid rgba(74,85,104,0.09)", verticalAlign: "top" } as const
 
-export default function ArticleQRBusinessCardFree() {
+export default function ArticleQrCodeBusinessCardFree() {
   return (
     <div style={{ fontFamily: "Inter, system-ui, sans-serif", background: "#f7fafc", minHeight: "100vh", color: "#181c1e" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", url: "https://trulyfreeqr.com/blog/qr-code-business-card-free", speakable: { "@type": "SpeakableSpecification", cssSelector: [".aeo-capsule", ".aeo-answer"] } }) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableSchema) }} />
 
       <div style={{ background: "linear-gradient(160deg,#08122a 0%,#0c1e45 55%,#08122a 100%)", color: "#fff", padding: "56px 20px 44px" }}>
         <div style={{ maxWidth: 760, margin: "0 auto" }}>
           <div style={{ display: "inline-flex", background: "rgba(22,163,74,0.15)", border: "1px solid rgba(22,163,74,0.3)", borderRadius: 2, padding: "4px 12px", fontSize: 10, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#4ade80", marginBottom: 20 }}>BUSINESS CARDS</div>
-          <h1 style={{ fontSize: "clamp(24px,4vw,38px)", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.12, margin: "0 0 18px" }}>QR Code for Business Cards (Free Generator)</h1>
-          <p style={{ fontSize: 16, color: "rgba(255,255,255,0.65)", lineHeight: 1.65, margin: "0 0 24px" }}>You&apos;re a freelance graphic designer. You order 1,000 premium business cards. Six months later, you redesign your website. Your business cards now point to a 404 error.</p>
-          <div style={{ fontSize: 12, color: "rgba(255,255,255,0.45)" }}>June 2026 · 12 min read · Truly Free QR Editorial Team</div>
+          <h1 style={{ fontSize: "clamp(24px,4vw,38px)", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.12, margin: "0 0 18px" }}>QR Code for Business Cards: vCard or Link?</h1>
+          <p className="aeo-capsule" style={{ fontSize: 16, color: "rgba(255,255,255,0.8)", lineHeight: 1.65, margin: "0 0 24px" }}>For a business card you have two free options, neither of which needs an account. A vCard code saves your contact details to the phone and works offline, but it is static, so it cannot be changed after printing. A dynamic link code opens a page and can be edited later, but only from the browser where you made it.</p>
+          <div style={{ fontSize: 12, color: "rgba(255,255,255,0.6)" }}>Updated December 24, 2026 · George Smith</div>
         </div>
       </div>
 
       <div style={{ maxWidth: 760, margin: "0 auto", padding: "48px 20px 64px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 32, paddingBottom: 24, borderBottom: "1px solid rgba(74,85,104,0.1)" }}>
+          <Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} />
+          <div><span style={{ fontSize: 14, fontWeight: 600, color: "#181c1e" }}>George Smith</span><span style={{ fontSize: 13, color: "#718096" }}> — Founder, Klickify Agency</span></div>
+        </div>
 
         <section style={{ marginBottom: 40 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "32px", paddingBottom: "24px", borderBottom: "1px solid rgba(74,85,104,0.1)" }}><Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} /><div><span style={{ fontSize: "14px", fontWeight: 600, color: "#181c1e", letterSpacing: "-0.01em" }}>George Smith</span><span style={{ fontSize: "13px", color: "#718096", letterSpacing: "-0.01em" }}> — Founder, Klickify Agency</span></div></div>
-          <p style={pStyle}>You&apos;re a freelance graphic designer. You order 1,000 premium business cards. On the back, you print a QR code that links to your portfolio. Six months later, you redesign your website. The portfolio link changes. Your business cards now point to a 404 error. You have 950 cards left. To fix it, you need to either reorder cards ($150) or find a way to change the link without reprinting.</p>
-          <p style={pStyle}>This happened to me. I printed 500 cards with a static QR code. Six months later, I changed my freelance portfolio URL. Those cards became trash. I learned the hard way: static QR codes on business cards are a mistake unless you never change anything about your online presence. But dynamic QR codes let you update the destination forever. No reprinting.</p>
-          <p style={{ ...pStyle, margin: 0 }}>Many QR code generators charge a subscription for dynamic codes. Truly Free QR gives you dynamic QR codes for free, with no expiration and no account. You can update your portfolio link or your booking page without throwing away your cards.</p>
+          <h2 style={h2Style}>Which one to choose</h2>
+          <div style={{ overflowX: "auto", background: "#fff", borderRadius: 8, border: "1px solid rgba(74,85,104,0.09)", marginBottom: 16 }}>
+            <table style={{ borderCollapse: "collapse", width: "100%", minWidth: 320 }}>
+              <thead>
+                <tr>
+                  <th scope="col" style={thStyle}></th>
+                  <th scope="col" style={thStyle}>vCard code</th>
+                  <th scope="col" style={thStyle}>Dynamic link code</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" style={{ ...tdStyle, textAlign: "left", fontWeight: 700, color: "#181c1e" }}>What the person gets</th>
+                  <td style={tdStyle}>A prompt to save your contact</td>
+                  <td style={tdStyle}>Your page, profile or booking link</td>
+                </tr>
+                <tr>
+                  <th scope="row" style={{ ...tdStyle, textAlign: "left", fontWeight: 700, color: "#181c1e" }}>Works without internet</th>
+                  <td style={tdStyle}>Yes</td>
+                  <td style={tdStyle}>No</td>
+                </tr>
+                <tr>
+                  <th scope="row" style={{ ...tdStyle, textAlign: "left", fontWeight: 700, color: "#181c1e" }}>Change it after printing</th>
+                  <td style={tdStyle}>No</td>
+                  <td style={tdStyle}>Yes</td>
+                </tr>
+                <tr>
+                  <th scope="row" style={{ ...tdStyle, textAlign: "left", fontWeight: 700, color: "#181c1e" }}>Scan counts</th>
+                  <td style={tdStyle}>No</td>
+                  <td style={tdStyle}>Yes</td>
+                </tr>
+                <tr>
+                  <th scope="row" style={{ ...tdStyle, textAlign: "left", fontWeight: 700, color: "#181c1e" }}>Best when</th>
+                  <td style={tdStyle}>Your phone and email will not change</td>
+                  <td style={tdStyle}>Your job, site or links may change</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style={pStyle}>If you have your own website, there is a third choice: a static code to a contact page on it. You update the page whenever you like, and nothing depends on a QR service.</p>
         </section>
 
         <section style={{ marginBottom: 40 }}>
-          <h2 style={h2Style}>The Business Card QR Code Trap: Why Competitors Want You to Reprint</h2>
-          <p style={pStyle}>Here is the pattern to watch for. Many generators give dynamic codes a trial of about 14 days and then deactivate them unless you pay for a plan. You create the code, print your cards, and everything works during the trial. When it ends, people who scan your card can hit a dead link.</p>
-          <p style={pStyle}>By then the cards are printed, so paying the plan can cost less than reprinting. That is why it matters to read the terms before you print, not after.</p>
-          <p style={pStyle}>Ask two questions before you print: does the code keep working if I never pay, and can I change its destination on the free plan? If either answer is no, use a different tool or a static code.</p>
-          <p style={{ ...pStyle, margin: 0 }}>Truly Free QR has no expiration. I don&apos;t care if you use my service for ten years or ten minutes. Your code keeps working. I don&apos;t have a subscription system, so I cannot turn off your code even if I wanted to. And it&apos;s free because I run ads on the dashboard, not because I&apos;m holding your cards hostage.</p>
+          <h2 style={h2Style}>What to put in a vCard</h2>
+          <p style={pStyle}>The <Link href="/vcard-qr-code-generator" style={aStyle}>vCard generator</Link> has fields for first name, last name, company, phone, email, website and address. Only the first name is required. Fill in what a new contact needs and stop there: every extra field adds characters, and more characters mean smaller squares in the same space.</p>
+          <p style={pStyle}>A link code avoids that problem. The dynamic short link is always 35 characters, which gives a pattern 29 squares wide. At 2 cm, each square is about 0.7 mm (20 ÷ 29).</p>
         </section>
 
         <section style={{ marginBottom: 40 }}>
-          <h2 style={h2Style}>Step-by-Step: Create a QR Code for Your Business Card</h2>
-          <p style={pStyle}>Here&apos;s how to make a dynamic QR code that protects your investment in premium business cards.</p>
-          {STEPS.map((s) => (
-            <div key={s.t} style={{ background: "#fff", borderRadius: 8, border: "1px solid rgba(74,85,104,0.09)", padding: "18px 22px", marginBottom: 10 }}>
-              <div style={{ fontSize: 14, fontWeight: 700, color: "#181c1e", marginBottom: 8 }}>{s.t}</div>
-              <div style={{ fontSize: 13, color: "#4a5568", lineHeight: 1.65 }}>{s.d}</div>
-            </div>
-          ))}
+          <h2 style={h2Style}>Make it and place it on the card</h2>
+          <ol style={{ ...listStyle, listStyleType: "decimal" }}>
+            <li style={{ marginBottom: 8 }}>Choose vCard, or URL for a link, in the <Link href="/" style={aStyle}>generator</Link>. For a LinkedIn profile, use your public address.</li>
+            <li style={{ marginBottom: 8 }}>Pick a dark color on a light background.</li>
+            <li style={{ marginBottom: 8 }}>For a link, click Make Dynamic (Free) before you download.</li>
+            <li style={{ marginBottom: 8 }}>Download the SVG. It stays sharp at any size, and it includes your colors and logo.</li>
+            <li style={{ marginBottom: 8 }}>Print it at least 2 cm wide, with nothing touching the white margin around it.</li>
+            <li style={{ marginBottom: 8 }}>Say what it does: &quot;Save my contact&quot; or &quot;See my work&quot;.</li>
+            <li style={{ marginBottom: 8 }}>Ask the printer for one proof, and scan it with two or three phones, under a lamp as well as in daylight. Glossy finishes can reflect light.</li>
+          </ol>
         </section>
 
         <section style={{ marginBottom: 40 }}>
-          <h2 style={h2Style}>Why Truly Free QR Never Expires</h2>
-          <p style={pStyle}>Truly Free QR is designed to be funded by advertising, not subscriptions. Ads never go on the scan redirect: whoever scans your code goes straight to your link.</p>
-          <p style={pStyle}>A dynamic code is a row in a database: a short ID and the address it points to. There is no trial clock, and codes are not turned off for going unscanned. The code does depend on this service being online.</p>
-          <p style={{ ...pStyle, margin: 0 }}>Safe-Scan checks your link when you create or edit the code: https only, no URL shorteners, and a Google Safe Browsing lookup. That catches a mistyped or flagged address before the cards are printed. It does not re-check on every scan, so open your own card code now and then to make sure the page behind it is still the one you intend.</p>
+          <h2 style={h2Style}>Accountants, insurance agents and other advisers</h2>
+          <p style={pStyle}>If your card leads to a page where clients send personal or financial details, the code itself protects nothing. It only opens an address. Link to the secure portal your firm already uses, not to a general form, and never put private data inside a code: anyone who scans it can read it.</p>
+          <p style={pStyle}>A booking page is often the more useful link. Check that it opens without a login on someone else&apos;s phone.</p>
+        </section>
+
+        <section style={{ marginBottom: 40 }}>
+          <h2 style={h2Style}>If your details change</h2>
+          <p style={pStyle}>With a dynamic code, open <Link href="/dashboard" style={aStyle}>My QR Codes</Link> in the same browser, click Edit and paste the new address. If you clear that browser&apos;s data, you lose the ability to edit, although the cards keep opening the last page. With a vCard, you need new cards.</p>
         </section>
 
         <section style={{ marginBottom: 40 }}>
           <h2 style={h2Style}>Frequently Asked Questions</h2>
-          {faqSchema.mainEntity.map((item, i) => (
-            <div key={i} style={{ background: "#fff", borderRadius: 8, border: "1px solid rgba(74,85,104,0.09)", padding: "18px 22px", marginBottom: 10 }}>
-              <div style={{ fontSize: 14, fontWeight: 700, color: "#181c1e", marginBottom: 8 }}>{item.name}</div>
-              <div className="aeo-answer" style={{ fontSize: 13, color: "#4a5568", lineHeight: 1.65 }}>{item.acceptedAnswer.text}</div>
+          {FAQS.map((f) => (
+            <div key={f.q} style={cardStyle}>
+              <div style={{ fontSize: 14, fontWeight: 700, color: "#181c1e", marginBottom: 8 }}>{f.q}</div>
+              <div className="aeo-answer" style={{ fontSize: 14, color: "#4a5568", lineHeight: 1.65 }}>{f.a}</div>
             </div>
           ))}
         </section>
 
-        <section style={{ marginBottom: 40 }}>
-          <p style={{ ...pStyle, margin: 0 }}>Try it now. Create a dynamic QR code for your business card. Test it with your phone. Change the destination a few times. See how fast it updates. No subscription, no expiration, no reprinting. That&apos;s how business cards should work in 2026.</p>
-        </section>
-
         <div style={{ background: "linear-gradient(160deg,#08122a,#0c1e45)", borderRadius: 12, padding: "40px 28px", textAlign: "center", color: "#fff", marginBottom: 40 }}>
-          <h2 style={{ fontSize: "clamp(18px,3vw,26px)", fontWeight: 800, letterSpacing: "-0.02em", margin: "0 0 10px" }}>Make a free QR code, no account needed</h2>
-          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", margin: "0 0 8px" }}>Free dynamic QR codes. No account. No expiration. No subscription. Ever.</p>
-          <p style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", margin: "0 0 24px" }}>Designed to be funded by advertising, not by locking your printed materials behind a paywall.</p>
-          <Link href="/" style={{ padding: "13px 32px", background: "linear-gradient(135deg,#0058c3,#0070f3)", color: "#fff", borderRadius: 4, fontSize: 14, fontWeight: 700, textDecoration: "none" }}>Create Free QR Code Now</Link>
+          <h2 style={{ fontSize: "clamp(18px,3vw,26px)", fontWeight: 800, letterSpacing: "-0.02em", margin: "0 0 10px" }}>Make the code for your card</h2>
+          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.7)", margin: "0 0 24px" }}>vCard or link, free, with no account.</p>
+          <Link href="/" style={{ display: "inline-block", padding: "13px 32px", background: "linear-gradient(135deg,#0058c3,#0070f3)", color: "#fff", borderRadius: 4, fontSize: 14, fontWeight: 700, textDecoration: "none" }}>Create a Free QR Code</Link>
         </div>
 
         <div style={{ borderTop: "1px solid rgba(74,85,104,0.09)", paddingTop: 32 }}>
           <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#718096", marginBottom: 16 }}>RELATED ARTICLES</div>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            <Link href="/blog/dynamic-vs-static-qr-codes" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>Dynamic vs Static QR Code: What&apos;s the Difference?</Link>
-            <Link href="/blog/free-dynamic-qr-code-generator-no-expiration" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>Free Dynamic QR Code Generator (Codes Never Expire)</Link>
-            <Link href="/blog/best-free-qr-code-generator" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>Best Free QR Code Generator 2026: No Subscription, No Expiration</Link>
+            <Link href="/blog/qr-code-size-guide-minimum-size-for-print-fabric-and-outdoor" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>QR Code Size Guide</Link>
+            <Link href="/blog/dynamic-vs-static-qr-codes" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>Dynamic vs Static QR Codes: How Each One Works</Link>
+            <Link href="/blog/how-to-update-qr-code-without-reprinting" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>How to Update a QR Code Without Reprinting</Link>
           </div>
         </div>
       </div>
@@ -139,7 +187,7 @@ export default function ArticleQRBusinessCardFree() {
           </div>
         </div>
 
-      <AuthorBox />
+        <AuthorBox />
       </footer>
     </div>
   )

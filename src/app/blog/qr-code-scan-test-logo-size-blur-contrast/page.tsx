@@ -4,7 +4,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 export const metadata: Metadata = {
-  title: "What Breaks a QR Scan: Lab Results on Logos, Size and Blur",
+  title: "What Breaks a QR Scan: Test Results on Logos, Size and Blur",
   description: "We generated 480 QR codes and ran more than 20,000 decode tests: how big a logo can be, the smallest readable size, and what blur and contrast do.",
   alternates: { canonical: "https://trulyfreeqr.com/blog/qr-code-scan-test-logo-size-blur-contrast" },
 }
@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
-  headline: "What Breaks a QR Scan: Lab Results on Logos, Size and Blur",
+  headline: "What Breaks a QR Scan: Test Results on Logos, Size and Blur",
   datePublished: "2026-10-12",
-  dateModified: "2026-10-12",
+  dateModified: "2026-12-24",
   author: { "@type": "Person", name: "George Smith", url: "https://www.linkedin.com/in/george-smith-832113217/" },
   publisher: { "@type": "Organization", name: "Truly Free QR", url: "https://trulyfreeqr.com" },
 }
@@ -23,7 +23,7 @@ const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   mainEntity: [
-    { "@type": "Question", name: "How big can a logo be on a QR code?", acceptedAnswer: { "@type": "Answer", text: "In our decoder tests a round logo decoded reliably up to about 16 to 18 percent of the code width at error correction level L, about 26 percent at level M, and at least 35 percent at levels Q and H. Always scan the final artwork with two or three real phones before printing." } },
+    { "@type": "Question", name: "How big can a logo be on a QR code?", acceptedAnswer: { "@type": "Answer", text: "In our decoder tests a round logo decoded every time at 14 and 18 percent of the code width at error correction level L, from 14 to 30 percent at level M, and from 14 to 35 percent at levels Q and H. We suggest staying near a quarter of the width at level M. Always scan the final artwork with two or three real phones before printing." } },
     { "@type": "Question", name: "Which error correction level should I use?", acceptedAnswer: { "@type": "Answer", text: "Level M is a sound default. Use Q or H only if you need a large logo, and expect a denser code: for the same 35-character link the code grows from 29 modules per side at level M to 37 at level H." } },
     { "@type": "Question", name: "What is the smallest a QR code can be printed?", acceptedAnswer: { "@type": "Answer", text: "The limit is the camera image, not the print. In our tests the decoder needed at least 2 pixels per module. A code with 29 modules plus its quiet zone therefore needs roughly 75 pixels across in the camera image. How small that is on paper depends on the phone and the scanning distance." } },
     { "@type": "Question", name: "Does a short URL really make a QR code easier to scan?", acceptedAnswer: { "@type": "Answer", text: "Yes. A 35-character link at level M gives a code with 29 modules per side, while a 186-character link gives 57. At the same printed width the modules of the longer code are about half as wide, which makes it harder to read when small or slightly out of focus." } },
@@ -64,9 +64,9 @@ export default function ArticleQRScanTest() {
       <div style={{ background: "linear-gradient(160deg,#08122a 0%,#0c1e45 55%,#08122a 100%)", color: "#fff", padding: "56px 20px 44px" }}>
         <div style={{ maxWidth: 760, margin: "0 auto" }}>
           <div style={{ display: "inline-flex", background: "rgba(0,88,195,0.18)", border: "1px solid rgba(0,88,195,0.35)", borderRadius: 2, padding: "4px 12px", fontSize: 10, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#93c5fd", marginBottom: 20 }}>TEST RESULTS</div>
-          <h1 style={{ fontSize: "clamp(24px,4vw,38px)", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.12, margin: "0 0 18px" }}>What Breaks a QR Scan: Lab Results on Logos, Size and Blur</h1>
-          <p style={{ fontSize: 16, color: "rgba(255,255,255,0.65)", lineHeight: 1.65, margin: "0 0 24px" }}>QR advice repeats the same rules: keep the logo small, print it big enough, use high contrast. We wanted numbers behind those rules, so we generated 480 codes and ran more than 20,000 decode attempts.</p>
-          <div style={{ fontSize: 12, color: "rgba(255,255,255,0.45)" }}>October 2026 · 8 min read</div>
+          <h1 style={{ fontSize: "clamp(24px,4vw,38px)", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.12, margin: "0 0 18px" }}>What Breaks a QR Scan: Test Results on Logos, Size and Blur</h1>
+          <p style={{ fontSize: 16, color: "rgba(255,255,255,0.65)", lineHeight: 1.65, margin: "0 0 24px" }}>In our tests, every QR code at error correction level M decoded with a round logo between 14% and 30% of its width, and blur did more harm than low contrast. We made 480 codes and ran more than 20,000 decode attempts with one software decoder, not with phone cameras. Use the results to compare choices, and test your own print.</p>
+          <div style={{ fontSize: 12, color: "rgba(255,255,255,0.45)" }}>Tests from October 2026 · Updated December 24, 2026 · By George Smith</div>
         </div>
       </div>
 
@@ -74,9 +74,9 @@ export default function ArticleQRScanTest() {
 
         <section style={{ marginBottom: 40 }}>
           <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "32px", paddingBottom: "24px", borderBottom: "1px solid rgba(74,85,104,0.1)" }}><Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} /><div><span style={{ fontSize: "14px", fontWeight: 600, color: "#181c1e", letterSpacing: "-0.01em" }}>George Smith</span><span style={{ fontSize: "13px", color: "#718096", letterSpacing: "-0.01em" }}> — Founder, Klickify Agency</span></div></div>
-          <p style={pStyle}>Every QR guide says to keep the logo small, print the code big and use strong contrast. None of them say how small, how big or how strong. When you add a logo feature to a generator, as this site has, you need real limits, so we measured them.</p>
+          <p style={pStyle}>The usual advice is to keep the logo small, print the code big and use strong contrast. That does not say how small, how big or how strong. This site&apos;s generator can add a logo, so we measured where codes start to fail.</p>
           <p style={pStyle}>A word on what this is. We tested one decoder, ZBar, on synthetic images made on a computer. We did not test phone cameras, glare, creased paper or bad printing. The results are good for comparing choices against each other, such as one error correction level against another. They are not a promise that your printed code will scan on every phone.</p>
-          <p style={{ ...pStyle, margin: 0 }}>With that said, some of the results surprised us, and a few of them change what we would recommend.</p>
+          <p style={{ ...pStyle, margin: 0 }}>These are our own measurements. The image-by-image results are not published on this page, so treat the percentages as a guide and not as an independent study.</p>
         </section>
 
         <section style={{ marginBottom: 40 }}>
@@ -107,15 +107,15 @@ export default function ArticleQRScanTest() {
               </tbody>
             </table>
           </div>
-          <p style={pStyle}>Level L tolerated a logo of 14 to 18 percent of the width and then fell off fast: 81 percent at 20, 33 percent at 26, and almost nothing at 28. Level M held 100 percent up to 26 percent and mostly to 30, then dropped at 32. Level Q read every code at every size we tried, up to 35 percent, and level H did the same from a 12 percent logo upward.</p>
-          <p style={pStyle}>The generator on this site uses level M and a logo about 22 percent of the code width. That combination decoded in all 360 trials we ran with it (three logo shapes, 120 codes each), so the default sits inside the safe zone.</p>
-          <p style={pStyle}>The part we did not expect is at the other end of the table. A very small logo is not automatically safer. At an 8 percent width, two of our twelve configurations failed noticeably: level L with the 186-character URL decoded only 52 percent of the time, and level H with the 81-character URL 72 percent. Both of those are version 8 codes, which have an alignment pattern, a small square, at the exact center. A logo that covers only part of that square seems to confuse the decoder more than a logo that covers all of it. At 14 percent both configurations read normally again.</p>
-          <p style={{ ...pStyle, margin: 0 }}>Shape mattered too. Round logos behaved cleanly. A flat dark square with a white border produced odd dips, for example level Q at 22 percent decoded 70 percent of the time but 100 percent at 20 and at 24. Treat any logo size as something to test with your own artwork, not a number to trust blindly.</p>
+          <p style={pStyle}>Level L read every code with a logo of 14 or 18 percent of the width and then fell off fast: 85 percent of codes at 22, 33 percent at 26 and 2 percent at 30. Level M read every code from 14 to 30 percent, then only 38 percent of them at 35. Level Q read every code at every size in the table, and level H did the same from 14 percent upward.</p>
+          <p style={pStyle}>The generator on this site uses level M and a logo about 22 percent of the code width. That combination decoded in all 360 trials we ran with it (three logo shapes, 120 codes each), so the default is well inside the range that worked in this test.</p>
+          <p style={pStyle}>The part we did not expect is at the other end of the table. A very small logo is not automatically safer. At an 8 percent width, two of our twelve combinations of payload and level failed noticeably: level L with the 186-character URL decoded only 52 percent of the time, and level H with the 81-character URL 72 percent. Both of those are version 8 codes, which have an alignment pattern, a small square, at the exact center. A logo that covers only part of that square may confuse the decoder more than one that covers all of it. That is a guess: three other combinations also have a square in the center (versions 7, 10 and 12) and did not fail as badly. At 14 percent every combination read normally.</p>
+          <p style={{ ...pStyle, margin: 0 }}>Shape mattered too. The table covers round logos. A flat dark square with a white border produced odd dips, for example level Q at 22 percent decoded 70 percent of the time but 100 percent at 20 and at 24. Treat any logo size as something to test with your own artwork, not a number to trust blindly.</p>
         </section>
 
         <section style={{ marginBottom: 40 }}>
           <h2 style={h2Style}>Why a Short Link Makes a Code Easier to Scan</h2>
-          <p style={pStyle}>The length of what you encode decides how many modules the code has, and the number of modules decides how wide each one is at a given print size. The table shows the QR version and the modules per side for our three payloads at each error correction level.</p>
+          <p style={pStyle}>The length of what you encode decides how many modules the code has, and the number of modules decides how wide each one is at a given print size. The table shows the modules per side for our three payloads at each error correction level.</p>
           <div style={{ overflowX: "auto", marginBottom: 16 }}>
             <table style={{ borderCollapse: "collapse", minWidth: 520 }}>
               <thead>
@@ -164,8 +164,8 @@ export default function ArticleQRScanTest() {
               </tbody>
             </table>
           </div>
-          <p style={pStyle}>Two pixels per module was enough for every code, and 1.5 was not: the longest payload failed completely. That fits what you would expect from sampling, since a decoder needs more than one pixel to tell neighbouring modules apart.</p>
-          <p style={pStyle}>It gives you an arithmetic rule. A code with 29 modules plus the four-module quiet zone on each side is 37 modules across, so the camera image needs about 75 pixels across the whole code. A 57-module code needs about 130. We did not measure how that translates to centimeters, because it depends on the phone and the distance, but the rule makes the point about short links again: fewer modules means more forgiveness.</p>
+          <p style={pStyle}>Two pixels per module was enough for every code, and 1.5 was not. At 1.5 the longest payload failed completely, and the two shorter ones read only part of the time. The 81-character code did better there than the 35-character one, so below two pixels the result is hard to predict. That fits what you would expect from sampling, since a decoder needs more than one pixel to tell neighbouring modules apart.</p>
+          <p style={pStyle}>It gives you an arithmetic rule. A code with 29 modules plus the four-module quiet zone on each side is 37 modules across, so the camera image needs about 75 pixels across the whole code. A 57-module code needs about 130. We did not measure how that translates to centimeters, because it depends on the phone and the distance, but the rule makes the point about short links again: a code with fewer modules needs fewer pixels.</p>
           <p style={{ ...pStyle, margin: 0 }}>For printed sizes and distances, see the <Link href="/blog/qr-code-size-guide-minimum-size-for-print-fabric-and-outdoor" style={{ color: "#0058c3", fontWeight: 600 }}>QR code size guide</Link>.</p>
         </section>
 
@@ -178,10 +178,10 @@ export default function ArticleQRScanTest() {
 
         <section style={{ marginBottom: 40 }}>
           <h2 style={h2Style}>A Checklist From the Results</h2>
-          <ul style={{ margin: "0 0 16px", paddingLeft: 20 }}>
-            <li style={{ ...pStyle, margin: "0 0 8px" }}>Encode as little as possible. A short link beats a long URL on every measure above.</li>
+          <ul style={{ margin: "0 0 16px", paddingLeft: 20, listStyle: "disc" }}>
+            <li style={{ ...pStyle, margin: "0 0 8px" }}>Encode as little as possible. A short link needs fewer modules, so each one is wider at the same print size.</li>
             <li style={{ ...pStyle, margin: "0 0 8px" }}>Use level M by default. Move to Q or H only if you need a big logo, and accept the denser code.</li>
-            <li style={{ ...pStyle, margin: "0 0 8px" }}>Keep a logo to about a quarter of the code width at level M, and less at level L. On some codes a tiny logo is riskier than a medium one, so either skip the logo or make it a clear 14 percent or more.</li>
+            <li style={{ ...pStyle, margin: "0 0 8px" }}>Keep a logo to about a quarter of the code width at level M, which leaves some room below the 30 percent that still worked, and under a fifth at level L. On some codes a tiny logo is riskier than a medium one, so either skip the logo or make it a clear 14 percent or more.</li>
             <li style={{ ...pStyle, margin: "0 0 8px" }}>Leave the quiet zone alone. All of our tests used four modules of blank margin.</li>
             <li style={{ ...pStyle, margin: 0 }}>Test the final printed code with two or three different phones, at the distance people will really scan from. Everything above is a guide for choosing; only a real scan confirms it.</li>
           </ul>
@@ -206,9 +206,9 @@ export default function ArticleQRScanTest() {
         <div style={{ borderTop: "1px solid rgba(74,85,104,0.09)", paddingTop: 32 }}>
           <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#718096", marginBottom: 16 }}>RELATED ARTICLES</div>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            <Link href="/blog/qr-code-size-guide-minimum-size-for-print-fabric-and-outdoor" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>QR Code Size Guide: Minimum Size for Print, Fabric, and Outdoor Signage</Link>
-            <Link href="/blog/dynamic-vs-static-qr-codes" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>Dynamic vs Static QR Codes: The Complete Technical Guide for 2026</Link>
-            <Link href="/blog/qr-code-stopped-working" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>Why Your QR Code Stopped Working (And How to Fix It Permanently)</Link>
+            <Link href="/blog/qr-code-size-guide-minimum-size-for-print-fabric-and-outdoor" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>QR Code Size Guide: Print, Signs and Screens</Link>
+            <Link href="/blog/dynamic-vs-static-qr-codes" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>Dynamic vs Static QR Codes</Link>
+            <Link href="/blog/qr-code-stopped-working" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>Why Your QR Code Stopped Working, and How to Fix It</Link>
           </div>
         </div>
       </div>

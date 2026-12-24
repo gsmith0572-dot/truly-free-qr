@@ -3,9 +3,16 @@ import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | Truly Free QR',
-  description: 'Truly Free QR privacy policy. No account required, no email collected. Your QR codes are saved privately in your browser.',
+  description: 'What Truly Free QR stores when you make a QR code, upload a PDF, scan a dynamic code or contact us, which cookies are used, and how to ask for deletion.',
   alternates: { canonical: 'https://trulyfreeqr.com/privacy-policy' },
   robots: { index: true, follow: true },
+}
+
+// Turns the plain https links in the policy text into real links.
+function linkify(text: string) {
+  return text.split(/(https:\/\/[^\s,]*[^\s,.])/).map((part, i) =>
+    i % 2 ? <a key={i} href={part} target="_blank" rel="noopener noreferrer" style={{ color: '#0058c3' }}>{part}</a> : part
+  )
 }
 
 export default function PrivacyPolicy() {
@@ -16,12 +23,12 @@ export default function PrivacyPolicy() {
         <div style={{ marginBottom: 40 }}>
           <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#718096', marginBottom: 12 }}>Legal Document</div>
           <h1 style={{ fontSize: 32, fontWeight: 700, color: '#181c1e', letterSpacing: '-0.02em', margin: '0 0 12px' }}>Privacy Policy</h1>
-          <p style={{ fontSize: 13, color: '#718096', margin: 0 }}>Truly Free QR — Precision Instruments · Last updated: November 6, 2026</p>
+          <p style={{ fontSize: 13, color: '#718096', margin: 0 }}>Truly Free QR — Precision Instruments · Last updated: December 24, 2026</p>
         </div>
 
         <div style={{ background: 'rgba(0,88,195,0.06)', border: '1px solid rgba(0,88,195,0.2)', borderRadius: 8, padding: '16px 20px', marginBottom: 40 }}>
-          <div style={{ fontSize: 13, fontWeight: 700, color: '#0058c3', marginBottom: 6 }}>✦ Our Core Privacy Commitment</div>
-          <p style={{ fontSize: 13, color: '#4a5568', lineHeight: 1.7, margin: 0 }}>Truly Free QR does not require an account, email address, or any personal information to use any feature of this service. Your QR codes are stored privately in your browser. We do not sell, rent, or trade your data — ever.</p>
+          <div style={{ fontSize: 13, fontWeight: 700, color: '#0058c3', marginBottom: 6 }}>✦ In Short</div>
+          <p style={{ fontSize: 13, color: '#4a5568', lineHeight: 1.7, margin: 0 }}>You can make QR codes without an account or email address. Static codes are made in your browser and are not saved on our server. Dynamic codes, uploaded PDFs and scan data are stored on our server so that the codes can work and show statistics.</p>
         </div>
 
         {[
@@ -30,48 +37,48 @@ export default function PrivacyPolicy() {
             content: `Truly Free QR ("we," "our," or "us") is a free QR code generation service operated by Klickify Agency. Our registered domain is trulyfreeqr.com. Our redirect infrastructure operates at trulyfreeqr.link. We can be contacted at info@klickifyagency.com.`
           },
           {
-            label: '2. Data We Do Not Collect',
-            content: `We do not ask for your name, email address, or phone number to create or use QR codes. We do not require account registration of any kind. We do not store passwords. We do not sell your data to third parties. We do not use your data for advertising targeting beyond what Google AdSense automatically manages through its own systems.`
+            label: '2. What You Do Not Need to Give Us',
+            content: `You do not need an account, name, email address or phone number to make QR codes. We do not store passwords for users, because there are no user accounts. We do not sell the data described in this policy.`
           },
           {
-            label: '3. No-Account Architecture',
-            content: `Truly Free QR is built on a zero-registration architecture. When you generate a QR code, your code data is stored in your browser's localStorage — a private, client-side database that never leaves your device without your explicit action. Your personal dashboard is constructed from this local data. No server-side user profile is created when you use our service without explicitly saving a dynamic code.`
+            label: '3. Static Codes and Your Browser',
+            content: `Static codes are drawn in your browser. Their content, including WiFi passwords and contact details, is not saved on our server. When you make a code dynamic, your browser keeps a list of those codes and a random edit key in its localStorage. My QR Codes is built from that list. Removing a code from the list does not delete it from our server.`
           },
           {
-            label: '4. Dynamic QR Code Data',
-            content: `When you create a dynamic QR code, the following information is stored on our servers to enable the redirect service: a randomly generated short ID (e.g., "ab3k9"), your destination URL, the date of creation, an optional project name and category you provide, and an anonymous session token generated in your browser. This data is stored in a PostgreSQL database on our dedicated VPS server. No name or email is associated with this data. If you hire us to manage a code for you, we keep the phone number you give us with that code.`
+            label: '4. Dynamic Codes and Uploaded PDFs',
+            content: `When you make a code dynamic, our server stores a random 8-character ID, the destination URL, the code type, the project name and category you enter, the dates of creation and last change, and the edit key from your browser. The destination URL is also sent to Google Safe Browsing to check it for known threats when you create or edit the code, and when someone opens its Safe-Scan page. If you upload a PDF, the file is stored on our server, and anyone who has its link can open it, so do not upload confidential documents. There are no accounts, so treat a dynamic code and its short link as public: anyone who has the short link can see its destination, and its scan totals can be looked up with its ID. If you hire us to manage a code for you, we keep the phone number and sale details you give us with that code.`
           },
           {
-            label: '5. Scan Analytics and IP Anonymization',
-            content: `When a user scans your dynamic QR code, our redirect server temporarily processes the following data to generate analytics: the IP address of the scanner (used only to determine approximate country), the user-agent string (used to determine device type and operating system), and the timestamp of the scan. IP addresses are hashed using SHA-256 with a secret salt when the scan is processed and are never stored in raw form in our analytics database. We do not try to reconstruct original IP addresses from stored data. Our web server also keeps standard access logs, which include raw IP addresses, for about two weeks for security and troubleshooting. Country data is derived from the IP before anonymization and stored as geographic metadata only.`
+            label: '5. Scan Data and IP Addresses',
+            content: `When someone scans a dynamic code, we store the time of the scan, the country, the device type, the operating system, the browser and a hash of the IP address. The hash is made with SHA-256 and a secret salt, and we use it to count unique scans. The raw IP address is not saved with the scan. The country is supplied by Cloudflare, which carries the traffic to our server. Our web server also keeps standard access logs, which include raw IP addresses, for about two weeks for security and troubleshooting.`
           },
           {
-            label: '6. Google AdSense and Third-Party Cookies',
-            content: `Truly Free QR uses Google AdSense to display non-intrusive advertisements. Google AdSense uses cookies to serve ads based on your prior visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to our site and other sites on the internet. You may opt out of personalized advertising by visiting Google's Ads Settings at https://www.google.com/settings/ads. We have no control over the cookies set by Google AdSense. For more information on Google's privacy practices, visit https://policies.google.com/privacy.`
+            label: '6. Advertising and Third-Party Cookies',
+            content: `This site is designed to be funded by advertising and loads Google AdSense code. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to users based on their visits to this site and/or other sites on the Internet. You may opt out of personalized advertising by visiting Google Ads Settings at https://adssettings.google.com. You can also opt out of some third-party vendors' use of cookies for personalized advertising at https://www.aboutads.info. Google explains how it uses data from sites that use its services at https://policies.google.com/technologies/partner-sites.`
           },
           {
-            label: '7. Ads.txt',
-            content: `In compliance with Google AdSense requirements, we maintain an ads.txt file at https://trulyfreeqr.com/ads.txt authorizing Google LLC (pub-8680464039127093) as a direct seller of advertising on our domain. This file is publicly accessible and required for advertising transparency.`
+            label: '7. Messages You Send Us',
+            content: `If you use the contact form, we receive the name, email address, topic and message you enter. The form is delivered by the email provider Brevo to our Gmail inbox. We use it to answer you and to act on reports. If you write to us by email, we receive your address and whatever you include.`
           },
           {
-            label: '8. Cookies We Set',
-            content: `Truly Free QR sets the following first-party browser storage: localStorage entries for your QR code dashboard, session token, and last-generated code state. These are not cookies transmitted to our servers — they are client-side only. We also use Google Analytics and Google Tag Manager to understand how visitors use this site. They record pages viewed, approximate location, device and browser type, and the referring site, and they set first-party cookies such as _ga. You can opt out at https://tools.google.com/dlpage/gaoptout. We use Cloudflare Web Analytics to measure page performance; it does not set cookies. None of these services receive your destination URLs or QR content. Third-party cookies from Google AdSense may be set in accordance with Google's own cookie policy.`
+            label: '8. Browser Storage and Analytics',
+            content: `We store two items in your browser with localStorage: your list of dynamic codes and your edit key. They are not cookies. The edit key and the destination are sent to our server when you create or edit a dynamic code. We also use Google Tag Manager and Google Analytics to understand how visitors use this site. Google Analytics records pages viewed, approximate location, device and browser type and the referring site, and sets first-party cookies such as _ga. You can opt out at https://tools.google.com/dlpage/gaoptout. We use Cloudflare Web Analytics to measure page performance; it does not set cookies.`
           },
           {
-            label: '9. Data Retention',
-            content: `Dynamic QR code redirect data (short ID and destination URL) is retained indefinitely to ensure permanent code functionality — this is our core service promise. Scan event data (anonymized geographic and device metadata) is retained for 24 months to provide analytics to code owners. Browser localStorage data is retained until you clear your browser data. We do not automatically delete QR codes due to inactivity.`
+            label: '9. How Long We Keep Data',
+            content: `We keep dynamic codes, their scan data and uploaded PDFs until you ask us to delete them, or until we remove a code for one of the reasons in section 3 of our Terms of Service. We do not delete codes because they are inactive. Contact messages stay in our inbox until we delete them or you ask us to. Web server access logs are replaced after about two weeks. The data in your browser stays there until you clear it.`
           },
           {
-            label: '10. Your Rights',
-            content: `You have the right to request deletion of any dynamic QR code and its associated anonymized analytics data by contacting us at info@klickifyagency.com with the short ID of the code. Because we do not store email addresses, deletion requests must include the short ID. You have the right to know what data is associated with a specific short ID. If you are located in the European Economic Area, United Kingdom, or California, you may have additional rights under GDPR, UK GDPR, or CCPA respectively.`
+            label: '10. Your Choices and Rights',
+            content: `To ask for a dynamic code, its scan data or an uploaded PDF to be deleted, or to ask what we hold about a code, write to info@klickifyagency.com with the short link of the code or the link of the PDF. We need that link because we have no account to look up. A deleted code stops working, including on anything already printed. You can also ask us to delete a message you sent. Depending on where you live, for example in the European Economic Area, the United Kingdom or California, you may have additional rights under laws such as GDPR, UK GDPR or CCPA.`
           },
           {
             label: '11. Security',
-            content: `All data transmission between your browser and our servers is encrypted via HTTPS. Our redirect infrastructure operates on a dedicated VPS with firewall rules restricting unauthorized access. Redis cache entries use time-limited expiration. PostgreSQL access is restricted to application-level credentials with minimum required privileges. IP addresses are hashed before scan events are stored. Raw IPs appear only in the web server access logs described in section 5.`
+            content: `Connections between your browser and our site use HTTPS. IP addresses are hashed before scan events are saved. Raw IP addresses appear only in the web server access logs described in section 5. No system is completely secure, so do not put secrets in a destination link or an uploaded PDF.`
           },
           {
             label: '12. Children',
-            content: `Truly Free QR is not directed at children under the age of 13. We do not knowingly collect any information from children. If you believe a child has provided information through our service, contact us at info@klickifyagency.com.`
+            content: `Truly Free QR is not directed at children under the age of 13, and we do not knowingly collect personal information from them. If you believe a child has sent us personal information, contact us at info@klickifyagency.com.`
           },
           {
             label: '13. Changes to This Policy',
@@ -84,7 +91,7 @@ export default function PrivacyPolicy() {
         ].map(({ label, content }) => (
           <div key={label} style={{ marginBottom: 32 }}>
             <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#718096', marginBottom: 8 }}>{label}</div>
-            <p style={{ fontSize: 14, color: '#4a5568', lineHeight: 1.8, margin: 0 }}>{content}</p>
+            <p style={{ fontSize: 14, color: '#4a5568', lineHeight: 1.8, margin: 0, overflowWrap: 'anywhere' }}>{linkify(content)}</p>
           </div>
         ))}
 

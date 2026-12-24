@@ -81,7 +81,7 @@ const quickAnswers: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "I lost my list of codes, or I want to edit from another device.",
-    a: "There are no accounts. Your list of codes, and the key that lets you edit them, live in the browser where you made them. Use the same browser and device, and avoid clearing site data. If you clear it, the list disappears and the codes can no longer be edited from that browser, but the printed codes keep working.",
+    a: "There are no accounts. Your list of codes, and the key that lets you edit them, live in the browser where you made them. Use the same browser and device, and avoid clearing site data. If you clear it, the list disappears and you can no longer edit those codes from any browser, but the printed codes keep working.",
   },
   {
     q: "Why was my link refused?",
@@ -249,7 +249,7 @@ export default function ContactPage() {
                 Found a QR code redirecting to a phishing page? Report it here. We deactivate confirmed malicious links within 24 hours.
               </p>
               <p style={{ fontSize: "13px", color: "#718096", margin: 0 }}>
-                QR phishing keeps growing; the <Link href="/blog/qr-code-phishing-protection" style={{ color: "#0058c3" }}>numbers and sources</Link> are in our guide. Select <strong>Security / Malicious URL Report</strong> in the form above.
+                For more about QR phishing, the <Link href="/blog/qr-code-phishing-protection" style={{ color: "#0058c3" }}>numbers and sources</Link> are in our guide. Select <strong>Security / Malicious URL Report</strong> in the form above.
               </p>
             </div>
           </div>

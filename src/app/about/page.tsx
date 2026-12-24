@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "About Truly Free QR | Built by George Smith, Klickify Agency",
-  description: "Truly Free QR was built by George Smith, founder of Klickify Agency, to end the 14-day QR bait-and-switch. How it works, why it is free, and what Safe-Scan link checks do.",
+  description: "Truly Free QR was built by George Smith, founder of Klickify Agency, as a free QR code generator with no account and no expiration dates. How it works, how it is meant to be funded, and its limits.",
   alternates: { canonical: "https://trulyfreeqr.com/about" },
 };
 
@@ -39,8 +40,8 @@ export default function AboutPage() {
       <section style={{ background: "#ffffff", padding: "96px 24px 80px", textAlign: "center" }}>
         <div style={{ maxWidth: "720px", margin: "0 auto" }}>
           <p style={{ fontSize: "11px", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "#0058c3", marginBottom: "20px" }}>About Truly Free QR</p>
-          <h1 style={{ fontSize: "clamp(32px,5vw,52px)", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.1, margin: "0 0 24px", color: "#181c1e" }}>Built to end the QR bait-and-switch</h1>
-          <p style={{ fontSize: "18px", color: "#4a5568", lineHeight: 1.7, letterSpacing: "-0.01em", margin: "0 auto", maxWidth: "600px" }}>Dynamic QR codes that never expire. No subscription. No 14-day trial. No blackmail.</p>
+          <h1 style={{ fontSize: "clamp(32px,5vw,52px)", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.1, margin: "0 0 24px", color: "#181c1e" }}>A free QR code generator without a trial</h1>
+          <p style={{ fontSize: "18px", color: "#4a5568", lineHeight: 1.7, letterSpacing: "-0.01em", margin: "0 auto", maxWidth: "600px" }}>Truly Free QR is a free QR code generator built by George Smith of Klickify Agency. It makes static and dynamic codes with no account, subscription or expiration date. You can edit a dynamic code after printing, only from the browser where you made it.</p>
         </div>
       </section>
 
@@ -69,15 +70,15 @@ export default function AboutPage() {
       <section style={{ background: "#ffffff", padding: "80px 24px" }}>
         <div style={{ maxWidth: "720px", margin: "0 auto" }}>
           <div style={{ fontSize: "11px", fontWeight: 600, letterSpacing: "0.08em", color: "#718096", textTransform: "uppercase", marginBottom: "20px" }}>THE PROBLEM WE SOLVE</div>
-          <h2 style={{ fontSize: "clamp(22px, 3vw, 32px)", fontWeight: 700, letterSpacing: "-0.02em", color: "#181c1e", margin: "0 0 20px" }}>How QR code providers trap small businesses</h2>
+          <h2 style={{ fontSize: "clamp(22px, 3vw, 32px)", fontWeight: 700, letterSpacing: "-0.02em", color: "#181c1e", margin: "0 0 20px" }}>Printed codes that depend on a paid plan</h2>
           <p style={{ fontSize: "15px", color: "#4a5568", lineHeight: 1.75, marginBottom: "16px" }}>
-            Many QR code platforms follow the same pattern. They offer a free trial, often around 14 days, for dynamic QR codes. During the trial, users generate codes and put them on printed materials: restaurant table cards, product packaging, real estate signs, event flyers.
+            Many generators give dynamic codes a trial of about 14 days and then deactivate them unless you pay, often $111 to $180 a year.
           </p>
           <p style={{ fontSize: "15px", color: "#4a5568", lineHeight: 1.75, marginBottom: "16px" }}>
-            When the trial ends without a paid plan, the codes can stop working. The redirect stops resolving, and any code already printed on physical materials becomes a dead link. Reprinting often costs more than a subscription, so the real choice is to pay or to reprint.
+            When that happens, a code already printed on a menu, package or sign no longer opens the owner&apos;s page. The owner has to pay or print again.
           </p>
           <p style={{ fontSize: "15px", color: "#4a5568", lineHeight: 1.75, marginBottom: "0" }}>
-            A printed code is a promise to whoever scans it. Truly Free QR is built on the opposite assumption: a dynamic code you create stays active, and you can change where it points whenever you need to. The service is designed to be funded by advertising rather than subscriptions, so there is no plan to lapse.
+            Truly Free QR is designed to be funded by advertising, not subscriptions, so there is no plan to lapse. If your link will never change, a static code is simpler still, because it does not depend on us or on anyone else.
           </p>
         </div>
       </section>
@@ -93,7 +94,7 @@ export default function AboutPage() {
             The separation is intentional. If the website is restarted or updated, existing dynamic QR codes keep resolving, because the redirect engine is a separate service.
           </p>
           <p style={{ fontSize: "15px", color: "#4a5568", lineHeight: 1.75, marginBottom: "0" }}>
-            Safe-Scan — the anti-phishing layer — checks every destination when you create or edit a code. It only accepts https links, rejects URL shorteners and high-risk address patterns, and looks the address up on Google Safe Browsing. Each code also gets a Safe-Scan page that shows where it leads and what the checks found. QR phishing (quishing) keeps growing: the Anti-Phishing Working Group counted 716,306 malicious QR codes in the third quarter of 2025 alone. Safe-Scan is our contribution to that problem, and it has limits: the check runs at creation and edit time, not on every scan.
+            Safe-Scan checks the destination when you create or edit a dynamic code. It only accepts https links, rejects URL shorteners and high-risk address patterns, and looks the address up on Google Safe Browsing. Each dynamic code also gets a Safe-Scan page that shows where it leads and what the checks found. The check has limits: it does not run on every scan, and it cannot detect a sticker placed over a printed code. See <Link href="/safe-qr-code-generator" style={{ color: "#0058c3" }}>what Safe-Scan checks</Link>.
           </p>
         </div>
       </section>
@@ -103,20 +104,20 @@ export default function AboutPage() {
           <div style={{ fontSize: "11px", fontWeight: 600, letterSpacing: "0.08em", color: "#718096", textTransform: "uppercase", marginBottom: "32px" }}>OUR PRINCIPLES</div>
           <div style={{ display: "grid", gap: "32px" }}>
             <div>
-              <h3 style={{ fontSize: "18px", fontWeight: 700, letterSpacing: "-0.02em", color: "#181c1e", margin: "0 0 8px" }}>No expiration. Ever.</h3>
-              <p style={{ fontSize: "15px", color: "#4a5568", lineHeight: 1.7, letterSpacing: "-0.01em", margin: 0 }}>Every dynamic QR code created on Truly Free QR stays active permanently. The service is designed to be funded by advertising, not by holding your codes hostage. Your codes do not depend on a payment from you.</p>
+              <h3 style={{ fontSize: "18px", fontWeight: 700, letterSpacing: "-0.02em", color: "#181c1e", margin: "0 0 8px" }}>No expiration dates.</h3>
+              <p style={{ fontSize: "15px", color: "#4a5568", lineHeight: 1.7, letterSpacing: "-0.01em", margin: 0 }}>Dynamic codes do not expire and do not depend on a payment from you. They do depend on this service being online.</p>
             </div>
             <div>
               <h3 style={{ fontSize: "18px", fontWeight: 700, letterSpacing: "-0.02em", color: "#181c1e", margin: "0 0 8px" }}>No account required.</h3>
-              <p style={{ fontSize: "15px", color: "#4a5568", lineHeight: 1.7, letterSpacing: "-0.01em", margin: 0 }}>Generate, customize, and download QR codes instantly. We do not ask for your email address, your credit card, or your personal information. The tool works from the moment you land on the page. No registration wall, no onboarding sequence.</p>
+              <p style={{ fontSize: "15px", color: "#4a5568", lineHeight: 1.7, letterSpacing: "-0.01em", margin: 0 }}>Generate, customize, and download QR codes instantly. We do not ask for your email address, your credit card, or your personal information.</p>
             </div>
             <div>
               <h3 style={{ fontSize: "18px", fontWeight: 700, letterSpacing: "-0.02em", color: "#181c1e", margin: "0 0 8px" }}>Safe-Scan link checks.</h3>
-              <p style={{ fontSize: "15px", color: "#4a5568", lineHeight: 1.7, letterSpacing: "-0.01em", margin: 0 }}>Every destination is checked against Google Safe Browsing when you create or edit a code, and each code has a Safe-Scan page that shows where it leads.</p>
+              <p style={{ fontSize: "15px", color: "#4a5568", lineHeight: 1.7, letterSpacing: "-0.01em", margin: 0 }}>The destination of a dynamic code is looked up on Google Safe Browsing when you create or edit it, and each dynamic code has a Safe-Scan page that shows where it leads.</p>
             </div>
             <div>
               <h3 style={{ fontSize: "18px", fontWeight: 700, letterSpacing: "-0.02em", color: "#181c1e", margin: "0 0 8px" }}>Transparent monetization.</h3>
-              <p style={{ fontSize: "15px", color: "#4a5568", lineHeight: 1.7, letterSpacing: "-0.01em", margin: 0 }}>The platform is designed to be ad-supported. Ads are limited to the generator page, the dashboard and content pages. The redirect that runs when someone scans a code never shows an ad. The goal is a service funded by advertising, not subscriptions.</p>
+              <p style={{ fontSize: "15px", color: "#4a5568", lineHeight: 1.7, letterSpacing: "-0.01em", margin: 0 }}>The service is designed to be funded by advertising, not subscriptions. The redirect that runs when someone scans a code never shows an ad.</p>
             </div>
           </div>
         </div>
@@ -130,9 +131,9 @@ export default function AboutPage() {
               ["Cost", "Free. No subscription, trial, account, email or credit card."],
               ["Code types", "URL, WiFi, vCard, email, text and PDF."],
               ["Editable after printing", "URL and PDF codes can be made dynamic. You edit them in My QR Codes, in the same browser and device where you made them. There is no recovery if that browser data is lost; the code keeps working with its last link."],
-              ["Expiration", "Dynamic codes do not expire. They depend on this service being online. Static codes do not depend on any service."],
-              ["Downloads", "PNG and SVG, with no watermark. Colors, frames, shapes and your own logo."],
-              ["Scan statistics", "Scans, devices, countries and hours for each dynamic code."],
+              ["Expiration", "Dynamic codes do not expire. They depend on this service being online. Static codes do not depend on our service, unless they open a PDF you uploaded here."],
+              ["Downloads", "PNG (1100 x 1100 px) and SVG, with no watermark. Both include your colors, frame, shapes and logo."],
+              ["Scan statistics", "For each dynamic code: total and unique scans, the share from mobile phones, the top five countries and activity in the last 24 hours."],
               ["Not offered", "Team accounts, bulk creation, password-protected codes, custom domains, scheduled changes or retargeting pixels."],
             ].map(([k, v]) => (
               <div key={k}>
@@ -141,7 +142,7 @@ export default function AboutPage() {
               </div>
             ))}
           </dl>
-          <p style={{ fontSize: "13px", color: "#718096", marginTop: "16px" }}>Checked December 23, 2026.</p>
+          <p style={{ fontSize: "13px", color: "#718096", marginTop: "16px" }}>Checked December 24, 2026.</p>
         </div>
       </section>
 

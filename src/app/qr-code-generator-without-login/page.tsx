@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'QR Code Generator Without Login or Email — Instant Free Download | Truly Free QR',
-  description: 'Generate and download QR codes instantly — no account, no email, no registration. Static and dynamic codes free forever. Just paste your URL and download in PNG or SVG.',
+  title: "QR Code Generator Without Login or Email | Truly Free QR",
+  description: "Make and download a QR code with no login, email or registration. What stays in your browser, what our server stores, and what you give up without an account.",
   keywords: ['qr code generator without login', 'qr code no account required', 'qr code generator no email', 'free qr code no registration', 'qr code generator no sign up'],
   alternates: { canonical: 'https://trulyfreeqr.com/qr-code-generator-without-login' },
   icons: {
@@ -15,118 +15,116 @@ export const metadata: Metadata = {
     apple: "/favicon-512.png?v=3",
   },
   openGraph: {
-    title: 'QR Code Generator Without Login or Email — Instant Free Download',
-    description: 'No account, no email, no registration. Generate QR codes instantly and download in PNG or SVG. Free forever.',
+    title: "QR Code Generator Without Login or Email",
+    description: "No account, no email, no registration. See exactly what is stored and where.",
     url: 'https://trulyfreeqr.com/qr-code-generator-without-login',
     siteName: 'Truly Free QR',
     type: 'website',
   },
 }
 
+const FAQS: [string, string][] = [
+  ["Can I make a QR code without an email address?", "Yes. Open the home page, enter your content and download the PNG or SVG. No email, phone number, password or credit card is requested."],
+  ["Are static codes saved anywhere?", "No. A static code is drawn in your browser and is not added to My QR Codes. Download it before you close the page. If you upload a PDF, that file is stored on our server."],
+  ["What happens to my codes if I clear my browser?", "Your list and the edit key are deleted, so you can no longer edit those codes. Printed dynamic codes keep opening their last link. Static codes are not affected."],
+  ["Does removing a code from My QR Codes delete it?", "No. It only removes the code from the list in your browser. The code keeps redirecting, but you will no longer be able to edit it from My QR Codes. To have it deleted from our server, write to info@klickifyagency.com with the short link."],
+]
+
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'SoftwareApplication',
-      name: 'Truly Free QR — No Login QR Code Generator',
+      name: "Truly Free QR — No Login QR Code Generator",
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web',
       url: 'https://trulyfreeqr.com/qr-code-generator-without-login',
       offers: { '@type': 'Offer', price: '0.00', priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
-      featureList: ['No account or login required', 'No email address needed', 'Instant QR code generation', 'PNG and SVG download free', 'Dynamic codes saved in browser', 'No subscription or expiration'],
+      featureList: ["No account or login", "No email address needed", "PNG and SVG downloads", "Dynamic codes listed in your browser", "No subscription"],
     },
     {
       '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Can I generate a QR code without creating an account?',
-          acceptedAnswer: { '@type': 'Answer', text: 'Yes. Truly Free QR requires zero registration. Paste your URL, generate your QR code, and download in PNG or SVG instantly — no account, no email, no password. Dynamic codes are saved to your browser using localStorage, creating a personal dashboard without server-side accounts.' },
-        },
-        {
-          '@type': 'Question',
-          name: 'Why do most QR generators require email registration?',
-          acceptedAnswer: { '@type': 'Answer', text: 'Most QR generators collect email addresses to build marketing lists and send subscription upsells. The email requirement is a lead generation mechanism, not a technical necessity. Truly Free QR stores your QR codes in your browser localStorage instead, giving you a full dashboard experience without surrendering your email address.' },
-        },
-        {
-          '@type': 'Question',
-          name: 'Are my QR codes saved without an account?',
-          acceptedAnswer: { '@type': 'Answer', text: 'Yes. When you create a dynamic QR code on Truly Free QR, it is saved to your browser dashboard automatically using localStorage. Your codes appear every time you return to the site on the same browser. No account, no email, no server-side profile — your dashboard stays in your browser.' },
-        },
-        {
-          '@type': 'Question',
-          name: 'What happens to my QR codes if I clear my browser?',
-          acceptedAnswer: { '@type': 'Answer', text: 'Your dashboard list is stored in browser localStorage, so clearing your browser data removes the list. However, the dynamic QR codes themselves remain active on our servers permanently — the codes still work and redirect correctly. You can bookmark your redirect URLs to keep a personal record outside the browser.' },
-        },
-      ],
+      mainEntity: FAQS.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
     },
   ],
 }
+
+const card = { background: '#fff', borderRadius: 8, padding: 'clamp(20px, 5vw, 32px)', marginBottom: 32, boxShadow: '0px 8px 24px rgba(24,28,30,0.06)' }
+const h2 = { fontSize: 20, fontWeight: 700, color: '#181c1e', letterSpacing: '-0.02em', margin: '0 0 16px' }
+const p = { fontSize: 14, color: '#4a5568', lineHeight: 1.7, margin: '0 0 14px' }
+const list = { ...p, paddingLeft: 22, listStyle: 'decimal' }
+const bullets = { ...p, paddingLeft: 22, listStyle: 'disc' }
+const a = { color: '#0058c3' }
+const cta = { display: 'inline-flex', alignItems: 'center', gap: 8, background: 'linear-gradient(135deg,#0058c3,#0070f3)', color: '#fff', borderRadius: 4, padding: '14px 28px', fontSize: 15, fontWeight: 700, textDecoration: 'none' }
 
 export default function NoLoginQRPage() {
   return (
     <div style={{ fontFamily: 'Inter, system-ui, sans-serif', background: '#f7fafc', minHeight: '100vh' }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
-      <div style={{ maxWidth: 860, margin: '0 auto', padding: '48px 24px 80px' }}>
-
-        <div style={{ marginBottom: 48 }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(0,88,195,0.07)', border: '1px solid rgba(0,88,195,0.2)', borderRadius: 2, padding: '4px 10px', fontSize: 11, fontWeight: 700, color: '#0058c3', letterSpacing: '0.06em', marginBottom: 16 }}>✦ NO LOGIN — NO EMAIL — NO REGISTRATION</div>
-          <h1 style={{ fontSize: 36, fontWeight: 700, color: '#181c1e', letterSpacing: '-0.02em', lineHeight: 1.2, margin: '0 0 16px' }}>QR Code Generator Without Login — Instant Download, No Email Required</h1>
-          <p style={{ fontSize: 16, color: '#4a5568', lineHeight: 1.7, margin: '0 0 24px' }}>Generate and download QR codes in seconds — no account, no email address, no registration of any kind. Static and dynamic codes free forever. Your codes are saved privately in your browser — no server-side profile, no email collection.</p>
-          <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'linear-gradient(135deg,#0058c3,#0070f3)', color: '#fff', borderRadius: 4, padding: '14px 28px', fontSize: 15, fontWeight: 700, textDecoration: 'none' }}>Generate QR Code — No Login Required →</Link>
+      <div style={{ maxWidth: 860, margin: '0 auto', padding: '48px 16px 80px' }}>
+        <div className="aeo-capsule" style={{ marginBottom: 48 }}>
+          <div style={{ display: 'inline-flex', background: 'rgba(0,88,195,0.07)', border: '1px solid rgba(0,88,195,0.2)', borderRadius: 2, padding: '4px 10px', fontSize: 11, fontWeight: 700, color: '#0058c3', letterSpacing: '0.06em', marginBottom: 16 }}>NO LOGIN · NO EMAIL · FREE</div>
+          <h1 style={{ fontSize: 'clamp(28px, 6vw, 36px)', fontWeight: 700, color: '#181c1e', letterSpacing: '-0.02em', lineHeight: 1.2, margin: '0 0 16px' }}>QR Code Generator Without Login or Email</h1>
+          <p className="aeo-answer" style={{ ...p, fontSize: 16, margin: '0 0 24px' }}>You can make and download a QR code on Truly Free QR without a login, email address or payment. Static codes are drawn in your browser. Codes you make dynamic are stored on our server so that they can redirect, and you edit them only from the browser where you made them. The cost of having no account is that lost access cannot be recovered.</p>
+          <Link href="/" style={cta}>Make a QR code →</Link>
         </div>
 
-        <div style={{ background: '#fff', borderRadius: 8, padding: 32, marginBottom: 32, boxShadow: '0px 8px 24px rgba(24,28,30,0.06)' }}>
-          <h2 style={{ fontSize: 20, fontWeight: 700, color: '#181c1e', letterSpacing: '-0.02em', margin: '0 0 16px' }}>Why Most QR Generators Force You to Register</h2>
-          <p style={{ fontSize: 14, color: '#4a5568', lineHeight: 1.7, margin: '0 0 16px' }}>Registration requirements in free tools are almost never about technical necessity — they are lead generation mechanisms. Your email address becomes a marketing asset used to send subscription upsells, promotional emails, and retargeting campaigns.</p>
-          <p style={{ fontSize: 14, color: '#4a5568', lineHeight: 1.7, margin: '0 0 16px' }}>Truly Free QR uses a fundamentally different architecture. Your QR codes are stored in your browser localStorage — a private, client-side database that never leaves your device. Your dashboard is yours, with zero server-side profile and zero email collection.</p>
-          <p style={{ fontSize: 14, color: '#4a5568', lineHeight: 1.7, margin: 0 }}>A dynamic code needs its destination URL on our server to run the redirect. For your scan analytics we record country, device type, and timestamp. For our own site traffic we use Google Analytics, described in our Privacy Policy. No email and no account either way.</p>
-        </div>
-
-        <div style={{ background: '#f1f4f6', borderRadius: 8, padding: 32, marginBottom: 32 }}>
-          <h2 style={{ fontSize: 20, fontWeight: 700, color: '#181c1e', letterSpacing: '-0.02em', margin: '0 0 20px' }}>Zero-Friction Architecture — How It Works</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-            {[
-              ['Browser localStorage', 'Your QR codes and session data stored locally. No server-side account. No email required.'],
-              ['Anonymous Session Token', 'A random token generated in your browser links your codes to your dashboard — privately.'],
-              ['Permanent Dynamic Codes', 'Your dynamic codes live on our VPS infrastructure permanently — independent of your browser.'],
-              ['No Login Cookies', 'We set no login or account cookies. Site analytics and ads use cookies, as explained in our Privacy Policy.'],
-            ].map(([title, desc]) => (
-              <div key={title} style={{ background: '#fff', borderRadius: 8, padding: 16 }}>
-                <div style={{ fontSize: 13, fontWeight: 700, color: '#0058c3', marginBottom: 6 }}>✓ {title}</div>
-                <div style={{ fontSize: 12, color: '#4a5568', lineHeight: 1.6 }}>{desc}</div>
-              </div>
-            ))}
+        <div style={card}>
+          <h2 style={h2}>What is stored, and where</h2>
+          <div style={{ overflowX: 'auto' }}>
+            <table style={{ width: '100%', minWidth: 520, borderCollapse: 'collapse', fontSize: 13, color: '#4a5568', textAlign: 'left' }}>
+              <thead>
+                <tr>{['What you do', 'In your browser', 'On our server'].map((c) => <th key={c} style={{ padding: '10px 12px', background: '#f1f4f6', color: '#181c1e' }}>{c}</th>)}</tr>
+              </thead>
+              <tbody>
+                {[
+                  ['Make a static code', 'Nothing is saved after you leave', 'Nothing about the code'],
+                  ['Upload a PDF', 'Nothing is saved after you leave', 'The file, open to anyone with its link'],
+                  ['Make a code dynamic', 'Your list of codes and the edit key', 'Short ID, destination, code type, project name, category, creation and last-change dates, and the edit key'],
+                  ['Someone scans a dynamic code', 'Nothing', 'Time, country, device type, operating system, browser and a hash of the IP address'],
+                ].map((row) => (
+                  <tr key={row[0]}>{row.map((c, i) => <td key={i} style={{ padding: '10px 12px', borderTop: '1px solid #e5e9eb', fontWeight: i === 0 ? 600 : 400 }}>{c}</td>)}</tr>
+                ))}
+              </tbody>
+            </table>
           </div>
+          <p style={{ ...p, margin: '16px 0 0' }}>The website also uses Google Analytics and loads Google AdSense code, which can set cookies. The <Link href="/privacy-policy" style={a}>privacy policy</Link> covers this in full.</p>
         </div>
 
-        <div style={{ background: '#fff', borderRadius: 8, padding: 32, marginBottom: 32, boxShadow: '0px 8px 24px rgba(24,28,30,0.06)' }}>
-          <h2 style={{ fontSize: 20, fontWeight: 700, color: '#181c1e', letterSpacing: '-0.02em', margin: '0 0 24px' }}>Frequently Asked Questions</h2>
-          {[
-            ['Can I generate a QR code without creating an account?', 'Yes. Truly Free QR requires zero registration. Paste your URL, generate your QR code, and download instantly — no account, no email, no password. Dynamic codes are saved to your browser using localStorage.'],
-            ['Why do most QR generators require email registration?', 'Email collection is a lead generation mechanism, not a technical necessity. Truly Free QR stores your QR codes in browser localStorage instead — full dashboard experience without surrendering your email address.'],
-            ['Are my QR codes saved without an account?', 'Yes. Dynamic QR codes are saved to your browser dashboard automatically using localStorage. Your codes appear every time you return on the same browser — no account, no email, no server-side profile.'],
-            ['What happens to my QR codes if I clear my browser?', 'Your dashboard list is stored in localStorage, so clearing browser data removes the list. However, the dynamic codes remain active on our servers permanently — they still redirect correctly. Bookmark your redirect URLs to keep a personal record.'],
-          ].map(([q, a], i) => (
-            <div key={i} style={{ borderTop: i === 0 ? 'none' : '1px solid rgba(74,85,104,0.1)', paddingTop: i === 0 ? 0 : 20, marginTop: i === 0 ? 0 : 20 }}>
-              <div style={{ fontSize: 15, fontWeight: 700, color: '#181c1e', marginBottom: 8, letterSpacing: '-0.01em' }}>{q}</div>
-              <div style={{ fontSize: 13, color: '#4a5568', lineHeight: 1.7 }}>{a}</div>
+        <div style={card}>
+          <h2 style={h2}>What you give up without an account</h2>
+          <ul style={bullets}>
+            <li>You cannot open your list of codes on another phone or computer.</li>
+            <li>If you clear site data, use a private window or lose the device, you can no longer edit those codes.</li>
+            <li>There is no password reset, because there is no password. We cannot restore the edit key.</li>
+            <li>There are no shared or team lists.</li>
+          </ul>
+          <p style={p}>If several people must edit the same codes, or you need access from many devices, a service with accounts will suit you better.</p>
+        </div>
+
+        <div style={card}>
+          <h2 style={h2}>How to protect your access</h2>
+          <ol style={list}>
+            <li>Make codes you expect to edit in a normal browser window, not a private one.</li>
+            <li>Use a device you plan to keep, and exclude trulyfreeqr.com when you clear site data.</li>
+            <li>Point the code to a page you control. Then you can change the page itself even if you lose the edit key.</li>
+            <li>Keep a copy of the downloaded image and of the short link shown in <Link href="/dashboard" style={a}>My QR Codes</Link>.</li>
+          </ol>
+        </div>
+
+        <div style={card}>
+          <h2 style={{ ...h2, marginBottom: 24 }}>Frequently asked questions</h2>
+          {FAQS.map(([q, answer], i) => (
+            <div key={q} style={{ borderTop: i === 0 ? 'none' : '1px solid rgba(74,85,104,0.1)', paddingTop: i === 0 ? 0 : 20, marginTop: i === 0 ? 0 : 20 }}>
+              <h3 style={{ fontSize: 15, fontWeight: 700, color: '#181c1e', margin: '0 0 8px' }}>{q}</h3>
+              <p className="aeo-answer" style={{ ...p, margin: 0 }}>{answer}</p>
             </div>
           ))}
         </div>
 
-        <div style={{ textAlign: 'center', marginTop: 48 }}>
-          <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'linear-gradient(135deg,#0058c3,#0070f3)', color: '#fff', borderRadius: 4, padding: '14px 32px', fontSize: 15, fontWeight: 700, textDecoration: 'none' }}>Generate QR Code Now — No Login Required →</Link>
-          <p style={{ fontSize: 12, color: '#718096', marginTop: 12 }}>No account · No email · No registration · Forever free</p>
-        </div>
+        <p style={{ ...p, textAlign: 'center', margin: '40px 0 0' }}>Related: <Link href="/dynamic-qr-code-generator" style={a}>Dynamic QR codes</Link> · <Link href="/vcard-qr-code-generator" style={a}>vCard QR codes</Link> · <Link href="/wifi-qr-code-generator" style={a}>WiFi QR codes</Link> · <Link href="/privacy-policy" style={a}>Privacy policy</Link></p>
       </div>
-
-      <footer style={{ background: '#fff', borderTop: '1px solid rgba(74,85,104,0.15)', padding: '20px 24px', textAlign: 'center' }}>
-        <div style={{ fontSize: 11, color: '#718096' }}>
-          © 2026 Truly Free QR · Built by <a href="https://klickifyagency.com" target="_blank" rel="noopener noreferrer" style={{ color: '#0058c3', fontWeight: 600, textDecoration: 'none' }}>Klickify Agency</a>
-        </div>
-      </footer>
     </div>
   )
 }

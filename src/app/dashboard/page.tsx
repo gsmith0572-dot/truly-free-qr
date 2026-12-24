@@ -47,6 +47,7 @@ export default function Dashboard() {
     setQrs(prev => prev.map(q => q.short_id === shortId ? { ...q, loading_analytics: true } : q))
     try {
       const res = await fetch(`/api/analytics/${shortId}`)
+      if (!res.ok) throw new Error('analytics ' + res.status)
       const data = await res.json()
       setQrs(prev => prev.map(q => q.short_id === shortId ? { ...q, analytics: data, loading_analytics: false } : q))
     } catch {
@@ -74,7 +75,7 @@ export default function Dashboard() {
 
   async function downloadQR(redirectUrl: string, shortId: string) {
     const canvas = document.createElement('canvas')
-    await QRCode.toCanvas(canvas, redirectUrl, { width: 400, margin: 2, color: { dark: '#0058c3', light: '#ffffff' } })
+    await QRCode.toCanvas(canvas, redirectUrl, { width: 1100, margin: 4, color: { dark: '#0058c3', light: '#ffffff' } })
     const link = document.createElement('a')
     link.download = `qr-${shortId}.png`
     link.href = canvas.toDataURL('image/png')
@@ -165,7 +166,7 @@ export default function Dashboard() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             {qrs.map(qr => (
               <div key={qr.short_id} style={{ background: '#fff', borderRadius: 8, boxShadow: '0px 8px 24px rgba(24,28,30,0.06)', overflow: 'hidden' }}>
-                <div style={{ padding: '16px 20px', display: 'grid', gridTemplateColumns: '48px 1fr auto', gap: 16, alignItems: 'center', cursor: 'pointer' }} onClick={() => toggleSelected(qr.short_id)}>
+                <div style={{ padding: '16px 20px', display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center', cursor: 'pointer' }} onClick={() => toggleSelected(qr.short_id)}>
                   <div style={{ width: 48, height: 48, background: '#f1f4f6', borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                       <rect x="2" y="2" width="9" height="9" rx="1.5" stroke="#0058c3" strokeWidth="1.5" fill="none"/>
@@ -180,8 +181,8 @@ export default function Dashboard() {
                       <rect x="18" y="18" width="3" height="3" rx="0.5" fill="#0058c3"/>
                     </svg>
                   </div>
-                  <div>
-                    <div style={{ fontSize: 14, fontWeight: 600, color: '#181c1e', marginBottom: 3 }}>{qr.project_name || qr.destination_url}</div>
+                  <div style={{ flex: '1 1 200px', minWidth: 0 }}>
+                    <div style={{ fontSize: 14, fontWeight: 600, color: '#181c1e', marginBottom: 3, overflowWrap: 'anywhere' }}>{qr.project_name || qr.destination_url}</div>
                     <div style={{ fontSize: 11, color: '#718096', fontFamily: 'monospace', marginBottom: 4 }}>{qr.redirect_url}</div>
                     <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
                       <span style={{ fontSize: 10, fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#718096' }}>{qr.category}</span>
@@ -228,7 +229,7 @@ export default function Dashboard() {
                     )}
                     {qr.analytics && (
                       <div>
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: 10, marginBottom: 20 }}>
+                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))', gap: 10, marginBottom: 20 }}>
                           {[
                             ['Total Scans', qr.analytics.total_scans.toString()],
                             ['Unique Scans', qr.analytics.unique_scans.toString()],
@@ -242,7 +243,7 @@ export default function Dashboard() {
                           ))}
                         </div>
 
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 12 }}>
                           <div style={{ background: '#fff', borderRadius: 6, padding: 16, border: '1px solid rgba(74,85,104,0.1)' }}>
                             <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#718096', marginBottom: 12 }}>Top Countries</div>
                             {qr.analytics.countries.length === 0 ? (

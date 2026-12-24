@@ -4,12 +4,12 @@ import Link from 'next/link'
 const URL = 'https://trulyfreeqr.com/google-review-qr-code'
 
 export const metadata: Metadata = {
-  title: 'Google Review QR Code — Free Generator, No Expiration | Truly Free QR',
-  description: 'Make a QR code that opens your Google review form. How to get your review link from Google Business Profile, when Google’s own QR is enough, and when a free dynamic code is better.',
+  title: 'Google Review QR Code: Google’s Free One or an Editable One | Truly Free QR',
+  description: 'Google Business Profile gives you a free review QR code. How to get it, when it is enough, and when a free editable code with scan counts is more useful.',
   keywords: ['google review qr code', 'qr code for google reviews', 'google review qr code generator', 'how to create a qr code for google reviews'],
   alternates: { canonical: URL },
   openGraph: {
-    title: 'Google Review QR Code — Free, No Expiration',
+    title: 'Google Review QR Code: Free, With Google or Without',
     description: 'Get your Google review link, turn it into a QR code, and print it on a counter card or receipt. Free, no account.',
     url: URL,
     siteName: 'Truly Free QR',
@@ -19,11 +19,11 @@ export const metadata: Metadata = {
 
 const FAQS: [string, string][] = [
   ['Does Google give you a free review QR code?', 'Yes. In Google Business Profile, open Read reviews, then Get more reviews. Google shows a link you can copy and a QR code you can save as an image. Google’s help page says this QR code can only be generated from a computer browser, not from a phone.'],
-  ['Why use a different generator if Google already has one?', 'Google’s QR code is a static image of your review link. That is enough for many businesses. A dynamic code from Truly Free QR adds three things: you can change where it points later without reprinting, you can see how many times it was scanned, and you can download an SVG file that stays sharp on a large sign. You can also make it from your phone.'],
+  ['Why use a different generator if Google already has one?', 'Often you do not need to. Use a dynamic code from Truly Free QR if you want to change the link later without reprinting, see how many times the code was scanned, download an SVG for a large sign, or make the code on a phone.'],
   ['Can I offer a discount in exchange for a Google review?', 'No. Google’s policy for merchants says not to offer incentives such as payment, discounts, free goods or services in exchange for a review. It also says not to discourage negative reviews or selectively ask only happy customers. Put the code where every customer can see it and ask everyone the same way.'],
-  ['Will my review QR code stop working?', 'A static code never stops working as long as the review link behind it works. A dynamic code made on Truly Free QR does not expire and there is no trial period. If your business moves or your profile changes, edit the destination in My QR Codes in the same browser you used to create it.'],
-  ['How big should I print a review QR code?', 'Use the 10:1 rule: the code should be about one tenth of the scanning distance. A counter card read from 40 cm away needs a code of about 4 cm; 2 cm is the usual minimum only for close-up scans such as a business card. Keep a white margin around the code and print it dark on a light background.'],
-  ['Can I see how many people scanned it?', 'Yes, for dynamic codes. The dashboard shows the total number of scans and a breakdown by country and device. It counts scans of the code, not reviews: Google does not tell any QR tool whether the person finished writing a review.'],
+  ['Will my review QR code stop working?', 'A static code works for as long as the review link inside it works. A dynamic code made on Truly Free QR has no expiration date or trial, but it depends on our service being online. If your review link changes, edit the code in My QR Codes from the browser where you made it.'],
+  ['How big should I print a review QR code?', 'Divide the scanning distance by 10, with a 2 cm minimum for close-up scans. A counter card read from 40 cm needs a 4 cm code. Keep the white margin around the code and print it dark on a light background.'],
+  ['Can I see how many people scanned it?', 'Yes, for dynamic codes. My QR Codes shows total and unique scans, the share from mobile phones, the top five countries and the last 24 hours. It counts scans, not reviews: we cannot see whether the person left one.'],
 ]
 
 const schema = {
@@ -54,7 +54,7 @@ const schema = {
   ],
 }
 
-const card = { background: '#fff', borderRadius: 8, padding: 32, marginBottom: 32, boxShadow: '0px 8px 24px rgba(24,28,30,0.06)' }
+const card = { background: '#fff', borderRadius: 8, padding: 'clamp(20px, 5vw, 32px)', marginBottom: 32, boxShadow: '0px 8px 24px rgba(24,28,30,0.06)' }
 const h2 = { fontSize: 20, fontWeight: 700, color: '#181c1e', letterSpacing: '-0.02em', margin: '0 0 16px' }
 const p = { fontSize: 14, color: '#4a5568', lineHeight: 1.7, margin: '0 0 14px' }
 const cta = { display: 'inline-flex', alignItems: 'center', gap: 8, background: 'linear-gradient(135deg,#0058c3,#0070f3)', color: '#fff', borderRadius: 4, padding: '14px 28px', fontSize: 15, fontWeight: 700, textDecoration: 'none' }
@@ -67,24 +67,24 @@ export default function GoogleReviewQRPage() {
       <div style={{ maxWidth: 860, margin: '0 auto', padding: '48px 16px 80px' }}>
         <div style={{ marginBottom: 48 }}>
           <div style={{ display: 'inline-flex', background: 'rgba(0,88,195,0.07)', border: '1px solid rgba(0,88,195,0.2)', borderRadius: 2, padding: '4px 10px', fontSize: 11, fontWeight: 700, color: '#0058c3', letterSpacing: '0.06em', marginBottom: 16 }}>FREE · NO ACCOUNT · NO EXPIRATION</div>
-          <h1 style={{ fontSize: 36, fontWeight: 700, color: '#181c1e', letterSpacing: '-0.02em', lineHeight: 1.2, margin: '0 0 16px' }}>Google Review QR Code: Free Generator and Step-by-Step Guide</h1>
-          <p style={{ ...p, fontSize: 16 }}>A review QR code opens your Google review form in one scan, so a happy customer can leave a review while they are still at the counter. Here is how to get your review link, when Google’s own QR code is enough, and how to make a free dynamic one you can edit later.</p>
+          <h1 style={{ fontSize: 36, fontWeight: 700, color: '#181c1e', letterSpacing: '-0.02em', lineHeight: 1.2, margin: '0 0 16px' }}>Google Review QR Code: Use Google’s Free One or Make an Editable One</h1>
+          <p style={{ ...p, fontSize: 16 }}>Google Business Profile gives you a free QR code that opens your review form, and for one simple sign it is enough. A dynamic code from Truly Free QR is useful when you want to change the link later, count scans, download an SVG or work from a phone. It is also free and needs no account, but you can edit it only from the browser where you made it.</p>
           <Link href="/" style={cta}>Create a Google Review QR Code →</Link>
         </div>
 
         <div style={card}>
-          <h2 style={h2}>Step 1: Get your review link from Google Business Profile</h2>
-          <p style={p}>On a computer, go to your Business Profile (business.google.com or search your business name on Google while signed in as the owner). Select <strong>Read reviews</strong>, then <strong>Get more reviews</strong>. Google shows a short review link: select <strong>Copy</strong>.</p>
-          <p style={p}>That same window also shows a QR code made by Google. You can right-click it and save it as an image. According to Google’s help page, this QR code can only be generated in a computer browser, not on a phone.</p>
-          <p style={{ ...p, margin: 0, fontSize: 12, color: '#718096' }}>Source: <a href="https://support.google.com/business/answer/3474122" target="_blank" rel="noopener noreferrer" style={{ color: '#0058c3' }}>Google Business Profile Help, “Get more reviews”</a>.</p>
+          <h2 style={h2}>Get Google’s own code and your review link</h2>
+          <p style={p}>On a computer, go to your Business Profile (business.google.com or search your business name on Google while signed in as the owner). Select <strong>Read reviews</strong>, then <strong>Get more reviews</strong>. Google shows a review link: select <strong>Copy</strong>.</p>
+          <p style={p}>The same place shows Google’s QR code. Right-click it and choose Save image as. Google’s help page says review QR codes can currently be generated only in a computer browser, not on a phone. If that code covers what you need, you can stop here.</p>
+          <p style={{ ...p, margin: 0, fontSize: 12, color: '#718096' }}>Source: <a href="https://support.google.com/business/answer/16816815" target="_blank" rel="noopener noreferrer" style={{ color: '#0058c3' }}>Google Business Profile Help, “Create a Google link or QR code to request reviews”</a>.</p>
         </div>
 
         <div style={card}>
-          <h2 style={h2}>Step 2: Turn the link into a QR code you control</h2>
+          <h2 style={h2}>Make an editable code from the same link</h2>
           {[
             ['Paste the link', 'Open the generator, keep the URL tab selected and paste the review link you copied.'],
             ['Select Make Dynamic (Free)', 'The QR code now points to a short trulyfreeqr.link address that forwards to your review form. You can change the destination later from My QR Codes, in the same browser, without reprinting.'],
-            ['Download PNG or SVG', 'Use SVG for signs and anything printed larger than a business card. PNG works for receipts, emails and social posts.'],
+            ['Download PNG or SVG', 'Use SVG for signs, because it stays sharp at any size. The PNG is 1100 px wide, which prints at about 9 cm at 300 dpi (1100 ÷ 300 = 3.7 in).'],
             ['Test before you print the batch', 'Print one copy and scan it with an iPhone and an Android phone. It should open the review form for your business, not a search page.'],
           ].map(([t, d], i) => (
             <div key={t} style={{ display: 'flex', gap: 16, marginBottom: 18 }}>
@@ -104,9 +104,10 @@ export default function GoogleReviewQRPage() {
               ['', 'Google’s QR', 'Truly Free QR'],
               ['Cost', 'Free', 'Free'],
               ['Made from a phone', 'No, computer only', 'Yes'],
-              ['Change link later', 'No, reprint', 'Yes, no reprint'],
-              ['Scan count', 'No', 'Yes, by country and device'],
-              ['SVG for large print', 'No, image only', 'Yes'],
+              ['Change link later', 'Not described in Google’s guide', 'Yes, from the same browser'],
+              ['Scan count', 'Not described in Google’s guide', 'Yes'],
+              ['File', 'Saved as an image', 'PNG or SVG'],
+              ['Depends on our service', 'No', 'Yes'],
             ].map(([a, b, c], i) => (
               <div key={i} style={{ display: 'contents' }}>
                 {[a, b, c].map((v, j) => (
@@ -115,14 +116,14 @@ export default function GoogleReviewQRPage() {
               </div>
             ))}
           </div>
-          <p style={{ ...p, margin: '16px 0 0' }}>If you print one sign and never move, Google’s code is fine. If you print cards for several counters, want to know which location gets scanned, or might change your profile later, use a dynamic code.</p>
+          <p style={{ ...p, margin: '16px 0 0' }}>For one sign, Google’s code is fine. To compare several counters or locations, make a separate dynamic code for each, because one shared code gives one combined total.</p>
         </div>
 
         <div style={card}>
           <h2 style={h2}>Where to put it, and what Google does not allow</h2>
-          <p style={p}>The codes that get scanned are the ones in front of the customer at the moment they are pleased: the checkout counter, the table tent, the receipt, the delivery bag, the invoice email and the back of a business card. Add one short line above the code, for example “Tell us how we did on Google”.</p>
-          <p style={p}>Google’s policy for merchants says not to offer incentives, such as payment, discounts or free goods and services, in exchange for a review, and not to discourage negative reviews or selectively ask only happy customers. Ask every customer the same way.</p>
-          <p style={{ ...p, margin: 0, fontSize: 12, color: '#718096' }}>Source: <a href="https://support.google.com/contributionpolicy/answer/7400114" target="_blank" rel="noopener noreferrer" style={{ color: '#0058c3' }}>Google Maps user-generated content policy, “Fake engagement”</a>.</p>
+          <p style={p}>Put it where every customer will see it: the checkout counter, a table card, the receipt, the delivery bag or the back of a business card. In an email, use the link itself instead of a code. Add one short line above the code, for example “Tell us how we did on Google”.</p>
+          <p style={p}>Google’s policy for merchants says not to offer incentives, such as payment, discounts or free goods and services, in exchange for a review, and not to discourage negative reviews or selectively ask only happy customers. Google also says not to require or pressure customers to write a review while they are on the premises, so let the sign invite them and leave it there. Ask every customer the same way.</p>
+          <p style={{ ...p, margin: 0, fontSize: 12, color: '#718096' }}>Source: <a href="https://support.google.com/contributionpolicy/answer/7400114" target="_blank" rel="noopener noreferrer" style={{ color: '#0058c3' }}>Google Maps user-generated content policy, “Fake Engagement” and “Rating Manipulation”</a>.</p>
         </div>
 
         <div style={card}>

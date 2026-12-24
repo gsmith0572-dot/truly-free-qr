@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Free QR Code for Restaurants — Dynamic Menu QR, Never Expires | Truly Free QR',
-  description: 'Create a dynamic QR code for your restaurant menu — free forever. Update your menu anytime without reprinting. No subscription, no 14-day trial, no account required.',
+  title: "QR Code for a Restaurant Menu: Free and Editable | Truly Free QR",
+  description: "Make a free QR code for your restaurant menu and change the menu link or PDF later without reprinting table cards. No account. Setup, sizes and limits.",
   keywords: ['qr code for restaurants', 'restaurant menu qr code', 'contactless menu qr', 'dynamic qr code restaurant free', 'qr code menu no expiration'],
   alternates: { canonical: 'https://trulyfreeqr.com/qr-code-for-restaurants' },
   icons: {
@@ -15,144 +15,100 @@ export const metadata: Metadata = {
     apple: "/favicon-512.png?v=3",
   },
   openGraph: {
-    title: 'Free QR Code for Restaurants — Dynamic Menu QR, Never Expires',
-    description: 'QR codes for restaurant menus that do not expire. Update menus, track scans, download SVG — all free.',
+    title: "QR Code for a Restaurant Menu: Free and Editable",
+    description: "A free menu QR code you can point to a new menu without reprinting the table cards.",
     url: 'https://trulyfreeqr.com/qr-code-for-restaurants',
     siteName: 'Truly Free QR',
     type: 'website',
   },
 }
 
+const FAQS: [string, string][] = [
+  ["Can I update the menu without printing the code again?", "Yes. If the web page changes but its address stays the same, you do nothing. If the address changes, a dynamic code lets you save the new one in My QR Codes, from the browser where you made it."],
+  ["Why did my restaurant QR code stop working?", "Check three things: whether the menu page or file was moved or deleted, whether the code was made with a service whose trial or plan ended, and whether the print is damaged or too small. Open the menu link directly on a phone. If it works there, the problem is the code or the print."],
+  ["Can one code show the menu and connect guests to WiFi?", "No. Each code does one thing. Make a separate WiFi code and label both clearly."],
+  ["Can I see how many people scan the menu?", "Yes, for dynamic codes. You see total and unique scans, the share from mobile phones, the top five countries and the last 24 hours. Guests on the same WiFi usually count as one unique scan. To compare tables or rooms, make a separate code for each."],
+]
+
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'SoftwareApplication',
-      name: 'Truly Free QR — Restaurant Menu QR Code Generator',
+      name: "Truly Free QR — Restaurant Menu QR Code Generator",
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web',
       url: 'https://trulyfreeqr.com/qr-code-for-restaurants',
       offers: { '@type': 'Offer', price: '0.00', priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
-      featureList: ['Dynamic QR codes that never expire', 'Real-time menu updates without reprinting', 'Scan analytics by country and device', 'SVG vector export for print', 'No account required'],
+      featureList: ["Menu QR codes from a link or a PDF", "Change the menu link without reprinting", "Scan counts by country and device type", "PNG and SVG downloads", "No account or subscription"],
     },
     {
       '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Do dynamic QR codes for restaurants expire?',
-          acceptedAnswer: { '@type': 'Answer', text: 'On Truly Free QR, never. Most competitors deactivate dynamic QR codes after a 14-day free trial and demand annual subscriptions exceeding $100. We guarantee permanent activation at zero cost — your printed menus will never become obsolete due to an expired subscription.' },
-        },
-        {
-          '@type': 'Question',
-          name: 'How do I create a free dynamic QR code for my restaurant menu?',
-          acceptedAnswer: { '@type': 'Answer', text: 'Paste your menu URL into Truly Free QR, click Make Dynamic, and download your code in PNG or SVG format. The QR code points to a short redirect URL hosted on our own VPS with Redis caching. When your menu changes, update the destination URL in your dashboard — no reprinting required. The process takes under 60 seconds and requires no account or email.' },
-        },
-        {
-          '@type': 'Question',
-          name: 'Why did my restaurant QR code stop working?',
-          acceptedAnswer: { '@type': 'Answer', text: 'If your QR code stopped working, your previous provider likely deactivated it after a free trial period ended. This is a common practice among paid QR generators that use dynamic codes as bait to force subscriptions. On Truly Free QR, codes are permanently active. Our redirects run on a dedicated VPS with Redis caching, and the dynamic codes you create do not expire.' },
-        },
-        {
-          '@type': 'Question',
-          name: 'Is it safe for restaurant customers to scan QR codes?',
-          acceptedAnswer: { '@type': 'Answer', text: 'Yes, when the code is made with care. Safe-Scan checks the destination when you create or edit a dynamic code (https only, no URL shorteners, Google Safe Browsing lookup). It does not re-check on every scan, so look at your table codes from time to time for stickers placed over them.' },
-        },
-        {
-          '@type': 'Question',
-          name: 'Can I track how many customers scan my restaurant QR code?',
-          acceptedAnswer: { '@type': 'Answer', text: 'Yes. Every dynamic QR code on Truly Free QR includes real-time analytics: total scan count, country of origin, device type (mobile vs desktop), and hourly scan activity. These analytics are free and accessible from your dashboard without creating an account.' },
-        },
-      ],
+      mainEntity: FAQS.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
     },
   ],
 }
+
+const card = { background: '#fff', borderRadius: 8, padding: 'clamp(20px, 5vw, 32px)', marginBottom: 32, boxShadow: '0px 8px 24px rgba(24,28,30,0.06)' }
+const h2 = { fontSize: 20, fontWeight: 700, color: '#181c1e', letterSpacing: '-0.02em', margin: '0 0 16px' }
+const p = { fontSize: 14, color: '#4a5568', lineHeight: 1.7, margin: '0 0 14px' }
+const list = { ...p, paddingLeft: 22, listStyle: 'decimal' }
+const bullets = { ...p, paddingLeft: 22, listStyle: 'disc' }
+const a = { color: '#0058c3' }
+const cta = { display: 'inline-flex', alignItems: 'center', gap: 8, background: 'linear-gradient(135deg,#0058c3,#0070f3)', color: '#fff', borderRadius: 4, padding: '14px 28px', fontSize: 15, fontWeight: 700, textDecoration: 'none' }
 
 export default function RestaurantQRPage() {
   return (
     <div style={{ fontFamily: 'Inter, system-ui, sans-serif', background: '#f7fafc', minHeight: '100vh' }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
-      <div style={{ maxWidth: 860, margin: '0 auto', padding: '48px 24px 80px' }}>
-
-        <div style={{ marginBottom: 48 }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(0,88,195,0.07)', border: '1px solid rgba(0,88,195,0.2)', borderRadius: 2, padding: '4px 10px', fontSize: 11, fontWeight: 700, color: '#0058c3', letterSpacing: '0.06em', marginBottom: 16 }}>✦ FREE FOREVER — NO SUBSCRIPTION</div>
-          <h1 style={{ fontSize: 36, fontWeight: 700, color: '#181c1e', letterSpacing: '-0.02em', lineHeight: 1.2, margin: '0 0 16px' }}>Dynamic QR Codes for Restaurants — Free, Permanent, Never Expires</h1>
-          <p style={{ fontSize: 16, color: '#4a5568', lineHeight: 1.7, margin: '0 0 24px' }}>Create a contactless menu QR code in under 60 seconds. Update your menu URL anytime without reprinting a single item. No subscription, no 14-day trial, no account required — ever.</p>
-          <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'linear-gradient(135deg,#0058c3,#0070f3)', color: '#fff', borderRadius: 4, padding: '14px 28px', fontSize: 15, fontWeight: 700, textDecoration: 'none', letterSpacing: '-0.01em' }}>Create Your Restaurant QR Code Free →</Link>
+      <div style={{ maxWidth: 860, margin: '0 auto', padding: '48px 16px 80px' }}>
+        <div className="aeo-capsule" style={{ marginBottom: 48 }}>
+          <div style={{ display: 'inline-flex', background: 'rgba(0,88,195,0.07)', border: '1px solid rgba(0,88,195,0.2)', borderRadius: 2, padding: '4px 10px', fontSize: 11, fontWeight: 700, color: '#0058c3', letterSpacing: '0.06em', marginBottom: 16 }}>RESTAURANTS · FREE · EDITABLE</div>
+          <h1 style={{ fontSize: 'clamp(28px, 6vw, 36px)', fontWeight: 700, color: '#181c1e', letterSpacing: '-0.02em', lineHeight: 1.2, margin: '0 0 16px' }}>QR Codes for Restaurant Menus</h1>
+          <p className="aeo-answer" style={{ ...p, fontSize: 16, margin: '0 0 24px' }}>A menu QR code opens your menu on a guest’s phone. Truly Free QR makes one free with no account, from a web link or a PDF. Choose a dynamic code and you can switch to a new menu without reprinting table cards. You edit it only from the browser where you made it.</p>
+          <Link href="/" style={cta}>Create a menu QR code →</Link>
         </div>
 
-        <div style={{ background: '#fff', borderRadius: 8, padding: 32, marginBottom: 32, boxShadow: '0px 8px 24px rgba(24,28,30,0.06)' }}>
-          <h2 style={{ fontSize: 20, fontWeight: 700, color: '#181c1e', letterSpacing: '-0.02em', margin: '0 0 16px' }}>The Industry Problem — And Why We Built This</h2>
-          <p style={{ fontSize: 14, color: '#4a5568', lineHeight: 1.7, margin: '0 0 16px' }}>The restaurant industry lost millions in wasted print materials because of a predatory industry practice: QR code generators offer "free" dynamic codes, wait until restaurants print them on menus, table cards, and signage — then deactivate the codes unless a subscription of $100–$180 per year is paid.</p>
-          <p style={{ fontSize: 14, color: '#4a5568', lineHeight: 1.7, margin: 0 }}>Truly Free QR was built to end this. Our redirects run on our own server with Redis caching, and your dynamic QR code remains active. No trial. No expiration. No hostage codes.</p>
+        <div style={card}>
+          <h2 style={h2}>Do you need a dynamic code?</h2>
+          <p style={p}>It depends on where the menu lives.</p>
+          <ul style={bullets}>
+            <li><strong>Your menu page always has the same address.</strong> You update the page, not the link, so a static code is enough. Use a dynamic one only if you want scan counts.</li>
+            <li><strong>Your menu is a PDF.</strong> Use a dynamic code. Each new PDF has a new address, and a dynamic code can follow it.</li>
+            <li><strong>You may change website or ordering system.</strong> Use a dynamic code.</li>
+          </ul>
         </div>
 
-        <div style={{ background: '#f1f4f6', borderRadius: 8, padding: 32, marginBottom: 32 }}>
-          <h2 style={{ fontSize: 20, fontWeight: 700, color: '#181c1e', letterSpacing: '-0.02em', margin: '0 0 20px' }}>Truly Free QR vs. The Competition</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr)', gap: 1, background: 'rgba(74,85,104,0.1)', borderRadius: 6, overflow: 'hidden' }}>
-            {[
-              ['Feature', 'Truly Free QR', 'Paid tools'],
-              ['Dynamic QR Codes', '✓ Free', 'Often a 14-day trial'],
-              ['Expiration', 'Never', 'Often after the trial'],
-              ['Annual Cost', '$0', 'Often $111–$180/year'],
-              ['Account Required', 'No', 'Often required'],
-              ['Scan Analytics', '✓ Included', 'Often a paid feature'],
-              ['Menu Updates', '✓ Free', 'Often a paid feature'],
-            ].map(([feat, ours, theirs], i) => (
-              <div key={i} style={{ display: 'contents' }}>
-                <div style={{ background: i === 0 ? '#181c1e' : '#fff', padding: '10px 14px', fontSize: i === 0 ? 11 : 13, fontWeight: i === 0 ? 700 : 500, color: i === 0 ? '#fff' : '#181c1e', letterSpacing: i === 0 ? '0.06em' : 0 }}>{feat}</div>
-                <div style={{ background: i === 0 ? '#0058c3' : 'rgba(0,88,195,0.04)', padding: '10px 14px', fontSize: i === 0 ? 11 : 13, fontWeight: i === 0 ? 700 : 600, color: i === 0 ? '#fff' : '#0058c3', letterSpacing: i === 0 ? '0.06em' : 0 }}>{ours}</div>
-                <div style={{ background: i === 0 ? '#4a5568' : '#fff', padding: '10px 14px', fontSize: i === 0 ? 11 : 13, fontWeight: i === 0 ? 700 : 400, color: i === 0 ? '#fff' : '#718096', letterSpacing: i === 0 ? '0.06em' : 0 }}>{theirs}</div>
-              </div>
-            ))}
-          </div>
+        <div style={card}>
+          <h2 style={h2}>Set it up</h2>
+          <ol style={list}>
+            <li>On the <Link href="/" style={a}>home page</Link>, paste the menu link, or open the PDF tab and upload a file of up to 20 MB.</li>
+            <li>Click <strong>Make Dynamic (Free)</strong>, then download the PNG or SVG.</li>
+            <li>Print one test card and scan it with an iPhone and an Android phone, using mobile data as well as your WiFi.</li>
+            <li>Print the cards with a line such as “Scan for the menu” beside the code.</li>
+          </ol>
+          <p style={p}>To replace a PDF menu, upload the new file on the home page and copy its address from the “Or paste a direct URL” box. Then open <Link href="/dashboard" style={a}>My QR Codes</Link>, click Edit and paste it. An uploaded PDF can be opened by anyone who has its link.</p>
         </div>
 
-        <div style={{ background: '#fff', borderRadius: 8, padding: 32, marginBottom: 32, boxShadow: '0px 8px 24px rgba(24,28,30,0.06)' }}>
-          <h2 style={{ fontSize: 20, fontWeight: 700, color: '#181c1e', letterSpacing: '-0.02em', margin: '0 0 16px' }}>How It Works — 3 Steps</h2>
-          {[
-            ['1. Paste Your Menu URL', 'Enter the URL of your online menu — Google Drive PDF, website, or any link. The generator creates a QR code instantly, no account needed.'],
-            ['2. Click Make Dynamic (Free)', 'Your code is saved to our server. The redirect is looked up in a Redis cache on a dedicated server, so it takes only a few milliseconds there.'],
-            ['3. Download and Print', 'Download in PNG (1100×1100 px) or SVG vector for unlimited print scaling. When your menu changes, update the destination from your dashboard — no reprinting.'],
-          ].map(([title, desc]) => (
-            <div key={String(title)} style={{ display: 'flex', gap: 16, marginBottom: 20 }}>
-              <div style={{ flexShrink: 0, width: 32, height: 32, background: 'linear-gradient(135deg,#0058c3,#0070f3)', borderRadius: 4, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 13, fontWeight: 700 }}>{String(title)[0]}</div>
-              <div>
-                <div style={{ fontSize: 14, fontWeight: 700, color: '#181c1e', marginBottom: 4 }}>{title}</div>
-                <div style={{ fontSize: 13, color: '#4a5568', lineHeight: 1.6 }}>{desc}</div>
-              </div>
+        <div style={card}>
+          <h2 style={h2}>Size and placement</h2>
+          <p style={p}>Divide the scanning distance by 10, with a 2 cm minimum. A table card scanned from 30 cm needs a 3 cm code. A window poster scanned from 2 m needs 20 cm.</p>
+          <p style={p}>Keep a few printed menus for guests who cannot or do not want to scan. Check the cards regularly for stickers placed over your code: <Link href="/safe-qr-code-generator" style={a}>link checks</Link> cannot detect those.</p>
+        </div>
+
+        <div style={card}>
+          <h2 style={{ ...h2, marginBottom: 24 }}>Frequently asked questions</h2>
+          {FAQS.map(([q, answer], i) => (
+            <div key={q} style={{ borderTop: i === 0 ? 'none' : '1px solid rgba(74,85,104,0.1)', paddingTop: i === 0 ? 0 : 20, marginTop: i === 0 ? 0 : 20 }}>
+              <h3 style={{ fontSize: 15, fontWeight: 700, color: '#181c1e', margin: '0 0 8px' }}>{q}</h3>
+              <p className="aeo-answer" style={{ ...p, margin: 0 }}>{answer}</p>
             </div>
           ))}
         </div>
 
-        <div style={{ background: '#fff', borderRadius: 8, padding: 32, boxShadow: '0px 8px 24px rgba(24,28,30,0.06)' }}>
-          <h2 style={{ fontSize: 20, fontWeight: 700, color: '#181c1e', letterSpacing: '-0.02em', margin: '0 0 24px' }}>Frequently Asked Questions</h2>
-          {[
-            ['Do dynamic QR codes for restaurants expire?', 'On Truly Free QR, never. Most competitors deactivate dynamic QR codes after a 14-day free trial and demand annual subscriptions of $100–$180. We guarantee permanent activation at zero cost. Your printed menus will never become obsolete due to an expired subscription.'],
-            ['How do I create a free dynamic QR code for my restaurant menu?', 'Paste your menu URL into Truly Free QR, click Make Dynamic, and download in PNG or SVG. The code points to a short redirect URL on our own VPS with Redis caching. When your menu changes, update the destination from your dashboard — no reprinting required. The entire process takes under 60 seconds with no account or email needed.'],
-            ['Why did my restaurant QR code stop working?', 'Your previous provider deactivated it after a free trial ended. This is standard practice: dynamic codes are used as bait to force subscriptions. On Truly Free QR, codes are permanently active. Our dedicated server with Redis caching handles the redirects, and the dynamic codes you create do not expire.'],
-            ['Is it safe for customers to scan QR codes at my restaurant?', 'Yes, when the code is made with care. Safe-Scan checks the destination when you create or edit a dynamic code (https only, no URL shorteners, Google Safe Browsing lookup). It does not re-check on every scan, so look at your table codes from time to time for stickers placed over them.'],
-            ['Can I track how many customers scan my restaurant QR code?', 'Yes. Every dynamic QR code includes real-time analytics: total scan count, country of origin, device type, and hourly activity — all free, no account required.'],
-          ].map(([q, a], i) => (
-            <div key={i} style={{ borderTop: i === 0 ? 'none' : '1px solid rgba(74,85,104,0.1)', paddingTop: i === 0 ? 0 : 20, marginTop: i === 0 ? 0 : 20 }}>
-              <div style={{ fontSize: 15, fontWeight: 700, color: '#181c1e', marginBottom: 8, letterSpacing: '-0.01em' }}>{q}</div>
-              <div style={{ fontSize: 13, color: '#4a5568', lineHeight: 1.7 }}>{a}</div>
-            </div>
-          ))}
-        </div>
-
-        <div style={{ textAlign: 'center', marginTop: 48 }}>
-          <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'linear-gradient(135deg,#0058c3,#0070f3)', color: '#fff', borderRadius: 4, padding: '14px 32px', fontSize: 15, fontWeight: 700, textDecoration: 'none' }}>Create Your Free Restaurant QR Code Now →</Link>
-          <p style={{ fontSize: 12, color: '#718096', marginTop: 12 }}>No account · No credit card · No expiration · Forever free</p>
-        </div>
+        <p style={{ ...p, textAlign: 'center', margin: '40px 0 0' }}>Related: <Link href="/wifi-qr-code-generator" style={a}>WiFi QR codes</Link> · <Link href="/google-review-qr-code" style={a}>Google review QR codes</Link> · <Link href="/dynamic-qr-code-generator" style={a}>Dynamic QR codes</Link> · <Link href="/blog/qr-code-restaurant-menu-free" style={a}>Restaurant menu guide</Link></p>
       </div>
-
-      <footer style={{ background: '#fff', borderTop: '1px solid rgba(74,85,104,0.15)', padding: '20px 24px', textAlign: 'center' }}>
-        <div style={{ fontSize: 11, color: '#718096' }}>
-          © 2026 Truly Free QR · Built by <a href="https://klickifyagency.com" target="_blank" rel="noopener noreferrer" style={{ color: '#0058c3', fontWeight: 600, textDecoration: 'none' }}>Klickify Agency</a>
-        </div>
-      </footer>
     </div>
   )
 }

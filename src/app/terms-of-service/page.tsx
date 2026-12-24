@@ -3,7 +3,7 @@ import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'Terms of Service | Truly Free QR',
-  description: 'Truly Free QR terms of service. Dynamic QR codes never expire. No subscription traps. Safe-Scan link checks on dynamic codes. Read our ethical service commitment.',
+  description: 'Truly Free QR terms of service. Dynamic QR codes never expire. What is free, when a code can be deactivated, acceptable use, and the limits of Safe-Scan link checks.',
   alternates: { canonical: 'https://trulyfreeqr.com/terms-of-service' },
   robots: { index: true, follow: true },
 }
@@ -16,12 +16,12 @@ export default function TermsOfService() {
         <div style={{ marginBottom: 40 }}>
           <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#718096', marginBottom: 12 }}>Legal Document</div>
           <h1 style={{ fontSize: 32, fontWeight: 700, color: '#181c1e', letterSpacing: '-0.02em', margin: '0 0 12px' }}>Terms of Service</h1>
-          <p style={{ fontSize: 13, color: '#718096', margin: 0 }}>Truly Free QR — Precision Instruments · Last updated: April 9, 2026</p>
+          <p style={{ fontSize: 13, color: '#718096', margin: 0 }}>Truly Free QR — Precision Instruments · Last updated: December 24, 2026</p>
         </div>
 
         <div style={{ background: 'rgba(0,88,195,0.06)', border: '1px solid rgba(0,88,195,0.2)', borderRadius: 8, padding: '16px 20px', marginBottom: 40 }}>
-          <div style={{ fontSize: 13, fontWeight: 700, color: '#0058c3', marginBottom: 6 }}>✦ Our Ethical Service Promise</div>
-          <p style={{ fontSize: 13, color: '#4a5568', lineHeight: 1.7, margin: 0 }}>Truly Free QR guarantees that dynamic QR codes created on this platform will never be deactivated due to non-payment, trial expiration, or subscription status. Unlike industry-standard 14-day trial models, our codes are permanently active. This is a binding service commitment, not a marketing claim.</p>
+          <div style={{ fontSize: 13, fontWeight: 700, color: '#0058c3', marginBottom: 6 }}>✦ Our Service Promise</div>
+          <p style={{ fontSize: 13, color: '#4a5568', lineHeight: 1.7, margin: 0 }}>Truly Free QR guarantees that dynamic QR codes created on this platform will never be deactivated due to non-payment, trial expiration, or subscription status. There is no trial and no paid plan. This is a binding service commitment, not a marketing claim.</p>
         </div>
 
         {[
@@ -31,19 +31,19 @@ export default function TermsOfService() {
           },
           {
             label: '2. Description of Service',
-            content: `Truly Free QR provides a free QR code generation service that includes: static QR code generation and download, dynamic QR code creation with permanent redirect infrastructure, real-time scan analytics, and a browser-based anonymous dashboard. The service is monetized exclusively through Google AdSense advertising. There are no subscription tiers, no premium plans, and no paid features.`
+            content: `Truly Free QR provides a free QR code generation service that includes: static QR code generation and download, dynamic QR code creation with permanent redirect infrastructure, scan analytics, and a browser-based anonymous dashboard. The service is designed to be funded by advertising, not subscriptions. There are no subscription tiers, no premium plans, and no paid features. Any separate work you hire us to do, such as managing codes for you, is agreed separately.`
           },
           {
             label: '3. The No-Expiration Guarantee',
             content: `Dynamic QR codes created on Truly Free QR will not be deactivated, expired, or disabled due to: the passage of time, the absence of a subscription or payment, inactivity of the code, or any change in our business model. This guarantee is a core term of this service agreement. The only circumstances under which a dynamic QR code may be deactivated are: a user-initiated deletion request, a violation of our Acceptable Use Policy (Section 6), a court order or legal requirement, or a confirmed Safe-Scan security threat associated with the destination URL.`
           },
           {
-            label: '4. Comparison to Industry Standard',
-            content: `We explicitly acknowledge the following industry practice that Truly Free QR rejects: many QR code generators offer dynamic codes free for 14 days, then deactivate those codes to compel subscription payments. Users who have already printed codes on physical materials are effectively required to pay or lose their investment. Truly Free QR does not practice this model. Our service is free at the point of use and remains free permanently. We disclose this comparison not as marketing but as a material term of service that distinguishes our obligations from those of other providers.`
+            label: '4. No Trial Period',
+            content: `Many generators give dynamic codes a trial of about 14 days and then deactivate them unless you pay, often $111 to $180 a year. Truly Free QR does not use this model. Our service is free at the point of use and remains free permanently.`
           },
           {
             label: '5. Safe-Scan Security Commitment',
-            content: `Truly Free QR includes Safe-Scan link checks on dynamic codes. When a dynamic code is created or edited, our system checks the destination URL: only https destinations are accepted, URL shorteners and high-risk address patterns are rejected, and the address is looked up on Google Safe Browsing. Each dynamic code also has a Safe-Scan page that shows the destination and the results of the checks. These checks run at creation and edit time and are not a guarantee about what a destination does later. We reserve the right to deactivate any dynamic QR code whose destination URL is confirmed as a phishing site, malware distributor, or other security threat — without prior notice. This is the only circumstance under which we may deactivate a code without user consent. A deactivated code stops redirecting.`
+            content: `Truly Free QR includes Safe-Scan link checks on dynamic codes. When a dynamic code is created or edited, our system checks the destination URL: only https destinations are accepted, URL shorteners and high-risk address patterns are rejected, and the address is looked up on Google Safe Browsing. Each dynamic code also has a Safe-Scan page that shows the destination and the results of the checks. These checks run at creation and edit time and are not a guarantee about what a destination does later. We reserve the right to deactivate any dynamic QR code whose destination URL is confirmed as a phishing site, malware distributor, or other security threat — without prior notice. Section 3 lists all the circumstances in which a code may be deactivated. A deactivated code stops redirecting.`
           },
           {
             label: '6. Acceptable Use Policy',
@@ -55,15 +55,15 @@ export default function TermsOfService() {
           },
           {
             label: '8. Analytics Data Ownership',
-            content: `Scan analytics data generated by your dynamic QR codes — including scan counts, geographic distribution, and device data — is your operational data. We provide this data to you through our analytics dashboard. We use aggregated, anonymized versions of this data to improve our service infrastructure. We do not sell individual analytics data to third parties.`
+            content: `Scan analytics data generated by your dynamic QR codes — including scan counts, geographic distribution, and device data — is your operational data. We provide this data to you through our analytics dashboard. There are no accounts, so anyone who has the code's short ID can look up its scan totals. We do not sell individual analytics data to third parties.`
           },
           {
             label: '9. Service Availability',
-            content: `We target 99.9% uptime for our redirect infrastructure. Planned maintenance will be announced with reasonable notice. We are not liable for damages resulting from service interruptions beyond our control, including infrastructure failures at our hosting provider, distributed denial of service attacks, or force majeure events. Our redirect infrastructure at trulyfreeqr.link uses Redis caching to keep redirects fast.`
+            content: `We work to keep the redirect service online, but we do not guarantee a specific uptime. We are not liable for damages resulting from service interruptions beyond our control, including infrastructure failures at our hosting provider, distributed denial of service attacks, or force majeure events. Our redirect infrastructure at trulyfreeqr.link uses Redis caching to keep redirects fast.`
           },
           {
             label: '10. Advertising',
-            content: `Truly Free QR displays Google AdSense advertisements on the generator interface. By using this service, you acknowledge that advertisements will be displayed. Advertisements are not displayed on redirect pages at trulyfreeqr.link. We do not control the content of advertisements served by Google AdSense. Advertisements are served in accordance with Google's AdSense Program Policies.`
+            content: `Truly Free QR is designed to be funded by advertising, and its website may display Google AdSense advertisements. The redirect that runs when someone scans a code does not display advertisements. We do not control the content of advertisements served by Google.`
           },
           {
             label: '11. Limitation of Liability',
@@ -79,7 +79,7 @@ export default function TermsOfService() {
           },
           {
             label: '14. Contact',
-            content: `For questions about these Terms of Service, contact us at info@klickifyagency.com. For privacy-related requests, use info@klickifyagency.com.`
+            content: `For questions about these Terms of Service, contact us at info@klickifyagency.com. Use the same address for privacy requests.`
           },
         ].map(({ label, content }) => (
           <div key={label} style={{ marginBottom: 32 }}>

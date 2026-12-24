@@ -3,18 +3,32 @@ import Image from "next/image"
 import type { Metadata } from "next"
 import Link from "next/link"
 
+const TITLE = "Generador de Códigos QR Gratis: Comparativa y Pasos"
+const DESCRIPTION = "Qué generador de códigos QR gratis elegir según lo que necesitas: códigos estáticos o dinámicos, con o sin cuenta, y cómo crear el tuyo paso a paso."
+const PAGE_URL = "https://trulyfreeqr.com/blog/generador-codigos-qr-gratis"
+
 export const metadata: Metadata = {
-  title: "Generador de Códigos QR Gratis: Sin Suscripción, Sin Registro, Sin Caducidad",
-  description: "Crea códigos QR dinámicos gratis para siempre. Sin cuenta, sin suscripción, sin caducidad. Edita el destino después de imprimir, con estadísticas de escaneo incluidas.",
-  alternates: { canonical: "https://trulyfreeqr.com/blog/generador-codigos-qr-gratis" },
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: PAGE_URL },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: PAGE_URL, type: "article" },
 }
+
+const FAQS = [
+  { q: "¿Los códigos QR gratis caducan?", a: "Los estáticos no. Los dinámicos duran lo que decida el servicio que los mantiene. Los de Truly Free QR no caducan, pero necesitan que el servicio esté en línea." },
+  { q: "¿Necesito registrarme?", a: "No. Los códigos dinámicos quedan guardados en My QR Codes, en el navegador que usaste." },
+  { q: "¿Qué estadísticas incluye?", a: "Escaneos totales y únicos, porcentaje desde móviles, países y actividad de las últimas 24 horas. Solo para códigos dinámicos." },
+  { q: "¿Sirve para WiFi?", a: "Sí. Escribes el nombre de la red, la contraseña y el tipo de seguridad. Es un código estático: si cambias la contraseña, tienes que imprimir otro." },
+]
 
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
-  headline: "Generador de Códigos QR Gratis: Sin Suscripción, Sin Registro, Sin Caducidad",
+  headline: "Generador de Códigos QR Gratis: Comparativa y Pasos",
+  description: DESCRIPTION,
   datePublished: "2026-05-05",
-  dateModified: "2026-08-29",
+  dateModified: "2026-12-24",
+  mainEntityOfPage: PAGE_URL,
   inLanguage: "es",
   author: { "@type": "Person", name: "George Smith", url: "https://www.linkedin.com/in/george-smith-832113217/" },
   publisher: { "@type": "Organization", name: "Truly Free QR", url: "https://trulyfreeqr.com" },
@@ -23,137 +37,142 @@ const articleSchema = {
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    { "@type": "Question", name: "¿Existe un generador de códigos QR realmente gratis?", acceptedAnswer: { "@type": "Answer", text: "Sí. Truly Free QR (trulyfreeqr.com) ofrece códigos QR dinámicos completamente gratuitos sin suscripción, sin registro y sin caducidad. La plataforma se financia con publicidad, no con suscripciones, por lo que el servicio es permanentemente gratuito." } },
-    { "@type": "Question", name: "¿Los códigos QR gratis caducan?", acceptedAnswer: { "@type": "Answer", text: "Los códigos QR estáticos nunca caducan. Los códigos QR dinámicos en muchas plataformas caducan tras 14 días de prueba gratuita. En Truly Free QR, los códigos QR dinámicos nunca caducan independientemente de si tienes suscripción o no." } },
-    { "@type": "Question", name: "¿Puedo crear un código QR sin registrarme?", acceptedAnswer: { "@type": "Answer", text: "Sí. En Truly Free QR puedes generar códigos QR sin crear cuenta, sin proporcionar tu email y sin ningún tipo de registro. El código se genera en menos de 30 segundos." } },
-    { "@type": "Question", name: "¿Qué diferencia hay entre un código QR estático y uno dinámico?", acceptedAnswer: { "@type": "Answer", text: "Un código QR estático tiene el destino codificado directamente en el patrón y no se puede cambiar. Un código QR dinámico apunta a un enlace corto que redirige al destino real, lo que permite cambiar la URL de destino en cualquier momento sin reimprimir el código." } },
-    { "@type": "Question", name: "¿Cuál es el mejor generador de códigos QR gratis en español?", acceptedAnswer: { "@type": "Answer", text: "Depende de lo que necesites. Truly Free QR, nuestra herramienta, ofrece códigos QR dinámicos gratis, sin cuenta, sin suscripción y sin caducidad; se editan desde el mismo navegador donde los creaste. Incluye analíticas de escaneo, personalización de colores, marcos, y verificación de enlaces Safe-Scan, todo sin coste." } },
-  ],
+  mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 }
 
-const COMPARATIVA = [
-  ["Truly Free QR", "✓ Sí", "✓ Nunca caducan", "✓ Sin cuenta", "✓ Incluidas", "$0"],
-  ["TQRCG", "2 gratis, con anuncios", "✓ No caducan", "✗ Cuenta para dinámicos", "14 días", "$0"],
-  ["QRCode Monkey", "✗ No", "✓ No caducan", "No indicado", "✗ No", "$0 estáticos"],
-  ["Adobe Express", "✗ No", "✓ No caducan", "No indicado", "No indicado", "$0 estáticos"],
-]
+const speakableSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  url: PAGE_URL,
+  speakable: { "@type": "SpeakableSpecification", cssSelector: [".aeo-capsule", ".aeo-answer"] },
+}
 
-export default function ArticleGeneradorCodigosQRGratis() {
+const pStyle = { fontSize: 15, color: "#4a5568", lineHeight: 1.75, margin: "0 0 16px" } as const
+const h2Style = { fontSize: "clamp(19px,2.5vw,24px)", fontWeight: 700, letterSpacing: "-0.02em", margin: "0 0 16px", color: "#181c1e" } as const
+const aStyle = { color: "#0058c3", fontWeight: 600 } as const
+const listStyle = { fontSize: 15, color: "#4a5568", lineHeight: 1.7, margin: "0 0 16px", paddingLeft: 22 } as const
+const cardStyle = { background: "#fff", borderRadius: 8, border: "1px solid rgba(74,85,104,0.09)", padding: "18px 22px", marginBottom: 10 } as const
+const thStyle = { textAlign: "left", fontSize: 12, fontWeight: 700, color: "#181c1e", padding: "10px 12px", borderBottom: "2px solid rgba(74,85,104,0.15)", verticalAlign: "bottom" } as const
+const tdStyle = { fontSize: 13, color: "#4a5568", lineHeight: 1.5, padding: "10px 12px", borderBottom: "1px solid rgba(74,85,104,0.09)", verticalAlign: "top" } as const
+
+export default function ArticleGeneradorCodigosQrGratis() {
   return (
-    <div style={{ fontFamily: "Inter, system-ui, sans-serif", background: "#f7fafc", minHeight: "100vh", color: "#181c1e" }}>
+    <div lang="es" style={{ fontFamily: "Inter, system-ui, sans-serif", background: "#f7fafc", minHeight: "100vh", color: "#181c1e" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", url: "https://trulyfreeqr.com/blog/generador-codigos-qr-gratis", speakable: { "@type": "SpeakableSpecification", cssSelector: [".aeo-capsule", ".aeo-answer"] } }) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableSchema) }} />
 
       <div style={{ background: "linear-gradient(160deg,#08122a 0%,#0c1e45 55%,#08122a 100%)", color: "#fff", padding: "56px 20px 44px" }}>
         <div style={{ maxWidth: 760, margin: "0 auto" }}>
-          <div style={{ display: "inline-flex", background: "rgba(0,112,243,0.12)", border: "1px solid rgba(0,112,243,0.25)", borderRadius: 2, padding: "4px 12px", fontSize: 10, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#60a5fa", marginBottom: 20 }}>GUÍA COMPLETA 2026</div>
-          <h1 style={{ fontSize: "clamp(24px,4vw,38px)", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.12, margin: "0 0 18px" }}>Generador de Códigos QR Gratis: Sin Suscripción, Sin Registro, Sin Caducidad</h1>
-          <p style={{ fontSize: 16, color: "rgba(255,255,255,0.65)", lineHeight: 1.65, margin: "0 0 24px" }}>La mayoría de generadores de códigos QR "gratuitos" no lo son realmente. Esta guía explica cómo funcionan las trampas de suscripción, qué herramientas son genuinamente gratuitas y cómo crear códigos QR dinámicos que nunca caducan sin pagar ni un euro.</p>
-          <div style={{ fontSize: 12, color: "rgba(255,255,255,0.45)" }}>Mayo 2026 · 12 min de lectura · Equipo Editorial Truly Free QR</div>
+          <div style={{ display: "inline-flex", background: "rgba(22,163,74,0.15)", border: "1px solid rgba(22,163,74,0.3)", borderRadius: 2, padding: "4px 12px", fontSize: 10, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#4ade80", marginBottom: 20 }}>COMPARATIVA</div>
+          <h1 style={{ fontSize: "clamp(24px,4vw,38px)", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.12, margin: "0 0 18px" }}>Generador de Códigos QR Gratis: Comparativa y Pasos</h1>
+          <p className="aeo-capsule" style={{ fontSize: 16, color: "rgba(255,255,255,0.8)", lineHeight: 1.65, margin: "0 0 24px" }}>Truly Free QR es un generador de códigos QR gratis y sin cuenta. Crea códigos estáticos (URL, WiFi, vCard, email, texto y PDF) y dinámicos (solo URL y PDF), que no caducan y cuyo destino puedes cambiar después de imprimir. El límite: solo puedes editarlos desde el mismo navegador donde los creaste.</p>
+          <div style={{ fontSize: 12, color: "rgba(255,255,255,0.6)" }}>Actualizado el 24 de diciembre de 2026 · George Smith</div>
         </div>
       </div>
 
       <div style={{ maxWidth: 760, margin: "0 auto", padding: "48px 20px 64px" }}>
-
-        <div style={{ background: "rgba(220,38,38,0.04)", border: "1px solid rgba(220,38,38,0.15)", borderRadius: 8, padding: "18px 22px", marginBottom: 40 }}>
-          <div style={{ fontSize: 13, fontWeight: 700, color: "#dc2626", marginBottom: 8 }}>La trampa de los QR "gratuitos"</div>
-          <p style={{ fontSize: 13, color: "#4a5568", lineHeight: 1.65, margin: 0 }}>Muchas plataformas de códigos QR permiten crear códigos dinámicos gratis durante 14 días. Cuando ya los tienes impresos en tus menús, embalajes o materiales de marketing, los desactivan hasta que pagues una suscripción anual de 100 a 180 euros. Para entonces, el coste de reimprimir supera el de la suscripción. Esta guía muestra cómo evitarla.</p>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 32, paddingBottom: 24, borderBottom: "1px solid rgba(74,85,104,0.1)" }}>
+          <Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} />
+          <div><span style={{ fontSize: 14, fontWeight: 600, color: "#181c1e" }}>George Smith</span><span style={{ fontSize: 13, color: "#718096" }}> — Founder, Klickify Agency</span></div>
         </div>
 
         <section style={{ marginBottom: 40 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "32px", paddingBottom: "24px", borderBottom: "1px solid rgba(74,85,104,0.1)" }}><Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} /><div><span style={{ fontSize: "14px", fontWeight: 600, color: "#181c1e", letterSpacing: "-0.01em" }}>George Smith</span><span style={{ fontSize: "13px", color: "#718096", letterSpacing: "-0.01em" }}> — Founder, Klickify Agency</span></div></div>
-          <h2 style={{ fontSize: "clamp(19px,2.5vw,24px)", fontWeight: 700, letterSpacing: "-0.02em", margin: "0 0 16px", color: "#181c1e" }}>Qué es un generador de códigos QR gratis de verdad</h2>
-          <p style={{ fontSize: 15, color: "#4a5568", lineHeight: 1.75, margin: "0 0 16px" }}>Un generador de códigos QR genuinamente gratuito es aquel que no requiere pago en ningún momento, ni ahora ni en el futuro, para mantener tus códigos activos y funcionando. Esto excluye a las plataformas que utilizan un modelo de "prueba gratuita" diseñado para crear dependencia antes de activar el cobro.</p>
-          <p style={{ fontSize: 15, color: "#4a5568", lineHeight: 1.75, margin: "0 0 16px" }}>Existen dos tipos de códigos QR con implicaciones muy diferentes para los negocios. Los estáticos codifican el destino directamente en el patrón visual y nunca necesitan servidor para funcionar, por lo que son permanentemente gratuitos en cualquier plataforma. Los dinámicos utilizan una URL corta que redirige al destino real a través de un servidor, lo que permite cambiar el destino después de imprimir el código y acceder a analíticas de escaneo.</p>
-          <p style={{ fontSize: 15, color: "#4a5568", lineHeight: 1.75, margin: 0 }}>El problema es que los códigos dinámicos requieren infraestructura de servidor activa. Muchas plataformas la cobran con una suscripción. Truly Free QR está pensado para financiarse con publicidad, no con suscripciones.</p>
-        </section>
-
-        <section style={{ marginBottom: 40 }}>
-          <h2 style={{ fontSize: "clamp(19px,2.5vw,24px)", fontWeight: 700, letterSpacing: "-0.02em", margin: "0 0 20px", color: "#181c1e" }}>Comparativa: los mejores generadores de códigos QR gratis en 2026</h2>
-          <div style={{ background: "#fff", borderRadius: 8, border: "1px solid rgba(74,85,104,0.09)", overflow: "hidden", marginBottom: 16 }}>
-            <div style={{ overflowX: "auto" }}>
-              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
-                <thead>
-                  <tr style={{ background: "#f7fafc", borderBottom: "1px solid rgba(74,85,104,0.09)" }}>
-                    {["Plataforma", "QR Dinámicos", "Sin Caducidad", "Sin Registro", "Analíticas", "Precio"].map(h => (
-                      <th key={h} style={{ padding: "10px 14px", textAlign: "left", fontWeight: 700, color: "#718096", letterSpacing: "0.06em", textTransform: "uppercase", fontSize: 10, whiteSpace: "nowrap" }}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {COMPARATIVA.map((row, i) => (
-                    <tr key={i} style={{ borderBottom: i < COMPARATIVA.length - 1 ? "1px solid rgba(74,85,104,0.06)" : "none", background: i === 0 ? "rgba(0,88,195,0.03)" : i % 2 === 0 ? "#fff" : "#fafbfc" }}>
-                      {row.map((cell, j) => (
-                        <td key={j} style={{ padding: "10px 14px", color: j === 0 ? "#181c1e" : cell.startsWith("✓") ? "#16a34a" : cell.startsWith("✗") ? "#dc2626" : "#4a5568", fontWeight: j === 0 || j === row.length - 1 ? 600 : 400 }}>{cell}</td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+          <h2 style={h2Style}>Comparativa de generadores gratis</h2>
+          <p style={pStyle}>Truly Free QR es nuestra herramienta, así que no somos neutrales. Consultamos las páginas oficiales de las demás el 23 de diciembre de 2026.</p>
+          <div style={{ overflowX: "auto", background: "#fff", borderRadius: 8, border: "1px solid rgba(74,85,104,0.09)", marginBottom: 16 }}>
+            <table style={{ borderCollapse: "collapse", width: "100%", minWidth: 660 }}>
+              <thead>
+                <tr>
+                  <th scope="col" style={thStyle}>Herramienta</th>
+                  <th scope="col" style={thStyle}>Códigos gratis</th>
+                  <th scope="col" style={thStyle}>¿Cuenta?</th>
+                  <th scope="col" style={thStyle}>¿Se editan tras imprimir?</th>
+                  <th scope="col" style={thStyle}>Descargas</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" style={{ ...tdStyle, textAlign: "left", fontWeight: 700, color: "#181c1e" }}>Truly Free QR (la nuestra)</th>
+                  <td style={tdStyle}>Estáticos y dinámicos</td>
+                  <td style={tdStyle}>No</td>
+                  <td style={tdStyle}>Sí, los de URL y PDF, desde el mismo navegador</td>
+                  <td style={tdStyle}>PNG, SVG</td>
+                </tr>
+                <tr>
+                  <th scope="row" style={{ ...tdStyle, textAlign: "left", fontWeight: 700, color: "#181c1e" }}><a href="https://www.the-qrcode-generator.com/pricing" target="_blank" rel="noopener noreferrer" style={aStyle}>TQRCG</a></th>
+                  <td style={tdStyle}>Estáticos sin límite y 2 dinámicos (con anuncios)</td>
+                  <td style={tdStyle}>Sí, para los dinámicos</td>
+                  <td style={tdStyle}>Sí, los 2 dinámicos</td>
+                  <td style={tdStyle}><a href="https://www.the-qrcode-generator.com/" target="_blank" rel="noopener noreferrer" style={aStyle}>PNG, SVG</a></td>
+                </tr>
+                <tr>
+                  <th scope="row" style={{ ...tdStyle, textAlign: "left", fontWeight: 700, color: "#181c1e" }}><a href="https://www.qrcode-monkey.com/" target="_blank" rel="noopener noreferrer" style={aStyle}>QRCode Monkey</a></th>
+                  <td style={tdStyle}>Estáticos</td>
+                  <td style={tdStyle}>No lo indica</td>
+                  <td style={tdStyle}>No</td>
+                  <td style={tdStyle}>PNG, SVG, PDF, EPS</td>
+                </tr>
+                <tr>
+                  <th scope="row" style={{ ...tdStyle, textAlign: "left", fontWeight: 700, color: "#181c1e" }}><a href="https://www.adobe.com/express/feature/image/qr-code-generator" target="_blank" rel="noopener noreferrer" style={aStyle}>Adobe Express</a></th>
+                  <td style={tdStyle}>Estáticos</td>
+                  <td style={tdStyle}>No lo indica</td>
+                  <td style={tdStyle}>No</td>
+                  <td style={tdStyle}>PNG, JPEG, PDF</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-          <p style={{ fontSize: 13, color: "#a0aec0", lineHeight: 1.6 }}>Fuentes: páginas oficiales de cada plataforma, verificado el 23 de diciembre de 2026.</p>
+          <p style={pStyle}>Si tu enlace no va a cambiar, cualquiera de las cuatro sirve. Si tu imprenta pide un PDF o un EPS, QRCode Monkey te conviene más que la nuestra. Sus archivos PDF y EPS no incluyen el logo ni el diseño; el SVG sí. Si quieres editar uno o dos códigos desde varios dispositivos, TQRCG encaja mejor porque usa una cuenta.</p>
         </section>
 
         <section style={{ marginBottom: 40 }}>
-          <h2 style={{ fontSize: "clamp(19px,2.5vw,24px)", fontWeight: 700, letterSpacing: "-0.02em", margin: "0 0 16px", color: "#181c1e" }}>Cómo crear un código QR gratis paso a paso</h2>
-          <p style={{ fontSize: 15, color: "#4a5568", lineHeight: 1.75, margin: "0 0 20px" }}>Crear un código QR en Truly Free QR toma menos de 30 segundos y no requiere ningún tipo de registro.</p>
-          {[
-            { n: "1", t: "Abre el generador", d: "Ve a trulyfreeqr.com. No necesitas crear cuenta ni introducir tu email. La herramienta está disponible inmediatamente." },
-            { n: "2", t: "Elige el tipo de código QR", d: "Selecciona entre URL, WiFi, vCard, Email, Texto o PDF. Para negocios, URL es el más común: simplemente introduce la dirección de tu web, menú digital o landing page." },
-            { n: "3", t: "Personaliza el diseño", d: "Cambia el color del QR, el color de fondo, añade un marco (Simple Border, Rounded, Scan Me) y elige el estilo de módulos (cuadrados, redondeados, puntos). Todo gratis." },
-            { n: "4", t: "Descarga tu código QR", d: "Descarga en PNG para uso digital o SVG para impresión profesional. Sin marca de agua, sin logo de la plataforma, 1100x1100 píxeles." },
-            { n: "5", t: "Activa el seguimiento dinámico (opcional)", d: "Pulsa 'Make Dynamic (Free)' para convertirlo en un código QR dinámico con analíticas de escaneo. Gratuito, permanente, sin suscripción." },
-          ].map(({ n, t, d }) => (
-            <div key={n} style={{ display: "flex", gap: 16, marginBottom: 16 }}>
-              <div style={{ width: 32, height: 32, borderRadius: "50%", background: "linear-gradient(135deg,#0058c3,#0070f3)", color: "#fff", fontSize: 14, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>{n}</div>
-              <div>
-                <div style={{ fontSize: 14, fontWeight: 700, color: "#181c1e", marginBottom: 4 }}>{t}</div>
-                <div style={{ fontSize: 13, color: "#4a5568", lineHeight: 1.65 }}>{d}</div>
-              </div>
-            </div>
-          ))}
+          <h2 style={h2Style}>Estático y dinámico, en dos frases</h2>
+          <p style={pStyle}>Un código estático lleva el contenido dentro del dibujo: funciona siempre y no se puede cambiar. Uno dinámico lleva un enlace corto que nuestro servidor redirige a tu página, por eso puedes cambiar el destino y ver cuántas veces se escanea.</p>
+          <p style={pStyle}>Los códigos de WiFi, vCard, email y texto son siempre estáticos.</p>
         </section>
 
         <section style={{ marginBottom: 40 }}>
-          <h2 style={{ fontSize: "clamp(19px,2.5vw,24px)", fontWeight: 700, letterSpacing: "-0.02em", margin: "0 0 16px", color: "#181c1e" }}>Casos de uso: para qué sirven los códigos QR gratis</h2>
-          {[
-            { title: "Restaurantes y hostelería", desc: "Los menús digitales en QR eliminan el coste de impresión de cartas. Con un código QR dinámico gratuito, el menú se actualiza en tiempo real sin reimprimir nada.", color: "#0058c3" },
-            { title: "Pequeños negocios y comercios", desc: "Tarjetas de visita con QR que enlazan a tu web, ficha de Google Maps, o portafolio digital. Un código QR dinámico permite cambiar el destino cuando cambias de web o abres nuevas redes sociales sin imprimir tarjetas nuevas.", color: "#7c3aed" },
-            { title: "Inmobiliaria y agentes", desc: "Los carteles de 'Se Vende' con QR que enlazan a la ficha completa del inmueble dan al interesado toda la información sin llamar. Con códigos dinámicos, el precio y el estado del inmueble se actualizan sin cambiar el cartel.", color: "#16a34a" },
-            { title: "Eventos y organizaciones", desc: "Entradas digitales, programas de eventos, formularios de inscripción y encuestas post-evento. Los códigos dinámicos permiten cambiar el contenido según la fase del evento sin reimprimir materiales.", color: "#ea580c" },
-          ].map(({ title, desc, color }) => (
-            <div key={title} style={{ background: "#fff", borderRadius: 8, border: "1px solid rgba(74,85,104,0.09)", padding: "18px 22px", marginBottom: 12, borderLeft: `3px solid ${color}` }}>
-              <div style={{ fontSize: 14, fontWeight: 700, color: "#181c1e", marginBottom: 8 }}>{title}</div>
-              <div style={{ fontSize: 13, color: "#4a5568", lineHeight: 1.65 }}>{desc}</div>
-            </div>
-          ))}
+          <h2 style={h2Style}>Cómo crear tu código</h2>
+          <ol style={{ ...listStyle, listStyleType: "decimal" }}>
+            <li style={{ marginBottom: 8 }}>Abre el <Link href="/" style={aStyle}>generador</Link> y elige el tipo de código.</li>
+            <li style={{ marginBottom: 8 }}>Rellena los campos. La vista previa se dibuja sola.</li>
+            <li style={{ marginBottom: 8 }}>Elige colores, marco, formas y, si quieres, un logo. Si el contraste es bajo, verás un aviso.</li>
+            <li style={{ marginBottom: 8 }}>Si el enlace puede cambiar, pulsa «Make Dynamic (Free)».</li>
+            <li style={{ marginBottom: 8 }}>Descarga el PNG (1100 × 1100 píxeles) o el SVG. Hazlo después del paso anterior: el archivo descargado antes contiene tu dirección directa y no se podrá editar.</li>
+            <li style={{ marginBottom: 8 }}>Escanéalo antes de imprimir y mira qué enlace muestra.</li>
+          </ol>
+          <p style={pStyle}>Para cambiar el destino más adelante, abre <Link href="/dashboard" style={aStyle}>My QR Codes</Link> en el mismo navegador y pulsa «Edit». Si borras los datos del navegador, el código seguirá funcionando con su último destino, pero ya no podrás editarlo.</p>
         </section>
 
         <section style={{ marginBottom: 40 }}>
-          <h2 style={{ fontSize: "clamp(19px,2.5vw,24px)", fontWeight: 700, letterSpacing: "-0.02em", margin: "0 0 16px", color: "#181c1e" }}>Preguntas frecuentes sobre generadores de códigos QR gratis</h2>
-          {faqSchema.mainEntity.map((item, i) => (
-            <div key={i} style={{ background: "#fff", borderRadius: 8, border: "1px solid rgba(74,85,104,0.09)", padding: "18px 22px", marginBottom: 10 }}>
-              <div style={{ fontSize: 14, fontWeight: 700, color: "#181c1e", marginBottom: 8 }}>{item.name}</div>
-              <div className="aeo-answer" style={{ fontSize: 13, color: "#4a5568", lineHeight: 1.65 }}>{item.acceptedAnswer.text}</div>
+          <h2 style={h2Style}>Qué revisar antes de imprimir</h2>
+          <p style={pStyle}>Muchos generadores dan a los códigos dinámicos una prueba de unos 14 días y luego los desactivan si no pagas, a menudo entre 111 y 180 dólares al año. Lee las condiciones de la herramienta que uses antes de mandar nada a la imprenta.</p>
+          <p style={pStyle}>En Truly Free QR no hay prueba ni plan de pago. El sitio está pensado para financiarse con publicidad, no con suscripciones. Aun así, un código dinámico depende de que nuestro servicio esté en línea. Para algo que deba durar muchos años sin depender de nadie, usa uno estático hacia una página de tu propia web.</p>
+        </section>
+
+        <section style={{ marginBottom: 40 }}>
+          <h2 style={h2Style}>Preguntas frecuentes</h2>
+          {FAQS.map((f) => (
+            <div key={f.q} style={cardStyle}>
+              <div style={{ fontSize: 14, fontWeight: 700, color: "#181c1e", marginBottom: 8 }}>{f.q}</div>
+              <div className="aeo-answer" style={{ fontSize: 14, color: "#4a5568", lineHeight: 1.65 }}>{f.a}</div>
             </div>
           ))}
         </section>
 
         <div style={{ background: "linear-gradient(160deg,#08122a,#0c1e45)", borderRadius: 12, padding: "40px 28px", textAlign: "center", color: "#fff", marginBottom: 40 }}>
-          <h2 style={{ fontSize: "clamp(18px,3vw,26px)", fontWeight: 800, letterSpacing: "-0.02em", margin: "0 0 10px" }}>Crea tu código QR gratis ahora</h2>
-          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", margin: "0 0 24px" }}>Sin cuenta. Sin suscripción. Sin caducidad. Permanentemente gratis.</p>
-          <Link href="/" style={{ padding: "13px 32px", background: "linear-gradient(135deg,#0058c3,#0070f3)", color: "#fff", borderRadius: 4, fontSize: 14, fontWeight: 700, textDecoration: "none" }}>Crear Código QR Gratis</Link>
+          <h2 style={{ fontSize: "clamp(18px,3vw,26px)", fontWeight: 800, letterSpacing: "-0.02em", margin: "0 0 10px" }}>Crea tu código QR</h2>
+          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.7)", margin: "0 0 24px" }}>Gratis y sin cuenta. Los códigos dinámicos de URL y PDF no caducan.</p>
+          <Link href="/" style={{ display: "inline-block", padding: "13px 32px", background: "linear-gradient(135deg,#0058c3,#0070f3)", color: "#fff", borderRadius: 4, fontSize: 14, fontWeight: 700, textDecoration: "none" }}>Crear un código QR gratis</Link>
         </div>
 
         <div style={{ borderTop: "1px solid rgba(74,85,104,0.09)", paddingTop: 32 }}>
           <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#718096", marginBottom: 16 }}>ARTÍCULOS RELACIONADOS</div>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            <Link href="/blog/qr-code-statistics" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>QR Code Statistics 2026: 50+ Facts, Trends & Market Data</Link>
-            <Link href="/blog/best-free-qr-code-generator" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>Best Free QR Code Generator 2026: No Subscription, No Expiration</Link>
-            <Link href="/blog/dynamic-vs-static-qr-codes" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>Dynamic vs Static QR Codes: The Complete Technical Guide</Link>
+            <Link href="/blog/codigo-qr-menu-restaurante" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>Código QR para el menú de un restaurante</Link>
+            <Link href="/blog/best-free-qr-code-generator" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>Best Free QR Code Generators Compared (en inglés)</Link>
+            <Link href="/blog/dynamic-vs-static-qr-codes" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>Dynamic vs Static QR Codes (en inglés)</Link>
           </div>
         </div>
       </div>
@@ -168,8 +187,8 @@ export default function ArticleGeneradorCodigosQRGratis() {
             <Link href="/privacy-policy" style={{ color: "#718096", textDecoration: "none" }}>Privacidad</Link>
           </div>
         </div>
-      
-      <AuthorBox />
+
+        <AuthorBox />
       </footer>
     </div>
   )

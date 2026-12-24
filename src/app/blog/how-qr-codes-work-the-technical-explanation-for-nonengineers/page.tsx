@@ -1,174 +1,169 @@
-import type { Metadata } from 'next'
-import Link from 'next/link'
-import AuthorBox from '@/components/blog/AuthorBox'
+import AuthorBox from "@/components/blog/AuthorBox";
+import Image from "next/image"
+import type { Metadata } from "next"
+import Link from "next/link"
+
+const TITLE = "How QR Codes Work: A Plain Explanation"
+const DESCRIPTION = "How a QR code stores a link as black and white squares, how a phone reads it at an angle, and why it still works when part of it is dirty. No engineering needed."
+const PAGE_URL = "https://trulyfreeqr.com/blog/how-qr-codes-work-the-technical-explanation-for-nonengineers"
 
 export const metadata: Metadata = {
-  title: 'How QR codes work: the technical explanation for non-engineers',
-  description: 'A practical, step-by-step guide to how QR codes encode data, how scanners read them, and how you can create and use QR codes without any engineering background.',
-  alternates: {
-    canonical: 'https://trulyfreeqr.com/blog/how-qr-codes-work-the-technical-explanation-for-nonengineers'
-  }
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: PAGE_URL },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: PAGE_URL, type: "article" },
 }
 
-export default function Page() {
-  const articleSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: 'How QR codes work: the technical explanation for non-engineers',
-    description: 'A practical, step-by-step guide to how QR codes encode data, how scanners read them, and how you can create and use QR codes without any engineering background.',
-    author: {
-      '@type': 'Person',
-      name: 'George Smith',
-      jobTitle: 'Founder, Klickify Agency'
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: 'TrulyFreeQR',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://trulyfreeqr.com/logo.png'
-      }
-    },
-    datePublished: '2026-10-16',
-    url: 'https://trulyfreeqr.com/blog/how-qr-codes-work-the-technical-explanation-for-nonengineers',
-    mainEntityOfPage: 'https://trulyfreeqr.com/blog/how-qr-codes-work-the-technical-explanation-for-nonengineers'
-  }
+const FAQS = [
+  { q: "What does a QR code store?", a: "Text. It can be a web address, a WiFi login, contact details, an email or a plain message, all written as text that the phone recognizes." },
+  { q: "Does a QR code need the internet?", a: "Reading it does not. Opening a web address does. A WiFi or contact code works without a connection." },
+  { q: "How much of a QR code can be damaged?", a: "It depends on the error correction level: about 7%, 15%, 25% or 30% of its data units. Damage to a corner square is worse, because the phone uses those squares to find the code." },
+  { q: "Can a QR code be changed after printing?", a: "The pattern cannot. If the code is dynamic, the page behind its short link can be changed." },
+  { q: "How small can I print one?", a: "At least 2 cm wide for close-up scanning. For anything farther away, divide the distance by 10." },
+]
 
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'What is the minimum size for a QR code to be scanned correctly?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'The smallest practical size is about 25 millimetres on the shortest side for a typical code scanned at close range. Larger sizes increase reliability, especially for outdoor or high-speed scanning.'
-        }
-      },
-      {
-        '@type': 'Question',
-        name: 'Can I update a QR code after it has been printed?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'With static QR codes, the data is permanently embedded and cannot be changed without re-printing. Dynamic QR codes use a short link that can be edited, and this site lets you create dynamic URL and PDF codes for free so you can change the destination without re-printing.'
-        }
-      },
-      {
-        '@type': 'Question',
-        name: 'What does a QR code actually store?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'A QR code stores binary data encoded in a matrix of black and white squares. The data can be text, a URL, contact information, Wi-Fi credentials, or any string that fits the chosen error-correcting level.'
-        }
-      },
-      {
-        '@type': 'Question',
-        name: 'How does error correction work in QR codes?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'QR codes have four levels of error correction (L, M, Q, H). Each level allows the code to be read even if a portion is damaged, at the cost of reduced storage capacity. For most uses, level M is a good balance.'
-        }
-      }
-    ]
-  }
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "How QR Codes Work: A Plain Explanation",
+  description: DESCRIPTION,
+  datePublished: "2026-10-16",
+  dateModified: "2026-12-24",
+  mainEntityOfPage: PAGE_URL,
+  author: { "@type": "Person", name: "George Smith", url: "https://www.linkedin.com/in/george-smith-832113217/" },
+  publisher: { "@type": "Organization", name: "Truly Free QR", url: "https://trulyfreeqr.com" },
+}
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+}
+
+const speakableSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  url: PAGE_URL,
+  speakable: { "@type": "SpeakableSpecification", cssSelector: [".aeo-capsule", ".aeo-answer"] },
+}
+
+const pStyle = { fontSize: 15, color: "#4a5568", lineHeight: 1.75, margin: "0 0 16px" } as const
+const h2Style = { fontSize: "clamp(19px,2.5vw,24px)", fontWeight: 700, letterSpacing: "-0.02em", margin: "0 0 16px", color: "#181c1e" } as const
+const aStyle = { color: "#0058c3", fontWeight: 600 } as const
+const listStyle = { fontSize: 15, color: "#4a5568", lineHeight: 1.7, margin: "0 0 16px", paddingLeft: 22 } as const
+const cardStyle = { background: "#fff", borderRadius: 8, border: "1px solid rgba(74,85,104,0.09)", padding: "18px 22px", marginBottom: 10 } as const
+
+export default function ArticleHowQrCodesWorkTheTechnicalExplanationForNonengineers() {
   return (
-    <article className="max-w-2xl mx-auto py-8 px-4 prose prose-lg dark:prose-invert">
-      <meta name="application-name" content="TrulyFreeQR" />
-      <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
-      <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+    <div style={{ fontFamily: "Inter, system-ui, sans-serif", background: "#f7fafc", minHeight: "100vh", color: "#181c1e" }}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableSchema) }} />
 
-      <h1>How QR codes work: the technical explanation for non-engineers</h1>
+      <div style={{ background: "linear-gradient(160deg,#08122a 0%,#0c1e45 55%,#08122a 100%)", color: "#fff", padding: "56px 20px 44px" }}>
+        <div style={{ maxWidth: 760, margin: "0 auto" }}>
+          <div style={{ display: "inline-flex", background: "rgba(22,163,74,0.15)", border: "1px solid rgba(22,163,74,0.3)", borderRadius: 2, padding: "4px 12px", fontSize: 10, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#4ade80", marginBottom: 20 }}>HOW IT WORKS</div>
+          <h1 style={{ fontSize: "clamp(24px,4vw,38px)", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.12, margin: "0 0 18px" }}>How QR Codes Work: A Plain Explanation</h1>
+          <p className="aeo-capsule" style={{ fontSize: 16, color: "rgba(255,255,255,0.8)", lineHeight: 1.65, margin: "0 0 24px" }}>A QR code stores text, usually a web address, as a grid of dark and light squares. Your phone finds the three large corner squares, straightens the image, reads the grid as ones and zeros, repairs any damaged parts and turns the result back into text. The code itself does nothing else: opening the link is the phone&apos;s job.</p>
+          <div style={{ fontSize: 12, color: "rgba(255,255,255,0.6)" }}>Updated December 24, 2026 · George Smith</div>
+        </div>
+      </div>
 
-      <p>
-        Plenty of people wonder how the magic works behind those black squares. In this article I’ll walk you through the technology step by step, but in plain English, so you can explain it to anyone, even if you never wrote a line of code.
-      </p>
+      <div style={{ maxWidth: 760, margin: "0 auto", padding: "48px 20px 64px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 32, paddingBottom: 24, borderBottom: "1px solid rgba(74,85,104,0.1)" }}>
+          <Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} />
+          <div><span style={{ fontSize: 14, fontWeight: 600, color: "#181c1e" }}>George Smith</span><span style={{ fontSize: 13, color: "#718096" }}> — Founder, Klickify Agency</span></div>
+        </div>
 
-      <h2>1. The building blocks - modules, patterns, and timing</h2>
-      <p>
-        A QR code is essentially a two-dimensional matrix of tiny squares, called modules. Think of it like a chess board, but instead of black and white squares arranged in a pattern, each square holds a bit of data. The entire code is a square shape, usually ranging from 21 modules on a side for the smallest version up to 177 modules for the biggest version.
-      </p>
+        <section style={{ marginBottom: 40 }}>
+          <h2 style={h2Style}>The parts of the pattern</h2>
+          <p style={pStyle}>Each small square is called a module. The smallest QR code has 21 modules on each side and the largest has 177, in 40 sizes called versions. Each version adds four modules per side, according to <a href="https://www.qrcode.com/en/about/version.html" target="_blank" rel="noopener noreferrer" style={aStyle}>DENSO WAVE</a>, the company that created the QR code. More text needs a larger version.</p>
+          <p style={pStyle}>Not every module holds your data. Some are there to help the camera:</p>
+          <ul style={{ ...listStyle, listStyleType: "disc" }}>
+            <li style={{ marginBottom: 8 }}><strong>Finder patterns</strong> are the three large squares in the corners, 7 by 7 modules each. They tell the phone where the code is and which way up it is.</li>
+            <li style={{ marginBottom: 8 }}><strong>Timing patterns</strong> are two lines of alternating squares that set the spacing of the grid.</li>
+            <li style={{ marginBottom: 8 }}><strong>Alignment patterns</strong> are smaller squares that help when the code is bent or tilted. The smallest version has none.</li>
+            <li style={{ marginBottom: 8 }}><strong>The quiet zone</strong> is the <a href="https://www.qrcode.com/en/howto/code.html" target="_blank" rel="noopener noreferrer" style={aStyle}>four-module empty margin</a> on every side. It separates the code from whatever is printed around it.</li>
+          </ul>
+        </section>
 
-      <p>
-        At the very edges you’ll notice three distinct squares called positioning patterns. These are the big 7x7 blocks that help a scanner orient the code, even if it’s rotated or slightly skewed. Nearby you’ll also find alignment patterns (small squares) and timing patterns (a line of alternating modules) that give the scanner a reference for the spacing between modules. All of these help the scanner correctly map the tiny modules to binary data.
-      </p>
+        <section style={{ marginBottom: 40 }}>
+          <h2 style={h2Style}>From letters to squares</h2>
+          <p style={pStyle}>Take the letter H. In the ASCII table its number is 72, which in binary is 01001000. In the mode used for web addresses, each character like this becomes eight bits, and each bit takes one module.</p>
+          <p style={pStyle}>You cannot find that exact sequence in a finished code, though. Two more things happen first. Extra repair data is added, and then a <strong>mask</strong> flips some of the modules in a regular pattern. Without the mask, a code could end up with large plain areas, or shapes that look like a finder pattern and confuse the camera. The generator picks one of eight masks and records its choice inside the code, so the reader can undo it.</p>
+        </section>
 
-      <h2>2. Encoding your message into modules</h2>
-      <p>
-        To create a QR code you first decide what you want to store: a URL, plain text, contact details, or something else. The data is then converted into binary, which is a series of 0s and 1s. That binary string is split into groups of 8 bits, called bytes. Each byte is then assigned a pattern of modules on the grid following a strict rule set.
-      </p>
+        <section style={{ marginBottom: 40 }}>
+          <h2 style={h2Style}>How a phone reads it</h2>
+          <ol style={{ ...listStyle, listStyleType: "decimal" }}>
+            <li style={{ marginBottom: 8 }}>It looks for the three finder patterns.</li>
+            <li style={{ marginBottom: 8 }}>It uses them to correct the angle and work out the size of the grid.</li>
+            <li style={{ marginBottom: 8 }}>It decides whether each module is dark or light.</li>
+            <li style={{ marginBottom: 8 }}>It reads which mask was used and reverses it.</li>
+            <li style={{ marginBottom: 8 }}>It repairs errors with the extra data, and shows you the text or link.</li>
+          </ol>
+        </section>
 
-      <p>
-        For example, if you want to encode “Hello”, the ASCII code for H is 72 (01001000 in binary). Each of those bits becomes a single module. The QR standard defines where each bit lands on the grid so that different data produce different shapes. Because of this systematic approach, any scanner that follows the standard will reliably interpret the same modules back into the original text.
-      </p>
+        <section style={{ marginBottom: 40 }}>
+          <h2 style={h2Style}>Why a scratched code still works</h2>
+          <p style={pStyle}>The repair data uses a method called Reed-Solomon, also used on music CDs. There are <a href="https://www.qrcode.com/en/about/error_correction.html" target="_blank" rel="noopener noreferrer" style={aStyle}>four levels</a>: L restores about 7% of the code&apos;s data units, M about 15%, Q about 25% and H about 30%. These units are groups of eight modules, not a share of the picture&apos;s area.</p>
+          <p style={pStyle}>There are limits. A higher level needs more modules for the same text. And the repair covers the data, not the finder patterns, so damage to a corner can stop a code from being found at all. This site uses level M.</p>
+        </section>
 
-      <h2>3. Error correction - making QR codes robust</h2>
-      <p>
-        No print is perfect - ink bleeds, surfaces get dirty, or a card is bent. To cope, QR codes use error correction based on the Reed-Solomon algorithm. You choose a level (L, M, Q, H). Level L can recover about 7% of lost data, M about 15%, Q 25%, and H a generous 30%. The trade-off is that higher error correction reduces the amount of data you can store.
-      </p>
+        <section style={{ marginBottom: 40 }}>
+          <h2 style={h2Style}>Static and dynamic codes look the same</h2>
+          <p style={pStyle}>The grid does not know what its text is for. In a static code, the text is your own address. In a dynamic code, it is a short link that a server redirects to your address, which is why you can change the destination later. We compare them in <Link href="/blog/dynamic-vs-static-qr-codes" style={aStyle}>dynamic vs static QR codes</Link>.</p>
+        </section>
 
-      <p>
-        Suppose you generate a QR code that links to a 200-character URL. If you select level M, the code will still be readable even if 15% of the modules are obscured. That’s why a QR printed on a rough surface or partially covered by a sticker often still works. The embedded error-correction code tells the scanner how to reconstruct the missing modules.
-      </p>
+        <section style={{ marginBottom: 40 }}>
+          <h2 style={h2Style}>What this means when you make one</h2>
+          <ul style={{ ...listStyle, listStyleType: "disc" }}>
+            <li style={{ marginBottom: 8 }}><strong>Keep the content short.</strong> At level M, a 35-character link needs 29 modules per side and a 186-character link needs 57. In the same space, the longer code has squares about half as wide.</li>
+            <li style={{ marginBottom: 8 }}><strong>Print dark on light.</strong> The phone has to tell the two apart in poor light.</li>
+            <li style={{ marginBottom: 8 }}><strong>Leave the margin empty.</strong> Our downloads already include it.</li>
+            <li style={{ marginBottom: 8 }}><strong>Size it by distance.</strong> Divide the scanning distance by 10, and do not go below 2 cm close up. The <Link href="/blog/qr-code-size-guide-minimum-size-for-print-fabric-and-outdoor" style={aStyle}>size guide</Link> explains the rule.</li>
+          </ul>
+        </section>
 
-      <h2>4. How a scanner reads the code</h2>
-      <p>
-        The scanner’s job is to transform a photograph of the code into data. First, it detects the positioning patterns to determine the orientation and scale. Once the grid is mapped, the scanner reads each module, translating black to 1 and white to 0. It then groups the bits into bytes, applies the error-correction decoding, and finally produces the original string or URL.
-      </p>
+        <section style={{ marginBottom: 40 }}>
+          <h2 style={h2Style}>Frequently Asked Questions</h2>
+          {FAQS.map((f) => (
+            <div key={f.q} style={cardStyle}>
+              <div style={{ fontSize: 14, fontWeight: 700, color: "#181c1e", marginBottom: 8 }}>{f.q}</div>
+              <div className="aeo-answer" style={{ fontSize: 14, color: "#4a5568", lineHeight: 1.65 }}>{f.a}</div>
+            </div>
+          ))}
+        </section>
 
-      <p>
-        Modern smartphone cameras can do this in a fraction of a second. They use built-in image processing to sharpen the photo, reduce glare, and correct perspective distortions. That’s why you can scan a QR code that’s been printed on a curved surface or photographed at an angle and still get the right result.
-      </p>
+        <div style={{ background: "linear-gradient(160deg,#08122a,#0c1e45)", borderRadius: 12, padding: "40px 28px", textAlign: "center", color: "#fff", marginBottom: 40 }}>
+          <h2 style={{ fontSize: "clamp(18px,3vw,26px)", fontWeight: 800, letterSpacing: "-0.02em", margin: "0 0 10px" }}>Make a QR code</h2>
+          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.7)", margin: "0 0 24px" }}>Free, no account. Dynamic URL and PDF codes do not expire.</p>
+          <Link href="/" style={{ display: "inline-block", padding: "13px 32px", background: "linear-gradient(135deg,#0058c3,#0070f3)", color: "#fff", borderRadius: 4, fontSize: 14, fontWeight: 700, textDecoration: "none" }}>Create a Free QR Code</Link>
+        </div>
 
-      <h2>5. Practical step-by-step: creating a QR code for your business</h2>
-      <p>
-        1️⃣ Choose what to store - a URL to your product page, a Wi-Fi password, or a vCard contact.  
-        2️⃣ Know the error-correction level. Level M is a safe middle ground for most printed flyers, and it is the level our generator uses.
-        3️⃣ Use a free QR generator - I recommend our <Link href="/blog/how-to-create-qr-code-free">how to create QR code free</Link> guide to choose the right size.  
-        4️⃣ Test the code on a phone before printing. Use the built-in scanner or an app from the App Store or Google Play.  
-        5️⃣ Print on a matte finish to avoid glare.  
-        6️⃣ Place the code in a visible spot - not hidden under a logo or watermark.  
-        7️⃣ Monitor usage - <Link href="/blog/qr-code-analytics-free">QR code analytics free</Link> gives you a quick dashboard of scans, devices, and location.
-      </p>
+        <div style={{ borderTop: "1px solid rgba(74,85,104,0.09)", paddingTop: 32 }}>
+          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#718096", marginBottom: 16 }}>RELATED ARTICLES</div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            <Link href="/blog/dynamic-vs-static-qr-codes" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>Dynamic vs Static QR Codes: How Each One Works</Link>
+            <Link href="/blog/qr-code-scan-test-logo-size-blur-contrast" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>What Breaks a QR Scan: Lab Results on Logos, Size and Blur</Link>
+            <Link href="/blog/qr-code-size-guide-minimum-size-for-print-fabric-and-outdoor" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>QR Code Size Guide</Link>
+          </div>
+        </div>
+      </div>
 
-      <p>
-        If you need a more advanced setup, like a URL you can change over time, you can make a URL or PDF code dynamic here for free - the printed code stays the same while you edit where it points.
-      </p>
+      <footer style={{ background: "#fff", borderTop: "1px solid rgba(74,85,104,0.09)", padding: "24px 20px" }}>
+        <div style={{ maxWidth: 760, margin: "0 auto", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 12, fontSize: 12, color: "#718096" }}>
+          <span>2026 Truly Free QR</span>
+          <div style={{ display: "flex", gap: 20 }}>
+            <Link href="/" style={{ color: "#718096", textDecoration: "none" }}>Generator</Link>
+            <Link href="/blog" style={{ color: "#718096", textDecoration: "none" }}>Blog</Link>
+            <Link href="/about" style={{ color: "#718096", textDecoration: "none" }}>About</Link>
+            <Link href="/privacy-policy" style={{ color: "#718096", textDecoration: "none" }}>Privacy</Link>
+          </div>
+        </div>
 
-      <h2>6. Common pitfalls and how to avoid them</h2>
-      <p>
-        • <strong>Too small</strong> - If the code is less than 25 millimetres on a side, most phones will struggle. Keep it large enough to scan comfortably.  
-        • <strong>Bad contrast</strong> - The background must be light and the modules dark. Avoid printing on patterns or uneven surfaces.  
-        • <strong>Overcrowding</strong> - Don’t cram too many codes onto a single page; each needs its own breathing space to avoid mis-reads.  
-        • <strong>Missing alignment</strong> - If you shift the code too far from the edges, the positioning patterns might be cut off. The standard calls for a quiet zone of about four modules of clear space on each side.
-      </p>
-
-      <h2>7. When QR codes become part of a larger workflow</h2>
-      <p>
-        In many marketing campaigns, QR codes act as a bridge between offline and online. A coffee shop might place a QR code on a table that leads to a feedback survey. The code’s data is a simple URL that redirects to a Google Form. You can use our <Link href="/blog/how-to-update-qr-code-without-reprinting">how to update QR code without reprinting</Link> guide to change the target URL without re-producing the printed asset - but again that requires a dynamic system, not a static code.
-      </p>
-
-      <p>
-        For event organizers, QR codes can be used for check-in. A QR code on each ticket encodes the attendee’s ID. The scanner reads the ID, verifies it against your database, and records attendance. If you’re planning an event, our <Link href="/blog/qr-code-generator-events-free">QR code generator events free</Link> guide walks through the options.
-      </p>
-
-      <h2>FAQ</h2>
-      <dl>
-        <dt>What is the minimum size for a QR code to be scanned correctly?</dt>
-        <dd>At least 25 millimetres on the shortest side is recommended for a typical code scanned at close range. Larger sizes improve reliability, especially outdoors.</dd>
-
-        <dt>Can I update a QR code after it has been printed?</dt>
-        <dd>Static QR codes cannot be changed without re-printing. Dynamic QR codes use a short link that can be edited, and this site lets you create dynamic URL and PDF codes for free so you can change the destination without re-printing.</dd>
-
-        <dt>What does a QR code actually store?</dt>
-        <dd>A QR code stores binary data encoded in a matrix of black and white squares. The data can be text, a URL, contact information, or any string that fits the chosen error-correcting level.</dd>
-
-        <dt>How does error correction work in QR codes?</dt>
-        <dd>QR codes have four levels of error correction (L, M, Q, H). Each level allows the code to be read even if a portion is damaged, at the cost of reduced storage capacity. For most uses, level M is a good balance.</dd>
-      </dl>
-
-      <AuthorBox />
-    </article>
+        <AuthorBox />
+      </footer>
+    </div>
   )
 }

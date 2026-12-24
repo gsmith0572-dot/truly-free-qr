@@ -1,6 +1,6 @@
 'use client'
-import { useState, useEffect, useRef, useCallback } from 'react'
-import QRCode from 'qrcode'
+import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
+import { CANVAS_SIZE, CANVAS_SCALE, drawQRDesign, qrDesignSVG, escapeWifi, escapeVCard, hardToScan } from '@/lib/qr/draw'
 import AdSlot from '@/components/ads/AdSlot'
 import Link from 'next/link'
 
@@ -14,10 +14,6 @@ const FRAMES = ['No Frame','Simple Border','Rounded','Scan Me']
 const BODY_TYPES = ['Square','Dots','Rounded','Extra Round']
 const EDGE_STYLES = ['Square','Round Out','Round In','Round Both','Circle','Diamond']
 
-// The preview is drawn in 220-unit coordinates on a canvas with a 5x backing store,
-// so the downloaded PNG is sharp enough to print instead of a 220 px thumbnail.
-const CANVAS_SIZE = 220
-const CANVAS_SCALE = 5
 const CANVAS_PX = CANVAS_SIZE * CANVAS_SCALE
 
 const inp = { width: '100%', background: '#fff', border: '1px solid rgba(74,85,104,0.15)', borderRadius: 4, padding: '10px 12px', fontFamily: 'Inter, system-ui, sans-serif', fontSize: 13, color: '#181c1e', outline: 'none', boxSizing: 'border-box' as const }
@@ -27,11 +23,12 @@ function buildQRContent(tab: string, fields: Record<string, string>): string {
   if (tab === 'URL') return fields.url || ''
   if (tab === 'WiFi') {
     if (!fields.ssid) return ''
-    return 'WIFI:T:' + (fields.security || 'WPA') + ';S:' + fields.ssid + ';P:' + (fields.password || '') + ';;'
+    return 'WIFI:T:' + (fields.security || 'WPA') + ';S:' + escapeWifi(fields.ssid) + ';P:' + (fields.security === 'nopass' ? '' : escapeWifi(fields.password || '')) + ';;'
   }
   if (tab === 'vCard') {
     if (!fields.firstName) return ''
-    return 'BEGIN:VCARD\nVERSION:3.0\nN:' + (fields.lastName||'') + ';' + fields.firstName + '\nFN:' + fields.firstName + ' ' + (fields.lastName||'') + '\nORG:' + (fields.company||'') + '\nTEL:' + (fields.phone||'') + '\nEMAIL:' + (fields.email||'') + '\nURL:' + (fields.website||'') + '\nADR:;;' + (fields.address||'') + ';;;;\nEND:VCARD'
+    const v = (key: string) => escapeVCard(fields[key] || '')
+    return 'BEGIN:VCARD\nVERSION:3.0\nN:' + v('lastName') + ';' + v('firstName') + ';;;\nFN:' + (v('firstName') + ' ' + v('lastName')).trim() + '\nORG:' + v('company') + '\nTEL:' + v('phone') + '\nEMAIL:' + v('email') + '\nURL:' + (fields.website||'') + '\nADR:;;' + v('address') + ';;;;\nEND:VCARD'
   }
   if (tab === 'Email') {
     if (!fields.emailTo) return ''
@@ -40,178 +37,6 @@ function buildQRContent(tab: string, fields: Record<string, string>): string {
   if (tab === 'Text') return fields.text || ''
   if (tab === 'PDF') return fields.pdfUrl || ''
   return ''
-}
-
-function arcRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
-  ctx.beginPath()
-  ctx.moveTo(x + r, y)
-  ctx.lineTo(x + w - r, y)
-  ctx.arcTo(x + w, y, x + w, y + r, r)
-  ctx.lineTo(x + w, y + h - r)
-  ctx.arcTo(x + w, y + h, x + w - r, y + h, r)
-  ctx.lineTo(x + r, y + h)
-  ctx.arcTo(x, y + h, x, y + h - r, r)
-  ctx.lineTo(x, y + r)
-  ctx.arcTo(x, y, x + r, y, r)
-  ctx.closePath()
-  ctx.fill()
-}
-
-function drawModuleShape(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, shape: string, color: string) {
-  ctx.fillStyle = color
-  const r = size / 2
-  const cx = x + r
-  const cy = y + r
-  const pad = 0.6
-  switch (shape) {
-    case 'Dots':
-      ctx.beginPath()
-      ctx.arc(cx, cy, r * 0.8, 0, Math.PI * 2)
-      ctx.fill()
-      break
-    case 'Rounded':
-      arcRect(ctx, x + pad, y + pad, size - pad * 2, size - pad * 2, size * 0.3)
-      break
-    case 'Extra Round':
-      arcRect(ctx, x + pad, y + pad, size - pad * 2, size - pad * 2, size * 0.48)
-      break
-    default:
-      ctx.fillRect(x + pad, y + pad, size - pad * 2, size - pad * 2)
-  }
-}
-
-function drawFinderPattern(ctx: CanvasRenderingContext2D, x: number, y: number, cellSize: number, edgeStyle: string, color: string, bg: string) {
-  const outer = cellSize * 7
-  const inner = cellSize * 3
-  const mid = (outer - inner) / 2
-
-  function squareRing() {
-    ctx.fillStyle = color
-    ctx.fillRect(x, y, outer, outer)
-    ctx.fillStyle = bg
-    ctx.fillRect(x + cellSize, y + cellSize, outer - cellSize * 2, outer - cellSize * 2)
-    ctx.fillStyle = color
-    ctx.fillRect(x + mid, y + mid, inner, inner)
-  }
-
-  function roundOutRing() {
-    const ro = outer / 2
-    ctx.fillStyle = color
-    arcRect(ctx, x, y, outer, outer, ro * 0.45)
-    ctx.fillStyle = bg
-    arcRect(ctx, x + cellSize, y + cellSize, outer - cellSize * 2, outer - cellSize * 2, ro * 0.28)
-    ctx.fillStyle = color
-    ctx.fillRect(x + mid, y + mid, inner, inner)
-  }
-
-  function roundInRing() {
-    ctx.fillStyle = color
-    ctx.fillRect(x, y, outer, outer)
-    ctx.fillStyle = bg
-    ctx.fillRect(x + cellSize, y + cellSize, outer - cellSize * 2, outer - cellSize * 2)
-    ctx.fillStyle = color
-    const ri = inner / 2
-    arcRect(ctx, x + mid, y + mid, inner, inner, ri * 0.5)
-  }
-
-  function roundBothRing() {
-    const ro = outer / 2
-    const ri = inner / 2
-    ctx.fillStyle = color
-    arcRect(ctx, x, y, outer, outer, ro * 0.45)
-    ctx.fillStyle = bg
-    arcRect(ctx, x + cellSize, y + cellSize, outer - cellSize * 2, outer - cellSize * 2, ro * 0.28)
-    ctx.fillStyle = color
-    arcRect(ctx, x + mid, y + mid, inner, inner, ri * 0.5)
-  }
-
-  function circleRing() {
-    const cx = x + outer / 2
-    const cy = y + outer / 2
-    ctx.fillStyle = color
-    ctx.beginPath()
-    ctx.arc(cx, cy, outer / 2, 0, Math.PI * 2)
-    ctx.fill()
-    ctx.fillStyle = bg
-    ctx.beginPath()
-    ctx.arc(cx, cy, outer / 2 - cellSize, 0, Math.PI * 2)
-    ctx.fill()
-    ctx.fillStyle = color
-    ctx.beginPath()
-    ctx.arc(cx, cy, inner / 2, 0, Math.PI * 2)
-    ctx.fill()
-  }
-
-  function diamondRing() {
-    const cx = x + outer / 2
-    const cy = y + outer / 2
-    ctx.fillStyle = color
-    ctx.beginPath()
-    ctx.moveTo(cx, y)
-    ctx.lineTo(x + outer, cy)
-    ctx.lineTo(cx, y + outer)
-    ctx.lineTo(x, cy)
-    ctx.closePath()
-    ctx.fill()
-    ctx.fillStyle = bg
-    ctx.beginPath()
-    ctx.moveTo(cx, y + cellSize * 1.4)
-    ctx.lineTo(x + outer - cellSize * 1.4, cy)
-    ctx.lineTo(cx, y + outer - cellSize * 1.4)
-    ctx.lineTo(x + cellSize * 1.4, cy)
-    ctx.closePath()
-    ctx.fill()
-    ctx.fillStyle = color
-    ctx.beginPath()
-    ctx.moveTo(cx, y + mid)
-    ctx.lineTo(x + mid + inner, cy)
-    ctx.lineTo(cx, y + mid + inner)
-    ctx.lineTo(x + mid, cy)
-    ctx.closePath()
-    ctx.fill()
-  }
-
-  switch (edgeStyle) {
-    case 'Round Out': roundOutRing(); break
-    case 'Round In': roundInRing(); break
-    case 'Round Both': roundBothRing(); break
-    case 'Circle': circleRing(); break
-    case 'Diamond': diamondRing(); break
-    default: squareRing()
-  }
-}
-
-function drawFrame(ctx: CanvasRenderingContext2D, frame: string, size: number, qrColor: string) {
-  if (frame === 'No Frame') return
-  if (frame === 'Simple Border') {
-    ctx.strokeStyle = qrColor
-    ctx.lineWidth = 3
-    ctx.strokeRect(3, 3, size - 6, size - 6)
-  }
-  if (frame === 'Rounded') {
-    ctx.strokeStyle = qrColor
-    ctx.lineWidth = 3
-    ctx.beginPath()
-    ctx.roundRect(3, 3, size - 6, size - 6, 16)
-    ctx.stroke()
-  }
-  if (frame === 'Scan Me') {
-    ctx.strokeStyle = qrColor
-    ctx.lineWidth = 3
-    ctx.beginPath()
-    ctx.roundRect(3, 3, size - 6, size - 6, 12)
-    ctx.stroke()
-    const labelH = 28
-    ctx.fillStyle = qrColor
-    ctx.beginPath()
-    ctx.roundRect(3, size - labelH - 3, size - 6, labelH, [0, 0, 12, 12])
-    ctx.fill()
-    ctx.fillStyle = '#ffffff'
-    ctx.font = 'bold 13px Inter, system-ui, sans-serif'
-    ctx.textAlign = 'center'
-    ctx.textBaseline = 'middle'
-    ctx.fillText('SCAN ME', size / 2, size - labelH / 2 - 3)
-  }
 }
 
 interface TabFormProps {
@@ -310,6 +135,7 @@ interface PreviewPanelProps {
   qrContent: string
   shortId: string
   saving: boolean
+  lowContrast: boolean
   saveError: string
   dynamicSupported: boolean
   onSave: () => void
@@ -317,7 +143,7 @@ interface PreviewPanelProps {
   onDownloadSVG: () => void
 }
 
-function PreviewPanel({ canvasRef, qrContent, shortId, saving, saveError, dynamicSupported, onSave, onDownloadPNG, onDownloadSVG }: PreviewPanelProps) {
+function PreviewPanel({ canvasRef, qrContent, shortId, saving, saveError, lowContrast, dynamicSupported, onSave, onDownloadPNG, onDownloadSVG }: PreviewPanelProps) {
   return (
     <div style={{background:'#fff',borderRadius:8,padding:16,display:'flex',flexDirection:'column',alignItems:'center',gap:12,boxShadow:'0px 8px 24px rgba(24,28,30,0.06)'}}>
       <canvas ref={canvasRef} width={CANVAS_PX} height={CANVAS_PX} style={{width:'100%',maxWidth:CANVAS_SIZE,height:'auto',borderRadius:8}} />
@@ -332,11 +158,15 @@ function PreviewPanel({ canvasRef, qrContent, shortId, saving, saveError, dynami
       {saveError && (
         <div role="alert" style={{fontSize:12,color:'#c53030',textAlign:'center',lineHeight:1.5}}>{saveError}</div>
       )}
+      {lowContrast && (
+        <div role="alert" style={{fontSize:12,color:'#c53030',textAlign:'center',lineHeight:1.5}}>These colors may not scan. Use a dark code on a light background.</div>
+      )}
       <button onClick={onDownloadPNG} disabled={qrContent.length < 3} style={{width:'100%',background:qrContent.length>2?'linear-gradient(135deg,#0058c3,#0070f3)':'#e5e9eb',color:qrContent.length>2?'#fff':'#a0aec0',border:'none',borderRadius:4,padding:'12px',fontFamily:'inherit',fontSize:14,fontWeight:700,cursor:qrContent.length>2?'pointer':'not-allowed',display:'flex',alignItems:'center',justifyContent:'center',gap:8}}>Download PNG</button>
       <div style={{display:'grid',gridTemplateColumns:'1fr',gap:8,width:'100%'}}>
         <button onClick={onDownloadSVG} style={{background:'#f1f4f6',border:'1px solid rgba(74,85,104,0.15)',borderRadius:4,padding:'9px',fontFamily:'inherit',fontSize:11,fontWeight:600,color:'#4a5568',cursor:'pointer'}}>SVG Vector</button>
       </div>
       <div style={{fontSize:10,color:'#718096',textAlign:'center'}}>PNG 1100 x 1100 px, or SVG for any print size</div>
+      {qrContent.length > 2 && dynamicSupported && !shortId && <div style={{fontSize:11,color:'#718096',textAlign:'center',lineHeight:1.5}}>Want to change the link after printing? Click Make Dynamic before you download.</div>}
     </div>
   )
 }
@@ -359,6 +189,7 @@ export default function QRGenerator() {
   const [activeFrame, setActiveFrame] = useState('No Frame')
   const [activeBody, setActiveBody] = useState('Square')
   const [activeEdge, setActiveEdge] = useState('Square')
+  const [logo, setLogo] = useState<HTMLImageElement | null>(null)
   const [pdfUploading, setPdfUploading] = useState(false)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const qrContent = buildQRContent(activeTab, fields)
@@ -379,6 +210,8 @@ export default function QRGenerator() {
     const codes = localStorage.getItem('tfqr_codes')
     if (codes) { try { setQrCount(JSON.parse(codes).length) } catch {} }
   }, [])
+
+  const design = useMemo(() => ({ color: qrColor, background: bgColor, frame: activeFrame, body: activeBody, edge: activeEdge, logo }), [qrColor, bgColor, activeFrame, activeBody, activeEdge, logo])
 
   const drawQR = useCallback(() => {
     const canvas = canvasRef.current
@@ -401,51 +234,18 @@ export default function QRGenerator() {
     }
 
     try {
-      const qrMatrix = QRCode.create(qrEncoded, { errorCorrectionLevel: 'M' })
-      const modules = qrMatrix.modules
-      const count = modules.size
-      const margin = activeFrame === 'No Frame' ? 10 : 14
-      const cellSize = (CANVAS_SIZE - margin * 2) / count
-
-      ctx.fillStyle = bgColor
-      ctx.fillRect(0, 0, CANVAS_SIZE, CANVAS_SIZE)
-
-      const finderPositions = [
-        { row: 0, col: 0 },
-        { row: 0, col: count - 7 },
-        { row: count - 7, col: 0 },
-      ]
-
-      function isFinder(row: number, col: number) {
-        return finderPositions.some(fp =>
-          row >= fp.row && row < fp.row + 7 && col >= fp.col && col < fp.col + 7
-        )
-      }
-
-      for (let row = 0; row < count; row++) {
-        for (let col = 0; col < count; col++) {
-          if (isFinder(row, col)) continue
-          if (modules.get(row, col)) {
-            const x = margin + col * cellSize
-            const y = margin + row * cellSize
-            drawModuleShape(ctx, x, y, cellSize, activeBody, qrColor)
-          }
-        }
-      }
-
-      finderPositions.forEach(fp => {
-        const fx = margin + fp.col * cellSize
-        const fy = margin + fp.row * cellSize
-        drawFinderPattern(ctx, fx, fy, cellSize, activeEdge, qrColor, bgColor)
-      })
-
-      drawFrame(ctx, activeFrame, CANVAS_SIZE, qrColor)
+      drawQRDesign(ctx, qrEncoded, design)
     } catch {
-      QRCode.toCanvas(canvas, qrEncoded, { width: CANVAS_PX, margin: 2, color: { dark: qrColor, light: bgColor } }).catch(() => {})
+      ctx.fillStyle = '#c53030'
+      ctx.font = '12px system-ui'
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'alphabetic'
+      ctx.fillText('Too much text for one QR code', CANVAS_SIZE / 2, CANVAS_SIZE / 2)
     }
-  }, [qrContent, qrEncoded, qrColor, bgColor, activeFrame, activeBody, activeEdge])
+  }, [qrContent, qrEncoded, design])
 
-  useEffect(() => { drawQR() }, [drawQR])
+  // isMobile: crossing the breakpoint mounts a new, empty canvas
+  useEffect(() => { drawQR() }, [drawQR, isMobile])
 
   const setField = useCallback((key: string, value: string) => {
     setFields(prev => ({ ...prev, [key]: value }))
@@ -486,6 +286,7 @@ export default function QRGenerator() {
 
   async function downloadPNG() {
     if (!canvasRef.current || !qrContent) return
+    try { drawQRDesign(document.createElement('canvas').getContext('2d')!, qrEncoded, design) } catch { setSaveError('Too much text for one QR code. Shorten it and try again.'); return }
     const link = document.createElement('a')
     link.download = 'trulyfreeqr.png'
     link.href = canvasRef.current.toDataURL('image/png')
@@ -494,7 +295,8 @@ export default function QRGenerator() {
 
   async function downloadSVG() {
     if (!qrContent) return
-    const svg = await QRCode.toString(qrEncoded, { type:'svg', color:{ dark:qrColor, light:bgColor } })
+    try { drawQRDesign(document.createElement('canvas').getContext('2d')!, qrEncoded, design) } catch { setSaveError('Too much text for one QR code. Shorten it and try again.'); return }
+    const svg = qrDesignSVG(qrEncoded, design)
     const blob = new Blob([svg], { type:'image/svg+xml' })
     const link = document.createElement('a')
     link.download = 'trulyfreeqr.svg'
@@ -504,19 +306,12 @@ export default function QRGenerator() {
 
   function handleLogoUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const f = e.target.files?.[0]
-    if (!f || !canvasRef.current || qrContent.length < 3) return
+    e.target.value = ''
+    if (!f) return
     const reader = new FileReader()
     reader.onload = ev => {
       const img = new Image()
-      img.onload = () => {
-        const ctx = canvasRef.current!.getContext('2d')
-        if (!ctx) return
-        ctx.setTransform(CANVAS_SCALE, 0, 0, CANVAS_SCALE, 0, 0)
-        const s = 44, x = (CANVAS_SIZE - s) / 2, y = (CANVAS_SIZE - s) / 2
-        ctx.fillStyle = bgColor
-        ctx.fillRect(x - 3, y - 3, s + 6, s + 6)
-        ctx.drawImage(img, x, y, s, s)
-      }
+      img.onload = () => setLogo(img)
       img.src = ev.target?.result as string
     }
     reader.readAsDataURL(f)
@@ -606,6 +401,7 @@ export default function QRGenerator() {
                     <div style={{fontSize:11,color:'#718096'}}>Click to upload PNG SVG or JPG</div>
                     <div style={{fontSize:10,color:'#a0aec0',marginTop:4}}>Logo appears centered on QR code</div>
                   </label>
+                  {logo && <button onClick={()=>setLogo(null)} style={{marginTop:8,background:'none',border:'none',padding:0,fontFamily:'inherit',fontSize:11,fontWeight:600,color:'#0058c3',cursor:'pointer'}}>Remove logo</button>}
                 </div>
               )}
               {activeTool==='Shapes' && (
@@ -628,10 +424,11 @@ export default function QRGenerator() {
           )}
           <div className="tab-scroll" style={{display:'flex',borderBottom:'1px solid rgba(74,85,104,0.15)',marginBottom:16}}>
             {TABS.map(tab=>(
-              <button key={tab} onClick={()=>{setActiveTab(tab);setShortId('');setRedirectUrl('');setSaveError('')}} style={{padding:'10px 16px',fontSize:13,fontWeight:500,color:tab===activeTab?'#0058c3':'#718096',border:'none',background:'none',cursor:'pointer',borderBottom:tab===activeTab?'2px solid #0058c3':'2px solid transparent',whiteSpace:'nowrap',flexShrink:0}}>{tab}</button>
+              <button key={tab} disabled={saving} onClick={()=>{setActiveTab(tab);setShortId('');setRedirectUrl('');setSaveError('')}} style={{padding:'10px 16px',fontSize:13,fontWeight:500,color:tab===activeTab?'#0058c3':'#718096',border:'none',background:'none',cursor:'pointer',borderBottom:tab===activeTab?'2px solid #0058c3':'2px solid transparent',whiteSpace:'nowrap',flexShrink:0}}>{tab}</button>
             ))}
           </div>
-          <TabForm activeTab={activeTab} fields={fields} setField={setField} pdfUploading={pdfUploading} onPDFUpload={handlePDFUpload} />
+          {/* Locked while saving: an edit mid-request would pair the new form with the old destination */}
+          <fieldset disabled={saving} style={{border:0,padding:0,margin:0,minWidth:0}}><TabForm activeTab={activeTab} fields={fields} setField={setField} pdfUploading={pdfUploading} onPDFUpload={handlePDFUpload} /></fieldset>
           <div style={{marginTop:12,marginBottom:12}}>
             <div style={{display:'inline-flex',alignItems:'center',gap:4,background:'rgba(0,88,195,0.08)',color:'#0058c3',padding:'4px 10px',borderRadius:2,fontSize:10,fontWeight:700}}>SAFE-SCAN LINK CHECKS ON DYNAMIC CODES</div>
           </div>
@@ -651,7 +448,7 @@ export default function QRGenerator() {
               </select>
             </div>
           </div>
-          {isMobile && <div style={{marginBottom:12}}><PreviewPanel canvasRef={canvasRef} qrContent={qrContent} shortId={shortId} saving={saving} saveError={saveError} dynamicSupported={dynamicSupported} onSave={saveQR} onDownloadPNG={downloadPNG} onDownloadSVG={downloadSVG} /></div>}
+          {isMobile && <div style={{marginBottom:12}}><PreviewPanel canvasRef={canvasRef} qrContent={qrContent} shortId={shortId} saving={saving} saveError={saveError} lowContrast={hardToScan(qrColor, bgColor)} dynamicSupported={dynamicSupported} onSave={saveQR} onDownloadPNG={downloadPNG} onDownloadSVG={downloadSVG} /></div>}
           {shortId && (
             <div style={{background:'rgba(0,88,195,0.06)',border:'1px solid rgba(0,88,195,0.2)',borderRadius:8,padding:'12px 14px',marginBottom:12}}>
               <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:8,flexWrap:'wrap',marginBottom:10}}>
@@ -724,7 +521,7 @@ export default function QRGenerator() {
             </div>
           </div>
         </div>
-        {!isMobile && <aside style={{paddingLeft:12}}><PreviewPanel canvasRef={canvasRef} qrContent={qrContent} shortId={shortId} saving={saving} saveError={saveError} dynamicSupported={dynamicSupported} onSave={saveQR} onDownloadPNG={downloadPNG} onDownloadSVG={downloadSVG} /></aside>}
+        {!isMobile && <aside style={{paddingLeft:12}}><PreviewPanel canvasRef={canvasRef} qrContent={qrContent} shortId={shortId} saving={saving} saveError={saveError} lowContrast={hardToScan(qrColor, bgColor)} dynamicSupported={dynamicSupported} onSave={saveQR} onDownloadPNG={downloadPNG} onDownloadSVG={downloadSVG} /></aside>}
       </div>
     </div>
   )

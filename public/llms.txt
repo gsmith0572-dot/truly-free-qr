@@ -1,5 +1,5 @@
 # Truly Free QR — Free QR Code Generator
-> Free QR code generator with no signup, no watermark, no scan limits. Static and dynamic QR codes for URLs, WiFi, and vCards.
+> Free QR code generator with no signup and no watermark. Static and dynamic QR codes for URLs, WiFi, and vCards.
 
 Truly Free QR makes static and dynamic QR codes free, with no account, email or subscription.
 - Editable without an account: paste a link, click Make Dynamic (Free), print it, and change the link later in My QR Codes (same browser, same device). If that browser data is lost, the code keeps working but cannot be edited.
@@ -11,50 +11,39 @@ Facts page: https://trulyfreeqr.com/about#facts
 ## Pages
 https://trulyfreeqr.com/ — Homepage: free QR code generator, no signup required
 https://trulyfreeqr.com/dynamic-qr-code-generator — How to make an editable QR code without an account, and what to know first
-https://trulyfreeqr.com/permanent-qr-code-free — Permanent free QR codes that never expire, no trial or credit card
-https://trulyfreeqr.com/qr-code-no-subscription — QR code generator with no recurring subscription required
 https://trulyfreeqr.com/qr-code-generator-without-login — Generate and download QR codes with no account or email
 https://trulyfreeqr.com/wifi-qr-code-generator — QR codes that connect devices to WiFi networks
 https://trulyfreeqr.com/vcard-qr-code-generator — QR codes containing digital business cards
 https://trulyfreeqr.com/qr-code-for-restaurants — Contactless menu QR codes for restaurants, editable without reprinting
 https://trulyfreeqr.com/google-review-qr-code — QR code that opens a business's Google review form: how to get the link, Google's own QR vs a dynamic one
 https://trulyfreeqr.com/qr-code-for-real-estate — QR codes for property listings, virtual tours, and open house signage
-https://trulyfreeqr.com/safe-qr-code-generator — QR generator with Safe-Scan destination preview to prevent phishing
+https://trulyfreeqr.com/safe-qr-code-generator — QR generator with Safe-Scan link checks when a dynamic code is created or edited
 https://trulyfreeqr.com/about — About Truly Free QR and Klickify Agency
 https://trulyfreeqr.com/contact — Contact page for support and feedback
 
 ## Blog
-https://trulyfreeqr.com/blog/best-free-qr-code-generator — Comparison of free QR generators offering true dynamic codes with no expiration or hidden fees
-https://trulyfreeqr.com/blog/codigo-qr-menu-restaurante — Cómo crear un código QR gratis para el menú de un restaurante, sin suscripción ni caducidad
-https://trulyfreeqr.com/blog/dynamic-vs-static-qr-codes — Technical comparison of dynamic vs static QR codes, architecture, and pricing
-https://trulyfreeqr.com/blog/free-dynamic-qr-code-generator-no-expiration — Why most dynamic QR generators expire after a 14-day trial, and how Truly Free QR does not
-https://trulyfreeqr.com/blog/generador-codigos-qr-gratis — Crea códigos QR dinámicos gratis para siempre, sin cuenta ni suscripción
-https://trulyfreeqr.com/blog/how-coca-cola-uses-qr-codes — Breakdown of Coca-Cola's QR code campaigns and packaging activations
-https://trulyfreeqr.com/blog/how-mcdonalds-uses-qr-codes — How McDonald's deploys QR codes across packaging, in-store, and marketing
-https://trulyfreeqr.com/blog/how-nike-uses-qr-codes — Nike's QR code strategy across retail, packaging, and product information
-https://trulyfreeqr.com/blog/how-starbucks-uses-qr-codes — Starbucks' QR code use for mobile payments, rewards, and digital gifting
-https://trulyfreeqr.com/blog/how-to-create-qr-code-free — How to create a QR code for free in under 60 seconds, no account needed
-https://trulyfreeqr.com/blog/how-to-update-qr-code-without-reprinting — How dynamic QR codes let you change the destination without changing the printed code
-https://trulyfreeqr.com/blog/qr-code-alternatives-bitly-free — Real alternatives to Bitly QR (free plan: 2 QR codes a month), ranked honestly
-https://trulyfreeqr.com/blog/qr-code-analytics-free — Free QR code scan analytics included with every dynamic code
-https://trulyfreeqr.com/blog/qr-code-business-card-free — Why dynamic QR codes are the right choice for business cards
-https://trulyfreeqr.com/blog/qr-code-generator-events-free — Running an event's QR code infrastructure for free
-https://trulyfreeqr.com/blog/qr-code-industry-usage — QR code adoption and use cases by industry in 2026
-https://trulyfreeqr.com/blog/qr-code-market-size — QR code market size, valuation, and growth projections for 2026-2031
-https://trulyfreeqr.com/blog/qr-code-phishing-protection — Technical breakdown of QR phishing (quishing) attack vectors and defenses
-https://trulyfreeqr.com/blog/qr-code-product-packaging-free — Why dynamic QR codes are the only safe choice for product packaging
-https://trulyfreeqr.com/blog/qr-code-real-estate-flyer-free — Using dynamic QR codes on real estate flyers so listings never go stale
-https://trulyfreeqr.com/blog/qr-code-restaurant-menu-free — Setting up a restaurant menu QR code that works forever
-https://trulyfreeqr.com/blog/qr-code-statistics — QR code statistics for 2026: market size, scan volume, and adoption data
-https://trulyfreeqr.com/blog/qr-code-scan-test-logo-size-blur-contrast — Decoder test results: how big a logo can be, the smallest readable size, and what blur and contrast do
-https://trulyfreeqr.com/blog/qr-code-stopped-working — Why QR codes stop working after a free trial ends, and how to avoid it
-https://trulyfreeqr.com/blog/qr-code-wifi-password-free — Creating a QR code that encodes a WiFi network name and password
-https://trulyfreeqr.com/blog/why-do-qr-codes-expire — Why QR codes only "expire" when the hosting platform deactivates the redirect
-https://trulyfreeqr.com/blog/how-qr-codes-work-the-technical-explanation-for-nonengineers — How QR codes work: the technical explanation for non-engineers
-https://trulyfreeqr.com/blog/qr-code-design-principles-colors-logos-and-what-affects-scan — QR code design principles: colors, logos, and what affects scan rates
-https://trulyfreeqr.com/blog/qr-code-for-churches-nonprofits — Free QR Code for Churches and Nonprofits (Never Expires)
-https://trulyfreeqr.com/blog/qr-code-printing-tips-what-printers-get-right-and-wrong — QR code printing tips: what printers get right and wrong
-https://trulyfreeqr.com/blog/qr-code-size-guide-minimum-size-for-print-fabric-and-outdoor — QR Code Size Guide: Minimum Size for Print, Fabric, and Outdoor Signage
-https://trulyfreeqr.com/blog/qr-codes-for-accountants-and-financial-advisors — QR Codes for Accountants and Financial Advisors
-https://trulyfreeqr.com/blog/qr-codes-for-home-services-plumbers-electricians-and-contrac — QR codes for home services: plumbers, electricians, and contractors
-https://trulyfreeqr.com/blog/qr-codes-for-insurance-agents-and-brokers — QR Codes for Insurance Agents and Brokers
+https://trulyfreeqr.com/blog/dynamic-vs-static-qr-codes — Dynamic vs Static QR Codes: How Each One Works: A static QR code holds your data; a dynamic one holds a short link that redirects. What that means for editing, scan counts, code density and reliability.
+https://trulyfreeqr.com/blog/how-to-update-qr-code-without-reprinting — How to Update a QR Code Without Reprinting: A dynamic QR code holds a short link that redirects to your destination, so you can change where it goes without reprinting. The exact flow, and how to check what a printed code really contains.
+https://trulyfreeqr.com/blog/free-dynamic-qr-code-generator-no-expiration — How to Make a Free Dynamic QR Code That Does Not Expire: Make a free QR code step by step: paste the link, design it, make it dynamic, then download PNG or SVG. No account, and the code does not expire.
+https://trulyfreeqr.com/blog/qr-code-stopped-working — Why Your QR Code Stopped Working, and How to Fix It: Find out why a QR code stopped working: a damaged print, a dead page, or a dynamic link that was turned off. How to check each one and what to do.
+https://trulyfreeqr.com/blog/qr-code-scan-test-logo-size-blur-contrast — What Breaks a QR Scan: Test Results on Logos, Size and Blur: We generated 480 QR codes and ran more than 20,000 decode tests: how big a logo can be, the smallest readable size, and what blur and contrast do.
+https://trulyfreeqr.com/blog/best-free-qr-code-generator — Best Free QR Code Generator 2026: 5 Tools Compared: Five free QR code generators compared on what matters before you print: static or dynamic, account needed, editing after printing, and download formats.
+https://trulyfreeqr.com/blog/qr-code-phishing-protection — QR Code Phishing (Quishing): How It Works and What to Check: What quishing is, what the APWG figures do and do not show, how to check a code before you open it, and what a link check cannot catch.
+https://trulyfreeqr.com/blog/how-starbucks-uses-qr-codes — How Starbucks Uses QR Codes: App Payments and Rewards: What the code in the Starbucks app does, whether Starbucks calls it a QR code or a barcode, how many members it has, and what a small shop can copy.
+https://trulyfreeqr.com/blog/how-brands-use-qr-codes — How Big Brands Use QR Codes: What Is Confirmed: Coca-Cola, McDonald's, Nike and Starbucks: the QR code uses we could confirm in the companies' own words, and the popular claims we could not.
+https://trulyfreeqr.com/blog/qr-code-restaurant-menu-free — Free QR Code for a Restaurant Menu, No Watermark: Make a free menu QR code with no watermark and no account. When a static code is enough, when to use a dynamic one, and how to update a PDF menu.
+https://trulyfreeqr.com/blog/qr-code-business-card-free — QR Code for Business Cards: vCard or Link? (Free): Put a free QR code on your business card. When to use a vCard that saves your contact, when to use an editable link, what size to print, and how to test it.
+https://trulyfreeqr.com/blog/qr-code-product-packaging-free — QR Code for Product Packaging: Free and Editable: How to choose the link, size and type of QR code for packaging, and why it does not replace the barcode used at checkout.
+https://trulyfreeqr.com/blog/qr-code-real-estate-flyer-free — QR Code for Real Estate Flyers: Free and Editable: Make a free QR code for a listing flyer or yard sign, change the link when the home sells, and print it at a size people can scan.
+https://trulyfreeqr.com/blog/qr-code-generator-events-free — Free QR Code Generator for Events: What to Make and How: Which event QR codes should be static and which should be dynamic, how big to print them, and how to change a link on the day. Free, no account.
+https://trulyfreeqr.com/blog/qr-code-wifi-password-free — QR Code for a WiFi Password: Free, Made in Your Browser: Make a free WiFi QR code. The password stays in your browser, no account needed. How it works, what to select and what to do if it does not connect.
+https://trulyfreeqr.com/blog/qr-code-analytics-free — Free QR Code Analytics: What You Can and Cannot Measure: See total and unique scans, mobile share, countries and the last 24 hours for free on dynamic QR codes. What the numbers mean and how to compare two flyers.
+https://trulyfreeqr.com/blog/qr-code-alternatives-bitly-free — Free Alternatives to Bitly for QR Codes: Bitly's free plan includes 2 QR codes a month and no destination changes. Which free tools do more, when Bitly is still the better choice, and how to switch.
+https://trulyfreeqr.com/blog/qr-code-statistics — QR Code Statistics for 2026: Only Numbers With a Source: QR code figures we could trace to a named survey, report or regulator: use in the U.S., restaurant menus, India, retail barcodes and phishing.
+https://trulyfreeqr.com/blog/qr-codes-for-home-services-plumbers-electricians-and-contrac — QR Codes for Plumbers, Electricians and Contractors: Which QR codes help a home service business, where to put them, how big to print them, and when Google's own review code is enough.
+https://trulyfreeqr.com/blog/qr-code-size-guide-minimum-size-for-print-fabric-and-outdoor — QR Code Size Guide: Minimum Size for Print, Fabric, and Outdoor Signage: How big should a QR code be? The 2 cm minimum, the 10:1 distance rule, why a long URL needs a bigger code, and how to print and proof it.
+https://trulyfreeqr.com/blog/qr-code-for-churches-nonprofits — Free QR Codes for Churches and Nonprofits: Free QR codes for giving pages, bulletins, sign-ups and livestreams. When one printed code can serve every week, who can edit it, and how to protect donors.
+https://trulyfreeqr.com/blog/codigo-qr-menu-restaurante — Código QR para el Menú de un Restaurante, Gratis: Cómo crear gratis el código QR del menú de tu restaurante, cuándo basta uno estático, cómo cambiar la carta sin reimprimir y a qué tamaño imprimirlo.
+https://trulyfreeqr.com/blog/generador-codigos-qr-gratis — Generador de Códigos QR Gratis: Comparativa y Pasos: Qué generador de códigos QR gratis elegir según lo que necesitas: códigos estáticos o dinámicos, con o sin cuenta, y cómo crear el tuyo paso a paso.
+https://trulyfreeqr.com/blog/how-qr-codes-work-the-technical-explanation-for-nonengineers — How QR Codes Work: A Plain Explanation: How a QR code stores a link as black and white squares, how a phone reads it at an angle, and why it still works when part of it is dirty. No engineering needed.
+https://trulyfreeqr.com/blog/qr-code-design-principles-colors-logos-and-what-affects-scan — QR Code Design: Colors, Logos and What Affects Scanning: How to style a QR code without breaking it: which colors work, how big a logo can be, how much margin to leave, and how to test the final print.
