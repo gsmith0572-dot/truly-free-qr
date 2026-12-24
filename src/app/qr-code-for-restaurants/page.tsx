@@ -90,17 +90,15 @@ export default function RestaurantQRPage() {
 
         <div style={{ background: '#f1f4f6', borderRadius: 8, padding: 32, marginBottom: 32 }}>
           <h2 style={{ fontSize: 20, fontWeight: 700, color: '#181c1e', letterSpacing: '-0.02em', margin: '0 0 20px' }}>Truly Free QR vs. The Competition</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 1, background: 'rgba(74,85,104,0.1)', borderRadius: 6, overflow: 'hidden' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr)', gap: 1, background: 'rgba(74,85,104,0.1)', borderRadius: 6, overflow: 'hidden' }}>
             {[
               ['Feature', 'Truly Free QR', 'Paid Competitors'],
-              ['Dynamic QR Codes', '✓ Free Forever', '14-day trial only'],
-              ['Expiration', 'Never', 'Expires without payment'],
-              ['Annual Cost', '$0.00', '$111 – $180/year'],
-              ['Account Required', 'No', 'Mandatory'],
-              ['Scan Analytics', '✓ Included Free', 'Paid plans only'],
-              ['SVG Export', '✓ Free', 'Premium tier'],
-              ['Link checks (Safe-Scan)', '✓ Built-in', 'Varies by service'],
-              ['Menu Updates', 'Unlimited, Free', 'Subscription required'],
+              ['Dynamic QR Codes', '✓ Free', 'Often a 14-day trial'],
+              ['Expiration', 'Never', 'Often after the trial'],
+              ['Annual Cost', '$0', 'Often $111–$180/year'],
+              ['Account Required', 'No', 'Often required'],
+              ['Scan Analytics', '✓ Included', 'Often a paid feature'],
+              ['Menu Updates', '✓ Free', 'Often a paid feature'],
             ].map(([feat, ours, theirs], i) => (
               <div key={i} style={{ display: 'contents' }}>
                 <div style={{ background: i === 0 ? '#181c1e' : '#fff', padding: '10px 14px', fontSize: i === 0 ? 11 : 13, fontWeight: i === 0 ? 700 : 500, color: i === 0 ? '#fff' : '#181c1e', letterSpacing: i === 0 ? '0.06em' : 0 }}>{feat}</div>

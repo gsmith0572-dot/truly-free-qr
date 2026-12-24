@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Permanent Free QR Code — Never Expires, No Credit Card',
-    description: 'Stop losing money to QR codes that expire. Truly Free QR guarantees permanent codes at zero cost — forever.',
+    description: 'Stop losing money to QR codes that expire. Truly Free QR makes free codes that do not expire.',
     url: 'https://trulyfreeqr.com/permanent-qr-code-free',
     siteName: 'Truly Free QR',
     type: 'website',

@@ -46,7 +46,7 @@ const schema = {
         {
           '@type': 'Question',
           name: 'Do real estate QR codes expire after 14 days?',
-          acceptedAnswer: { '@type': 'Answer', text: 'On most QR generators, yes — dynamic codes expire after a 14-day free trial unless a subscription is purchased. This is a serious problem for real estate signs that stay in the ground for months. Truly Free QR guarantees permanent activation at zero cost. Your "For Sale" sign QR code will work from listing day to closing day and beyond.' },
+          acceptedAnswer: { '@type': 'Answer', text: 'On many generators, dynamic codes stop working when a trial of about 14 days ends. On Truly Free QR they do not expire, so the code on your sign stays active for the whole listing.' },
         },
         {
           '@type': 'Question',
@@ -89,7 +89,7 @@ export default function RealEstateQRPage() {
             {[
               ['For Sale Signs', 'Link directly to MLS listing, virtual tour, or lead capture form. Update instantly when listing status changes.'],
               ['Virtual Tours', 'Dynamic QR on print materials links to Matterport, YouTube walkthrough, or 3D tour. Update the tour URL without reprinting.'],
-              ['Open House Flyers', 'Track exactly how many prospects scanned your open house flyer — by day, device, and location.'],
+              ['Open House Flyers', 'Track exactly how many prospects scanned your open house flyer — with devices and countries.'],
               ['Property Brochures', 'High-resolution SVG QR codes print perfectly on professional brochures at any size — no pixelation.'],
               ['Office Window Displays', 'One QR code per property card. Update listings as properties sell — the physical display stays unchanged.'],
               ['Email Signatures', 'Dynamic QR in email signatures links to your current featured listing — update weekly without changing the image.'],
@@ -104,16 +104,15 @@ export default function RealEstateQRPage() {
 
         <div style={{ background: '#fff', borderRadius: 8, padding: 32, marginBottom: 32, boxShadow: '0px 8px 24px rgba(24,28,30,0.06)' }}>
           <h2 style={{ fontSize: 20, fontWeight: 700, color: '#181c1e', letterSpacing: '-0.02em', margin: '0 0 20px' }}>Truly Free QR vs. Paid Competitors</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 1, background: 'rgba(74,85,104,0.1)', borderRadius: 6, overflow: 'hidden' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr)', gap: 1, background: 'rgba(74,85,104,0.1)', borderRadius: 6, overflow: 'hidden' }}>
             {[
               ['Feature', 'Truly Free QR', 'Paid Competitors'],
-              ['Dynamic QR Codes', '✓ Free Forever', '14-day trial only'],
-              ['Expiration', 'Never', 'Expires without payment'],
-              ['Annual Cost', '$0.00', '$111–$180/year'],
-              ['Update Listing URL', 'Unlimited, Free', 'Subscription required'],
-              ['Scan Analytics', '✓ Included Free', 'Paid plans only'],
-              ['SVG for Print Signs', '✓ Free', 'Premium tier'],
-              ['Account Required', 'No', 'Mandatory'],
+              ['Dynamic QR Codes', '✓ Free', 'Often a 14-day trial'],
+              ['Expiration', 'Never', 'Often after the trial'],
+              ['Annual Cost', '$0', 'Often $111–$180/year'],
+              ['Update Listing URL', '✓ Free', 'Often a paid feature'],
+              ['Scan Analytics', '✓ Included', 'Often a paid feature'],
+              ['Account Required', 'No', 'Often required'],
             ].map(([feat, ours, theirs], i) => (
               <div key={i} style={{ display: 'contents' }}>
                 <div style={{ background: i === 0 ? '#181c1e' : '#fff', padding: '10px 14px', fontSize: i === 0 ? 11 : 13, fontWeight: i === 0 ? 700 : 500, color: i === 0 ? '#fff' : '#181c1e', letterSpacing: i === 0 ? '0.06em' : 0 }}>{feat}</div>
@@ -128,7 +127,7 @@ export default function RealEstateQRPage() {
           <h2 style={{ fontSize: 20, fontWeight: 700, color: '#181c1e', letterSpacing: '-0.02em', margin: '0 0 24px' }}>Frequently Asked Questions</h2>
           {[
             ['How do real estate agents use QR codes on property signs?', 'Agents place QR codes on For Sale signs, open house flyers, and property brochures. When prospects scan, they go directly to the listing, virtual tour, or lead form. Dynamic codes let agents update the destination without reprinting.'],
-            ['Do real estate QR codes expire after 14 days?', 'On most generators, yes. This is a serious problem for signs that stay up for months. Truly Free QR guarantees permanent activation at zero cost — your sign QR code works from listing day to closing day and beyond.'],
+            ['Do real estate QR codes expire after 14 days?', 'On many generators, dynamic codes stop working when a trial of about 14 days ends. On Truly Free QR they do not expire, so the code on your sign stays active for the whole listing.'],
             ['Can I track how many people scan my property QR code?', 'Yes. Every dynamic code includes real-time analytics: scan count, unique visitors, country, device type, and hourly activity. Understand prospect engagement per property — all free, no account required.'],
             ['What happens when a property sells — can I reuse the QR code?', 'Yes. Update the destination URL from your dashboard anytime. When a property sells, point the code to a new listing or a sold confirmation page. The physical QR code stays identical — only the destination changes.'],
           ].map(([q, a], i) => (
