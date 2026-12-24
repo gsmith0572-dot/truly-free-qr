@@ -8,11 +8,14 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 }
 
-// Turns the plain https links in the policy text into real links.
+// Turns the plain https links and email addresses in the policy text into real links.
+// Emails must be links: Cloudflare rewrites a bare address in the HTML and that breaks hydration.
 function linkify(text: string) {
-  return text.split(/(https:\/\/[^\s,]*[^\s,.])/).map((part, i) =>
-    i % 2 ? <a key={i} href={part} target="_blank" rel="noopener noreferrer" style={{ color: '#0058c3' }}>{part}</a> : part
-  )
+  return text.split(/(https:\/\/[^\s,]*[^\s,.]|[\w.]+@[\w.]+\w)/).map((part, i) => {
+    if (i % 2 === 0) return part
+    if (!part.startsWith('https://')) return <a key={i} href={`mailto:${part}`} style={{ color: '#0058c3' }}>{part}</a>
+    return <a key={i} href={part} target="_blank" rel="noopener noreferrer" style={{ color: '#0058c3' }}>{part}</a>
+  })
 }
 
 export default function PrivacyPolicy() {
