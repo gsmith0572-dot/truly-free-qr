@@ -26,7 +26,7 @@ export default function PrivacyPolicy() {
         <div style={{ marginBottom: 40 }}>
           <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#718096', marginBottom: 12 }}>Legal Document</div>
           <h1 style={{ fontSize: 32, fontWeight: 700, color: '#181c1e', letterSpacing: '-0.02em', margin: '0 0 12px' }}>Privacy Policy</h1>
-          <p style={{ fontSize: 13, color: '#718096', margin: 0 }}>Truly Free QR — Precision Instruments · Last updated: December 24, 2026</p>
+          <p style={{ fontSize: 13, color: '#718096', margin: 0 }}>Truly Free QR, operated by Klickify Agency · Last updated: December 24, 2026</p>
         </div>
 
         <div style={{ background: 'rgba(0,88,195,0.06)', border: '1px solid rgba(0,88,195,0.2)', borderRadius: 8, padding: '16px 20px', marginBottom: 40 }}>
@@ -49,7 +49,7 @@ export default function PrivacyPolicy() {
           },
           {
             label: '4. Dynamic Codes and Uploaded PDFs',
-            content: `When you make a code dynamic, our server stores a random 8-character ID, the destination URL, the code type, the project name and category you enter, the dates of creation and last change, and the edit key from your browser. The destination URL is also sent to Google Safe Browsing to check it for known threats when you create or edit the code, and when someone opens its Safe-Scan page. If you upload a PDF, the file is stored on our server, and anyone who has its link can open it, so do not upload confidential documents. There are no accounts, so treat a dynamic code and its short link as public: anyone who has the short link can see its destination, and its scan totals can be looked up with its ID. If you hire us to manage a code for you, we keep the phone number and sale details you give us with that code.`
+            content: `When you make a code dynamic, our server stores a random 8-character ID, the destination URL, the code type, the project name and category you enter, the dates of creation and last change, and the edit key from your browser. The destination URL is also sent to Google Safe Browsing to check it for known threats when you create or edit the code, and when someone opens its Safe-Scan page. If you upload a PDF, the file is stored on our server, and anyone who has its link can open it, so do not upload confidential documents. There are no accounts, so treat a dynamic code and its short link as public: anyone who has the short link can see its destination, and its scan statistics (total and unique scans, device types, top countries and activity in the last 24 hours), destination and creation date can be looked up with its ID. If you hire us to manage a code for you, we keep the phone number and sale details you give us with that code.`
           },
           {
             label: '5. Scan Data and IP Addresses',

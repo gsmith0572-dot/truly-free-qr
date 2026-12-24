@@ -480,7 +480,7 @@ export default function QRGenerator() {
                 <div style={{fontSize:11,color:'#718096',marginTop:2}}>Sample data. Create a dynamic QR to see your real analytics.</div>
               </div>
               <div style={{display:'flex',gap:8,alignItems:'center'}}>
-                <Link href="/dashboard" style={{fontSize:11,fontWeight:600,color:'#0058c3',textDecoration:'none',background:'rgba(0,88,195,0.07)',padding:'3px 8px',borderRadius:2,border:'1px solid rgba(0,88,195,0.2)'}}>My Dashboard</Link>
+                <Link href="/dashboard" style={{fontSize:11,fontWeight:600,color:'#0058c3',textDecoration:'none',background:'rgba(0,88,195,0.07)',padding:'3px 8px',borderRadius:2,border:'1px solid rgba(0,88,195,0.2)'}}>My QR Codes</Link>
               </div>
             </div>
             <div style={{display:'grid',gridTemplateColumns:isMobile?'1fr':'1fr 1fr 1fr',gap:10}}>

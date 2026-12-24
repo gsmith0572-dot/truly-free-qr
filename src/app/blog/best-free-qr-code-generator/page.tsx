@@ -4,7 +4,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 const TITLE = "Best Free QR Code Generator 2026: 5 Tools Compared"
-const DESCRIPTION = "Five free QR code generators compared on what matters before you print: static or dynamic, account needed, editing after printing, and download formats."
+const DESCRIPTION = "Four free QR code generators and one paid tool with a free trial, compared on what matters before you print: static or dynamic, account needed, editing after printing, and download formats."
 const PAGE_URL = "https://trulyfreeqr.com/blog/best-free-qr-code-generator"
 
 export const metadata: Metadata = {

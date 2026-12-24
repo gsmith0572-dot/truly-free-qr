@@ -82,7 +82,7 @@ export default function NoLoginQRPage() {
                   ['Make a static code', 'Nothing is saved after you leave', 'Nothing about the code'],
                   ['Upload a PDF', 'Nothing is saved after you leave', 'The file, open to anyone with its link'],
                   ['Make a code dynamic', 'Your list of codes and the edit key', 'Short ID, destination, code type, project name, category, creation and last-change dates, and the edit key'],
-                  ['Someone scans a dynamic code', 'Nothing', 'Time, country, device type, operating system, browser and a hash of the IP address'],
+                  ['Someone scans a dynamic code', 'Nothing', 'Time, country, device type, operating system, browser and a hash of the IP address. Web server logs also keep the raw IP address for about two weeks'],
                 ].map((row) => (
                   <tr key={row[0]}>{row.map((c, i) => <td key={i} style={{ padding: '10px 12px', borderTop: '1px solid #e5e9eb', fontWeight: i === 0 ? 600 : 400 }}>{c}</td>)}</tr>
                 ))}

@@ -99,7 +99,7 @@ export default function ArticleCodigoQrMenuRestaurante() {
                 </tr>
                 <tr>
                   <th scope="row" style={{ ...tdStyle, textAlign: "left", fontWeight: 700, color: "#181c1e" }}>Quieres saber cuántas veces se escanea</th>
-                  <td style={tdStyle}>Dinámico. Un código estático no se puede contar</td>
+                  <td style={tdStyle}>Dinámico. Con uno estático no se pueden contar los escaneos</td>
                 </tr>
                 <tr>
                   <th scope="row" style={{ ...tdStyle, textAlign: "left", fontWeight: 700, color: "#181c1e" }}>No quieres depender de ningún servicio externo</th>

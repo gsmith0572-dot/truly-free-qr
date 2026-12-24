@@ -19,7 +19,7 @@ const FAQS = [
   { q: "Can I add analytics to a static code I already printed?", a: "No. A static code opens your address directly, without passing through a server that could count it. If it opens a page on your website, check that page's visits instead." },
   { q: "Can I see who scanned my code?", a: "No. You see totals, mobile share and countries, never names or contact details." },
   { q: "Can I reset the count?", a: "No. For a new campaign, make a new code so the numbers do not mix." },
-  { q: "Can I see the numbers on another device?", a: "No. There are no accounts, so the list of codes lives in the browser where you made them." },
+  { q: "Can I see the numbers on another device?", a: "Not in My QR Codes. There are no accounts, so your list of codes stays in the browser where you made them. The totals themselves are not private: anyone who has a code's short ID can look them up." },
 ]
 
 const articleSchema = {
@@ -101,7 +101,7 @@ export default function ArticleQrCodeAnalyticsFree() {
                 </tr>
                 <tr>
                   <th scope="row" style={{ ...tdStyle, textAlign: "left", fontWeight: 700, color: "#181c1e" }}>Mobile share</th>
-                  <td style={tdStyle}>Percentage opened on phones</td>
+                  <td style={tdStyle}>Percentage opened on phones (tablets are not included)</td>
                   <td style={tdStyle}>Which phone model</td>
                 </tr>
                 <tr>

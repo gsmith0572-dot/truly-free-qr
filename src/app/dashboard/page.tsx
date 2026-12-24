@@ -146,7 +146,6 @@ export default function Dashboard() {
 
         {qrs.length === 0 ? (
           <div style={{ background: '#fff', borderRadius: 8, padding: 48, textAlign: 'center', boxShadow: '0px 8px 24px rgba(24,28,30,0.06)' }}>
-            <div style={{ fontSize: 32, marginBottom: 12 }}>◻</div>
             <div style={{ fontSize: 15, fontWeight: 600, color: '#181c1e', marginBottom: 6 }}>No QR codes yet</div>
             <div style={{ fontSize: 13, color: '#718096', marginBottom: 20 }}>Create your first dynamic QR code — free forever.</div>
             <Link href="/" style={{ background: 'linear-gradient(135deg,#0058c3,#0070f3)', color: '#fff', borderRadius: 4, padding: '10px 20px', fontSize: 13, fontWeight: 600, textDecoration: 'none' }}>Create QR Code →</Link>

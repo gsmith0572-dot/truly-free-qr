@@ -180,7 +180,7 @@ export default function ArticleQRScanTest() {
           <h2 style={h2Style}>A Checklist From the Results</h2>
           <ul style={{ margin: "0 0 16px", paddingLeft: 20, listStyle: "disc" }}>
             <li style={{ ...pStyle, margin: "0 0 8px" }}>Encode as little as possible. A short link needs fewer modules, so each one is wider at the same print size.</li>
-            <li style={{ ...pStyle, margin: "0 0 8px" }}>Use level M by default. Move to Q or H only if you need a big logo, and accept the denser code.</li>
+            <li style={{ ...pStyle, margin: "0 0 8px" }}>Use level M by default. Move to Q or H only if you need a big logo, and accept the denser code. This site&apos;s generator always uses level M, so for Q or H you need another tool.</li>
             <li style={{ ...pStyle, margin: "0 0 8px" }}>Keep a logo to about a quarter of the code width at level M, which leaves some room below the 30 percent that still worked, and under a fifth at level L. On some codes a tiny logo is riskier than a medium one, so either skip the logo or make it a clear 14 percent or more.</li>
             <li style={{ ...pStyle, margin: "0 0 8px" }}>Leave the quiet zone alone. All of our tests used four modules of blank margin.</li>
             <li style={{ ...pStyle, margin: 0 }}>Test the final printed code with two or three different phones, at the distance people will really scan from. Everything above is a guide for choosing; only a real scan confirms it.</li>

@@ -111,7 +111,7 @@ export default function ArticleDynamicVsStaticQrCodes() {
                 </tr>
                 <tr>
                   <th scope="row" style={{ ...tdStyle, textAlign: "left", fontWeight: 700, color: "#181c1e" }}>Internet needed</th>
-                  <td style={tdStyle}>Only to open a web link. WiFi, contact and text codes work offline</td>
+                  <td style={tdStyle}>Only to open a web link or PDF, or to send an email. WiFi, contact and text codes can be read offline</td>
                   <td style={tdStyle}>Yes</td>
                 </tr>
                 <tr>
@@ -132,7 +132,7 @@ export default function ArticleDynamicVsStaticQrCodes() {
         <section style={{ marginBottom: 40 }}>
           <h2 style={h2Style}>What happens when someone scans</h2>
           <p style={pStyle}><strong>Static.</strong> The camera reads the pattern and gets your content directly. If that content is a web address, the phone opens it. No generator is involved, which is also why no generator can count the scan.</p>
-          <p style={pStyle}><strong>Dynamic.</strong> The camera reads a short link, such as trulyfreeqr.link/r/ followed by eight characters. The phone asks our server for it. The server looks up the current destination and answers with an HTTP 302, a temporary redirect, and the phone opens your page. The scan is recorded with its time, device type and country.</p>
+          <p style={pStyle}><strong>Dynamic.</strong> The camera reads a short link, such as trulyfreeqr.link/r/ followed by eight characters. The phone asks our server for it. The server looks up the current destination and answers with an HTTP 302, a temporary redirect, and the phone opens your page. The scan is recorded with its time, country, device type, operating system, browser and a hash of the IP address.</p>
           <p style={pStyle}>The redirect is a 302 for a reason. A browser may remember a permanent redirect (301) and skip our server next time, so it could keep opening an old destination. The <a href="https://www.rfc-editor.org/rfc/rfc9110.html#name-301-moved-permanently" target="_blank" rel="noopener noreferrer" style={aStyle}>HTTP standard</a> treats a 301 as cacheable by default.</p>
         </section>
 
@@ -224,7 +224,7 @@ export default function ArticleDynamicVsStaticQrCodes() {
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             <Link href="/blog/how-to-update-qr-code-without-reprinting" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>How to Update a QR Code Without Reprinting</Link>
             <Link href="/blog/free-dynamic-qr-code-generator-no-expiration" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>How to Make a Free Dynamic QR Code, Step by Step</Link>
-            <Link href="/blog/qr-code-scan-test-logo-size-blur-contrast" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>What Breaks a QR Scan: Lab Results on Logos, Size and Blur</Link>
+            <Link href="/blog/qr-code-scan-test-logo-size-blur-contrast" style={{ textDecoration: "none", fontSize: 14, fontWeight: 600, color: "#0058c3" }}>What Breaks a QR Scan: Test Results on Logos, Size and Blur</Link>
           </div>
         </div>
       </div>

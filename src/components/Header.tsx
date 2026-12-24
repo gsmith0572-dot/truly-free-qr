@@ -11,6 +11,7 @@ export default function Header() {
         <div style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
           <Link href="/" style={{ fontSize: 13, color: '#4a5568', textDecoration: 'none', fontFamily: 'Inter, sans-serif', letterSpacing: '-0.01em', fontWeight: 500 }}>Home</Link>
           <Link href="/blog" style={{ fontSize: 13, color: '#4a5568', textDecoration: 'none', fontFamily: 'Inter, sans-serif', letterSpacing: '-0.01em', fontWeight: 500 }}>Blog</Link>
+          <Link href="/dashboard" style={{ fontSize: 13, color: '#4a5568', textDecoration: 'none', fontFamily: 'Inter, sans-serif', letterSpacing: '-0.01em', fontWeight: 500 }}>My QR Codes</Link>
           <Link href="/about" style={{ fontSize: 13, color: '#4a5568', textDecoration: 'none', fontFamily: 'Inter, sans-serif', letterSpacing: '-0.01em', fontWeight: 500 }}>About Us</Link>
           <Link href="/contact" style={{ fontSize: 13, color: '#4a5568', textDecoration: 'none', fontFamily: 'Inter, sans-serif', letterSpacing: '-0.01em', fontWeight: 500 }}>Contact</Link>
           <Link href="/" style={{ padding: '8px 18px', background: 'linear-gradient(135deg,#0058c3,#0070f3)', color: '#fff', borderRadius: 4, fontSize: 13, fontWeight: 600, textDecoration: 'none', fontFamily: 'Inter, sans-serif', letterSpacing: '-0.01em' }}>

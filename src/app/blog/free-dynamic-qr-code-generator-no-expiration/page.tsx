@@ -107,7 +107,7 @@ export default function ArticleFreeDynamicQrCodeGeneratorNoExpiration() {
 
         <section style={{ marginBottom: 40 }}>
           <h2 style={h2Style}>Change the destination later</h2>
-          <p style={pStyle}>Open <Link href="/dashboard" style={aStyle}>My QR Codes</Link> in the same browser, click Edit, paste the new address and save. The next scan goes to the new page. Our guide to <Link href="/blog/how-to-update-qr-code-without-reprinting" style={aStyle}>updating a printed code</Link> covers this in detail, including how to check a code you printed long ago.</p>
+          <p style={pStyle}>Open <Link href="/dashboard" style={aStyle}>My QR Codes</Link> in the same browser, click Edit, paste the new address and save. For a new PDF, upload it in the PDF tab first and copy its address. The next scan goes to the new page. Our guide to <Link href="/blog/how-to-update-qr-code-without-reprinting" style={aStyle}>updating a printed code</Link> covers this in detail, including how to check a code you printed long ago.</p>
           <p style={pStyle}>There is no account behind this, so there is no password to recover. If you clear the browser&apos;s site data or change devices, you can no longer edit the code. It keeps opening its last destination.</p>
         </section>
 

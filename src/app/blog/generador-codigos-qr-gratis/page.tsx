@@ -128,7 +128,7 @@ export default function ArticleGeneradorCodigosQrGratis() {
 
         <section style={{ marginBottom: 40 }}>
           <h2 style={h2Style}>Estático y dinámico, en dos frases</h2>
-          <p style={pStyle}>Un código estático lleva el contenido dentro del dibujo: funciona siempre y no se puede cambiar. Uno dinámico lleva un enlace corto que nuestro servidor redirige a tu página, por eso puedes cambiar el destino y ver cuántas veces se escanea.</p>
+          <p style={pStyle}>Un código estático lleva el contenido dentro del dibujo: no depende de ningún generador (salvo que abra un PDF subido aquí) y no se puede cambiar. Uno dinámico lleva un enlace corto que nuestro servidor redirige a tu página, por eso puedes cambiar el destino y ver cuántas veces se escanea.</p>
           <p style={pStyle}>Los códigos de WiFi, vCard, email y texto son siempre estáticos.</p>
         </section>
 

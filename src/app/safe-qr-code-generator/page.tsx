@@ -79,7 +79,7 @@ export default function SafeQRPage() {
             <li>Some domain endings and address patterns often used for abuse, including .xyz and .top. A legitimate site can be refused too.</li>
             <li>Links that Google Safe Browsing reports as malware, phishing or unwanted software.</li>
           </ul>
-          <p style={p}>If a link is refused, the dynamic code is not created. On an edit, the old link stays. If Google does not answer, the other checks decide.</p>
+          <p style={p}>If a link is refused, the dynamic code is not created. On an edit, the old link stays. If Google does not answer, the other checks decide, and the Safe-Scan page may still list the Google check as passed.</p>
         </div>
 
         <div style={card}>

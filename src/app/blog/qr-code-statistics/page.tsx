@@ -123,7 +123,7 @@ export default function ArticleQRCodeStatistics() {
 
         <section style={{ marginBottom: 40 }}>
           <h2 style={h2Style}>Phishing: large numbers, different counts</h2>
-          <p style={pStyle}>Mimecast found 716,306 malicious QR codes in email attachments in Q3 2025 and 655,673 in Q4 2025, <a href="https://docs.apwg.org/reports/apwg_trends_report_q4_2025.pdf" target="_blank" rel="noopener noreferrer" style={linkStyle}>according to the Anti-Phishing Working Group</a>. That is a 9% drop.</p>
+          <p style={pStyle}>Mimecast found 716,306 malicious QR codes in email attachments in Q3 2025 and 655,673 in Q4 2025, <a href="https://docs.apwg.org/reports/apwg_trends_report_q4_2025.pdf" target="_blank" rel="noopener noreferrer" style={linkStyle}>according to the Anti-Phishing Working Group</a>. That is a drop of about 8.5%.</p>
           <p style={pStyle}>Microsoft counted <a href="https://www.microsoft.com/en-us/security/blog/2026/04/30/email-threat-landscape-q1-2026-trends-and-insights/" target="_blank" rel="noopener noreferrer" style={linkStyle}>7.6 million QR code phishing attacks in January 2026 and 18.7 million in March</a>, a 146% rise. The two companies watch different mailboxes and count in different ways, so the figures do not form one trend. Both cover email, not stickers on parking meters or tables. Our <Link href="/blog/qr-code-phishing-protection" style={linkStyle}>phishing guide</Link> explains what to check.</p>
         </section>
 

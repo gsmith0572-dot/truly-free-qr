@@ -54,7 +54,7 @@ const STEPS = [
   { t: "3. Print it, and note the short link", d: "Write the short link in your own notes next to what it points to and where you printed it. It is how you will recognize the code later." },
   { t: "4. Open My QR Codes when something changes", d: "Open trulyfreeqr.com/dashboard in the same browser and on the same device you used to create the code. The list shows every dynamic code made in that browser." },
   { t: "5. Click Edit on the code", d: "Each code in the list shows its short link and the name you gave it, or the start of its first address. That label does not change when you edit. Click the row to see scans, devices, countries and hours, and click Edit to see or change the current destination." },
-  { t: "6. Paste the new address and save", d: "Use the full https address. Safe-Scan checks it first: https only, no URL shorteners, and a Google Safe Browsing lookup. If the check fails you get a message and the old destination stays in place." },
+  { t: "6. Paste the new address and save", d: "Use the full https address. For a new PDF, upload it first in the PDF tab of the generator, copy the address that appears in the link field, and paste it here. Safe-Scan checks it first: https only, no URL shorteners, and a Google Safe Browsing lookup. If the check fails you get a message and the old destination stays in place." },
   { t: "7. Scan the printed code", d: "Scan the printed code with your phone. It should open the new page straight away. If it does not, check that you edited the code you meant to: compare the short link in your notes with the one in the list." },
 ]
 
